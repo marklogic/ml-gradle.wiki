@@ -1,0 +1,16 @@
+gradle mlInstallPackages
+
+This task corresponds to the InstallPackagesTask.groovy class, and it is installed by MarkLogicPlugin. It provides a basic recipe for installing a typical set of MarkLogic resources:
+
+1. A database and optional test database is installed (with the forests being automatically installed). These databases can optionally be defined via a database package file, which is a property of the ManageConfig object that is inserted under "mlManageConfig". 
+1. A REST server and optional test REST server is installed.
+1. An XDBC server and optional test XDBC server are installed. These are mostly intended to support operations involving ingesting data (e.g. via MLCP) and fiddling with the database in a JUnit test. 
+
+You can run this task repeatedly without breaking anything. 
+
+You typically won't call this directly, but rather you'll call "gradle mlDeploy" which will call this task. 
+
+Reasons why this task would fail
+------------------
+1. ML will reject invalid package files. If you try to install a bad one, the ML error log should have a helpful error message for you.
+1. "mlUninstallApp" has a bug in it where the forest backing the content database isn't always deleted. If you run "mlUninstallApp", and the forest isn't deleted, and then you run "mlInstallPackages", you'll get another helpful error message. In this situation, you'll need to manually delete the forest via the admin UI. 
