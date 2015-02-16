@@ -40,3 +40,36 @@ To clean up CPF resources, ml-gradle currently just supports removing domains vi
     }
 
 ml-gradle will soon support removing all CPF resources - domains, domain configurations, and pipelines. 
+
+## PDF Conversion Example
+
+`//----------------------------------------`
+`// CPF Setup`
+
+`task mlInsertSystemPipelines(dependsOn: ["mlInsertSchPipeline"], group: "CPF")`
+
+`task createPdfDomain(type: com.marklogic.gradle.task.cpf.CreateDomainTask, group: "CPF") {`
+  `domainName = "pdf-domain"`
+  `domainDescription = "PDF processing"`
+  `scope = "collection"`
+  `scopeUri = "pdf"`
+	`pipelineNames = ["Status Change Handling", "PDF Conversion (Paged Text, No Rendering)"]`
+`}`
+
+`task createPdfDomainConfiguration(type: com.marklogic.gradle.task.cpf.CreateDomainConfigurationTask) {`
+	`restartUser = mlAppConfig.username`
+	`defaultDomainName = "pdf-domain"`
+`}`
+
+`task insertPdfPipeline(type: com.marklogic.gradle.task.cpf.InsertSystemPipelineTask) {`
+	`filename = "Installer/conversion/alternatives/paged-text-pdf-pipeline.xml"`
+`}`
+
+`task removeDomain(type: com.marklogic.gradle.task.cpf.RemoveDomainsTask) {`
+	`domainNames = ["pdf-domain"]`
+`}`
+
+`task installCpfResources(dependsOn: ["mlInsertSystemPipelines", "createPdfDomain", "createPdfDomainConfiguration", "insertPdfPipeline"], group: "CPF")`
+`createPdfDomainConfiguration.mustRunAfter createPdfDomain`
+`createPdfDomain.mustRunAfter mlInsertSystemPipelines`
+`createPdfDomain.mustRunAfter insertPdfPipeline `
