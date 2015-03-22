@@ -13,4 +13,5 @@ You typically won't call this directly, but rather you'll call "gradle mlDeploy"
 Reasons why this task would fail
 ------------------
 1. ML will reject invalid package files. If you try to install a bad one, the ML error log should have a helpful error message for you.
+1. If your package has a server package file in it that tries to use a port already in use, the install will fail. 
 1. "mlUninstallApp" has a bug in it where the forest backing the content database isn't always deleted. If you run "mlUninstallApp", and the forest isn't deleted, and then you run "mlInstallPackages", you'll get another helpful error message. In this situation, you'll need to manually delete the forest via the admin UI. 
