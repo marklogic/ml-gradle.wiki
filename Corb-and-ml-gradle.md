@@ -1,4 +1,4 @@
-[Corb](https://developer.marklogic.com/code/corb) is a very useful tool for transforming a large number of documents in your MarkLogic database. And since corb depends on a couple jars and some configuration parameters that ml-gradle most likely already knows about, the task CorbTask was created to make it easy to run corb. Below is a basic approach for setting up your Gradle file to use CorbTask.
+[Corb](https://developer.marklogic.com/code/corb) is a very useful tool for transforming a large number of documents in your MarkLogic database. And since corb depends on a couple jars and some configuration parameters that ml-gradle most likely already knows about, the task [CorbTask](https://github.com/rjrudin/ml-gradle/blob/master/src/main/groovy/com/marklogic/gradle/task/CorbTask.groovy) was created to make it easy to run corb. Below is a basic approach for setting up your Gradle file to use CorbTask.
 
 First, we need to pull in the Corb and XCC jars. The Corb jar currently is not available from the MarkLogic Maven repository, so I've added it to the one that I maintain. So we'll setup our repositories first:
 
@@ -17,3 +17,40 @@ And then we'll add a "corb" configuration and a couple dependencies for it:
 
 You may not need a separate configuration - for example, if you're using the Gradle java plugin, and you already have XCC on your compile/runtime classpath, you could skip the "corb" configuration and just add a "runtime 'com.marklogic:corb:1.0'" dependency. 
 
+Next, we need a "uris" module and a "transform" module for Corb to invoke. In my experience, it's common to name these files with the same prefix + "-uris.xqy" and "-transform.xqy". For this reason, CorbTask has a "modulePrefix" property that you can use. If you set this, CorbTask will assume you're following this convention. If you're not following that convention, you can instead set the "urisModule" and "transformModule" properties. 
+
+We also need to tell Corb where these modules are. One convention is to use "/ext/(app name)/corb/" as a path, but you're free to put them anywhere in your modules database that you'd like. 
+
+So with this in mind, let's look at a basic configuration of CorbTask:
+
+    task runCorb(type: com.marklogic.gradle.task.CorbTask) {
+      classpath = configurations.corb
+      moduleRoot = "/ext/sample/corb/"
+      modulePrefix = "test"
+      threadCount = 16
+    }
+
+CorbTask will determine the XCC URL based on the host/XDBC port/username/password properties set in the mlAppConfig property that ml-gradle maintains. CorbTask also sets the modules database for you based on the name of the modules database as defined in mlAppConfig. It then tells Corb to run /ext/sample/corb/test-uris.xqy as the URIs module and /ext/sample/corb/test-transform.xqy as the transform module. CorbTask also sets a default of 8 for the thread count; in the example above, we override it to 16.
+
+In a typical development cycle, you'll probably make tweaks to your URIs/transform modules. In that case, you'll want to load your modules before running CorbTask. One way to do that is via mlLoadModules:
+
+    task runCorb(type: com.marklogic.gradle.task.CorbTask, dependsOn: ["mlLoadModules"] {
+
+If you find yourself writing a lot of Corb tasks in your Gradle file, you may end up repeating the same classpath, moduleRoot, and threadCount. In that case, you may want to make a helper class as shown below:
+
+    class MyCorbTask extends com.marklogic.gradle.task.CorbTask {
+      @TaskAction
+      @Override
+      public void exec() {
+        classpath = getProject().configurations.corb
+        moduleRoot = "/ext/sample/corb/"
+        threadCount = 16
+        exec()
+      }
+    }
+
+And then your task definition becomes even simpler:
+
+    task runCorb(type: MyCorbTask) {
+      moduleRoot = "/ext/sample/corb/"
+    }
