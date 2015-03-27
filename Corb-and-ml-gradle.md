@@ -55,8 +55,12 @@ And then your task definition becomes even simpler:
       modulePrefix = "test"
     }
 
-Finally, you may want a Corb task that allows you to specify the modules to run on the command line. This would be useful for ad hoc Corb jobs that you only need to run once. In my experience, it's more common to have "persistent" Corb jobs that are run periodically, like as part of setting up an application, and thus you want them to be first-class tasks in your Gradle file. But you can easily use CorbTask to add an ad hoc task to your project:
+Finally, you may want a Corb task that allows you to specify the modules to run on the command line. This would be useful for ad hoc Corb jobs that you only need to run once. In my experience, it's more common to have Corb jobs that are run periodically, like as part of setting up an application, and thus you want them to be first-class tasks in your Gradle file. But you can easily use CorbTask to add such an ad hoc capability to your project:
 
+    ext {
+      corbPrefix = "CHANGEME"
+    } 
+    
     task runCorb(type: MyCorbTask, dependsOn: ["mlLoadModules"]) {
       modulePrefix = corbPrefix
     }
