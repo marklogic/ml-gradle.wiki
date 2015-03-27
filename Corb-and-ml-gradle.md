@@ -51,6 +51,6 @@ If you find yourself writing a lot of Corb tasks in your Gradle file, you may en
 
 And then your task definition becomes even simpler:
 
-    task runCorb(type: MyCorbTask) {
-      moduleRoot = "/ext/sample/corb/"
+    task runCorb(type: MyCorbTask, dependsOn: ["mlLoadModules"]) {
+      modulePrefix = "test"
     }
