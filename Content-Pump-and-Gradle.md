@@ -4,16 +4,15 @@ The main benefit of using MlcpTask vs JavaExec is that MlcpTask will pull host/x
 
 MlcpTask also provides task properties for a subset of mlcp's command-line arguments. These are just syntactic sugar - since MlcpTask extends JavaExec, you can always pass properties through JavaExec's "args" property.
 
-One thing to note with using mlcp - as of the 1.2-3 version of mlcp-Hadoop2, mlcp requires version 1.4.01 of xml-apis, but its dependency on commons-modeler forces version 2.0.2 of xml-apis to be used instead. This breaks mlcp. To fix this, you have be a little creative in how you express a dependency on mlcp. Here's how I handle it, via an "mlcp" configuration:
+Below is an example of using MlcpTask and pulling in the mlcp dependencies:
+
+    configurations {
+      mlcp
+    }
 
     dependencies {
-      // Gotta make commons-modeler non-transitive so it doesn't import xml-apis 2.0.2, which breaks mlcp
-      mlcp('com.marklogic:mlcp-Hadoop2:1.2-3') {
-        exclude module:"commons-modeler"
-      }
-      mlcp('commons-modeler:commons-modeler:2.0') {
-        transitive = false`
-      }
+      mlcp "com.marklogic:mlcp-Hadoop2:1.3-2"
+      mlcp "com.marklogic:marklogic-mapreduce2:2.1.2"
     }
 
     task sample(type: com.marklogic.gradle.task.MlcpTask) {
@@ -24,4 +23,3 @@ One thing to note with using mlcp - as of the 1.2-3 version of mlcp-Hadoop2, mlc
       output_collections = "my-collection"
       etc...
     }
-
