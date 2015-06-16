@@ -1,3 +1,5 @@
+### Deploy an application
+
 The mlDeploy task combines several tasks together to perform a typical deployment process. Those tasks are:
 
 * mlClearModules - if the application exists, clear its modules database; otherwise do nothing
