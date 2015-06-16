@@ -1,3 +1,7 @@
+### Clearing the content database
+
+Call "gradle mlClearContentDatabase" (or usually "gradle mlclearcon") to delete all documents in your content database. You must include the property -PdeleteAll=true. This property is required to decrease the chance that you run this task accidentally. 
+
 ### Clearing the modules database
 
 gradle mlClearModules
