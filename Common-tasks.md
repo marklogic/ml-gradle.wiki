@@ -1,3 +1,5 @@
+These tasks are present in both ml-gradle 1.* and 2.*.
+
 ## Automatically load new/modified modules
 
 "gradle mlWatch" - invokes the WatchTask. 
