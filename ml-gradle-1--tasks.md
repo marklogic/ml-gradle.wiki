@@ -1,3 +1,5 @@
+The tasks below only appear in ml-gradle 1.* releases. That version of ml-gradle uses the Packaging REST API, and thus most of these tasks involve packages. ml-gradle 2.* and beyond use the Management REST API and thus do not have these tasks. 
+
 ## Deploy an application
 
 The mlDeploy task combines several tasks together to perform a typical deployment process. Those tasks are:
