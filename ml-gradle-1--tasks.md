@@ -45,3 +45,30 @@ This task requires a list of file paths to be provided. It then uses "default-co
     }
 
 You typically won't invoke this task directly - that's because all it does is produce a merged file. Instead, you'll want other tasks to depend on this task - e.g. any tasks that will install the database package. By default, MarkLogicPlugin makes mlUpdateContentDatabase and mlInstallApp depend on this task.
+
+## Merging HTTP server packages
+
+See the writeup on merging database packages above - this is nearly identical, except for the following:
+
+1. This is implemented by MergeHttpServerPackagesTask
+1. The default HTTP package file is "default-http-server.xml"
+1. The XSL is "http-server-transform.xml"
+
+You can configure the server package files to be used like this:
+
+    ext {
+      mlAppConfig {
+        httpServerPackageFilePaths = ["package1.xml", "package2.xml"]
+      }
+    }
+
+One other note - if you intend to customize your HTTP server, you'll almost always needs to ensure that "mlUpdateHttpServers" is invoked as part of your deployment process. The REST API for creating REST API servers doesn't allow for a package file to be specified. Thus, you'll normally have the following sequence:
+
+1. Create a REST API server
+1. Create a merged HTTP server package file (via this task)
+1. Upload the merged package file and re-install your MarkLogic package (via mlUpdateHttpServers)
+
+Adding mlUpdateHttpServers to mlDeploy can be done via the mlPostDeploy hook:
+
+    mlPostDeploy.dependsOn mlUpdateHttpServers
+
