@@ -29,3 +29,19 @@ Reasons why this task would fail:
 1. ML will reject invalid package files. If you try to install a bad one, the ML error log should have a helpful error message for you.
 1. If your package has a server package file in it that tries to use a port already in use, the install will fail. 
 1. "mlUninstallApp" has a bug in it where the forest backing the content database isn't always deleted. If you run "mlUninstallApp", and the forest isn't deleted, and then you run "mlInstallPackages", you'll get another helpful error message. In this situation, you'll need to manually delete the forest via the admin UI. 
+
+## Merging database packages
+
+gradle mlMergeDatabasePackages
+
+The purpose of this task is to merge two or more database package files together. This provides an easy way of sharing package files and avoiding duplication between them. 
+
+This task requires a list of file paths to be provided. It then uses "default-content-database.xml" as a starting point, and then uses "content-database-transform.xsl" to merge in each of the packages at the given file paths (both of these files live in the [ml-app-deployer project](https://github.com/rjrudin/ml-app-deployer)). Since this task is registered by MarkLogicPlugin, you can configure it in the following manner:
+
+    ext {
+      mlAppConfig {
+        databasePackageFilePaths = ["package1.xml", "package2.xml"]
+      }
+    }
+
+You typically won't invoke this task directly - that's because all it does is produce a merged file. Instead, you'll want other tasks to depend on this task - e.g. any tasks that will install the database package. By default, MarkLogicPlugin makes mlUpdateContentDatabase and mlInstallApp depend on this task.
