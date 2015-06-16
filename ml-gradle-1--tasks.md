@@ -81,3 +81,26 @@ gradle mlUninstallApp
 This is implemented by UninstallAppTask.groovy, and it's registered by MarkLogicPlugin.
 
 This task uses the XDBC server installed by InstallPackagesTask to execute an XQuery statement that removes all of the app servers, databases, and forests installed by InstallPackagesTask. To make this all work, this task first assigns all of the app servers to the Documents database, thus allowing the underlying databases and forests to be deleted. App servers are also deleted last so that the server restart doesn't occur until the very end. 
+
+## Updating HTTP servers
+
+gradle mlUpdateHttpServers
+
+This task is implemented by UpdateHttpServerTask.groovy, and it is registered by MarkLogicPlugin. 
+
+This task is useful for when you want to modify the HTTP server that's created when mlInstallApp creates a new REST API server. Some common reasons for modifying it:
+
+1. You want to specify a different rewriter or error handler
+1. You want to specify a default user
+1. You want to change the authentication scheme
+
+Unlike mlUpdateContentDatabases, which you may run somewhat frequently as you're making changes to your database configuration, you probably will not run this task directly very often. Instead, it's more likely that you'll include this in the "dependsOn" attribute of "mlPostDeploy". That's because you can't control the HTTP server configuration when mlInstallApp is creating a REST API server, and thus, you'll need to modify it after you've installed. 
+
+## Updating the content databases
+
+gradle mlUpdateContentDatabase
+
+This task is implemented by UpdateDatabaseTask.groovy, and it is registered by MarkLogicPlugin. It is intended to be executed after you've made a change to the package configuration for your content database. It simply adds the database package to the application package and then re-installs the package.
+
+By default, as specified in ManageConfig, this task expects to find a database package at src/main/xqy/packages/content-database.xml. This is often overridden though to take advantage of merging database config files together. See [[Merging database packages]] for more info. 
+
