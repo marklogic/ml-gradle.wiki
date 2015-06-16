@@ -19,3 +19,28 @@ gradle mlClearModules
 Invokes the ClearModulesTask for clearing out all or most of the modules in a modules database. Useful for when you need to do a fresh load of modules because some of the ones in the modules database may have been deleted from your project. 
 
 This task depends on mlDeleteModuleTimestampsFile, as it's almost always the case that when you clear all the modules, you also want to delete the properties file that keeps track of when modules were last loaded.
+
+### Create a new resource
+
+You can easily create - i.e. stub out - a new REST API resource (or "service") via the following command:
+
+    gradle mlCreateResource -PresourceName=sample
+
+The resourceName project property is required; it is used to name the resource file and its namespace. The following files will be created in your project:
+
+1. src/main/xqy/services/sample.xqy
+1. src/main/xqy/services/metadata/sample.xml
+
+The metadata file is used to provide metadata to the REST API when your resource is installed. You can customize this as you wish. 
+
+### Create a new transform
+
+You can easily create - i.e. stub out - a new REST API transform via the following command:
+
+gradle mlCreateTransform -PtransformName=sample -PtransformType=xsl
+
+where transformType defaults to "xqy" and can be either "xqy" or "xsl". 
+
+This will create the following file in your project:
+
+1. src/main/xqy/transforms/sample.xqy
