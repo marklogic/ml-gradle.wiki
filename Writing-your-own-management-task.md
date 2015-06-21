@@ -1,0 +1,9 @@
+ml-gradle wraps [ml-app-deployer](https://github.com/rjrudin/ml-app-deployer) with a number of tasks, but in case you want to do something with the MarkLogic [Management API](http://docs.marklogic.com/REST/management) that isn't yet supported by ml-gradle, you can simply write a new Gradle task and use an instance of [ManageClient](https://github.com/rjrudin/ml-app-deployer/blob/master/src/main/java/com/marklogic/rest/mgmt/ManageClient.java) to easily invoke Management API endpoints. The ManageClient wraps an instance of Spring's RestTemplate and is already configured with the connection properties in your gradle.properties file.
+
+The [sample-project Gradle file](https://github.com/rjrudin/ml-gradle/blob/master/sample-project/build.gradle) shows an example of how to do this, which is shown below as well:
+
+    task mergeContentDatabase(type: com.marklogic.gradle.task.MarkLogicTask) {
+        doLast {
+            getManageClient().postJson("/manage/v2/databases/" + getAppConfig().getContentDatabaseName(), '{"operation":"merge-database"}')
+        }
+    }
