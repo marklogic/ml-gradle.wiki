@@ -52,7 +52,7 @@ The [CreateTriggersTask](https://github.com/rjrudin/ml-gradle/blob/master/src/ma
 An example is shown below:
 
     task createMyTrigger(type: com.marklogic.gradle.task.trigger.CreateTriggersTask) {
-      xccUrl = appConfig.xccUrl
+      xccUrl = appConfig.contentXccUrl
       triggerName = "my-trigger"
       description = "This is an example of creating a trigger"
       dataEventCommit = "post"
