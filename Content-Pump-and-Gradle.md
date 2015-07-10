@@ -23,3 +23,6 @@ Below is an example of using MlcpTask and pulling in the mlcp dependencies:
       output_collections = "my-collection"
       etc...
     }
+
+## Content Pump and Transform
+Be aware that MlcpTask will default to port 8000 but run against your database.  IF you specify a transform parameter in your MlcpTask, then you will need to override this port to your XDBC server or xdbc-enabled REST server in your build.gradle file. 
