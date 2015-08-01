@@ -4,12 +4,19 @@ The pages on the right cover ml-gradle tasks and features for both ml-gradle 1 (
 * The "Content Pump" and "Corb" pages cover how ml-gradle supports using these tools.
 * To extend ml-gradle with new functionality that utilizes the MarkLogic Management REST API, check out the "Writing your own management task" and "Writing your own command" pages.
 
-TODO FAQ - just compiling some questions for now
+**TODO FAQ** - just compiling some questions for now
 
-### How do I override properties for local development?
+**How do I override properties for local development?**
 
-### How do I override properties when deploying to a particular environment?
+Gradle reads all of its properties from a single file - gradle.properties. Typically, you'll have these properties default to values that are useful for local development. But sometimes, a developer may want to override some of them - but without modifying gradle.properties. Check out the [sample-project build file](https://github.com/rjrudin/ml-gradle/blob/master/sample-project/build.gradle#L28) for an example of how to apply a "local.gradle" file (note that this has nothing to do with ml-gradle, it's just a Gradle technique).
 
-### How do I add a new set of search options?
 
-### How do I add a new resource or transform?
+**How do I override properties when deploying to a particular environment?**
+
+Similar to overriding properties for local development above, the [sample-project build file](https://github.com/rjrudin/ml-gradle/blob/master/sample-project/build.gradle#L21) has a technique for doing this. Again, this is not specific to ml-gradle, it's just a Gradle technique.
+
+**How do I add a new resource or transform?**
+
+**How do I add a new set of search options?**
+
+You can put a search options file at src/main/ml-modules/options, and when you run "mlLoadModules", ml-gradle will automatically load each xml/json file in that directory. Each options file will then be available at /v1/config/query/(name of options file minus extension), as defined in [the Client REST API docs](http://docs.marklogic.com/REST/GET/v1/config/query/['default'-or-name]). See the [Search API docs](http://docs.marklogic.com/guide/search-dev/query-options) for instructions on how to create a search options file. 
