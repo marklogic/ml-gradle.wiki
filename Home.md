@@ -22,3 +22,7 @@ See [Creating a new resource](https://github.com/rjrudin/ml-gradle/wiki/Common-t
 **How do I add a new set of search options?**
 
 You can put a search options file at src/main/ml-modules/options, and when you run "mlLoadModules", ml-gradle will automatically load each xml/json file in that directory. Each options file will then be available at /v1/config/query/(name of options file minus extension), as defined in [the Client REST API docs](http://docs.marklogic.com/REST/GET/v1/config/query/['default'-or-name]). See the [Search API docs](http://docs.marklogic.com/guide/search-dev/query-options) for instructions on how to create a search options file. 
+
+**How do I perform a deployment in an environment that doesn't have access to my dependency repositories?**
+
+The [disconnected-project build file](https://github.com/rjrudin/ml-gradle/blob/master/disconnected-project/build.gradle) shows a non-ml-gradle-specific way of creating a package that can be used for offline/disconnected depoyments that don't depend on any repositories. 
