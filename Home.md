@@ -4,7 +4,7 @@ The pages on the right cover ml-gradle tasks and features for both ml-gradle 1 (
 * The "Content Pump" and "Corb" pages cover how ml-gradle supports using these tools.
 * To extend ml-gradle with new functionality that utilizes the MarkLogic Management REST API, check out the "Writing your own management task" and "Writing your own command" pages.
 
-**TODO FAQ** - just compiling some questions for now
+### Frequently Asked Questions
 
 **How do I override properties for local development?**
 
@@ -16,6 +16,8 @@ Gradle reads all of its properties from a single file - gradle.properties. Typic
 Similar to overriding properties for local development above, the [sample-project build file](https://github.com/rjrudin/ml-gradle/blob/master/sample-project/build.gradle#L21) has a technique for doing this. Again, this is not specific to ml-gradle, it's just a Gradle technique.
 
 **How do I add a new resource or transform?**
+
+See [Creating a new resource](https://github.com/rjrudin/ml-gradle/wiki/Common-tasks#create-a-new-resource) and [Creating a new transform](https://github.com/rjrudin/ml-gradle/wiki/Common-tasks#create-a-new-transform).
 
 **How do I add a new set of search options?**
 
