@@ -26,3 +26,7 @@ You can put a search options file at src/main/ml-modules/options, and when you r
 **How do I perform a deployment in an environment that doesn't have access to my dependency repositories?**
 
 The [disconnected-project build file](https://github.com/rjrudin/ml-gradle/blob/master/disconnected-project/build.gradle) shows a non-ml-gradle-specific way of creating a package that can be used for offline/disconnected depoyments that don't depend on any repositories. 
+
+**Do the names of configuration files matter?**
+
+They only matter for ordering purposes when ml-gradle processes each file in a directory. And so far, that only matters for roles - since a role can depend on another role, it's important that you can use the file name to control the order in which each file is processed (and the order is alphabetic). Otherwise, the name of the file has no bearing at all on what's actually sent to the management REST API - the contents of the file are what's read in and sent in the request. 
