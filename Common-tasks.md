@@ -28,8 +28,8 @@ You can easily create - i.e. stub out - a new REST API resource (or "service") v
 
 The resourceName project property is required; it is used to name the resource file and its namespace. The following files will be created in your project:
 
-1. src/main/xqy/services/sample.xqy
-1. src/main/xqy/services/metadata/sample.xml
+1. src/main/ml-modules/services/sample.xqy
+1. src/main/ml-modules/services/metadata/sample.xml
 
 The metadata file is used to provide metadata to the REST API when your resource is installed. You can customize this as you wish. 
 
@@ -43,7 +43,7 @@ where transformType defaults to "xqy" and can be either "xqy" or "xsl".
 
 This will create the following file in your project:
 
-1. src/main/xqy/transforms/sample.xqy
+1. src/main/ml-modules/transforms/sample.xqy
 
 ## Create a trigger
 
@@ -51,7 +51,7 @@ The [CreateTriggersTask](https://github.com/rjrudin/ml-gradle/blob/master/src/ma
 
 An example is shown below:
 
-    task createMyTrigger(type: com.marklogic.gradle.task.trigger.CreateTriggersTask) {
+    task createMyTrigger(type: com.rjrudin.marklogic.gradle.task.trigger.CreateTriggersTask) {
       xccUrl = appConfig.contentXccUrl
       triggerName = "my-trigger"
       description = "This is an example of creating a trigger"
