@@ -6,7 +6,7 @@ One of the key features provided by the ml-java library is the ability to scan t
 1. Transforms
 1. Namespaces
 
-The main class for this feature is DefaultModulesLoader, which implements the ModulesLoader interface. This class requires a ML Java API DatabaseClient to allow it to connect to a REST API server. It then has a "loadModules" method that takes a File, which should be a directory reference. The class then looks for certain subdirectories in this directory. These subdirectories mirror that of the [ML8 samplestack architecture](https://github.com/marklogic/marklogic-samplestack/tree/develop/database ""). ML8 samplestack supports some features that are not present in ML7. Consequently, these are the directories that RestApiModulesLoader will look for:
+The main class for this feature is DefaultModulesLoader, which implements the ModulesLoader interface. This class requires a ML Java API DatabaseClient to allow it to connect to a REST API server. It then has a "loadModules" method that takes a File, which should be a directory reference. The class then looks for certain subdirectories in this directory. These subdirectories mirror that of the [ML8 samplestack architecture](https://github.com/marklogic/marklogic-samplestack/tree/develop/database ""). These are the directories that RestApiModulesLoader will look for:
 
 1. /ext - Assets are stored here. The path of an asset relative to the parent directory of /ext will match the directory that the module is loaded into.
 1. /options - Search options are stored here. The name of the file (minus the extension) is used to name the search options loaded into ML.
