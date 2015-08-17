@@ -6,6 +6,11 @@ The pages on the right cover ml-gradle tasks and features for both ml-gradle 1 (
 
 ### Frequently Asked Questions
 
+**Where should I start to learn ml-gradle?**
+
+By all means, start by examining the [sample-project build file](https://github.com/rjrudin/ml-gradle/tree/master/sample-project). Documentation has a nasty habit of not being kept up-to-date, while executable code tends to stay in sync with reality. The sample-project is intended to show all the different features of ml-gradle in executable form with comments to explain what's going on. 
+
+
 **How do I override properties for local development?**
 
 Gradle reads all of its properties from a single file - gradle.properties. Typically, you'll have these properties default to values that are useful for local development. But sometimes, a developer may want to override some of them - but without modifying gradle.properties. Check out the [sample-project build file](https://github.com/rjrudin/ml-gradle/blob/master/sample-project/build.gradle#L28) for an example of how to apply a "local.gradle" file (note that this has nothing to do with ml-gradle, it's just a Gradle technique).
