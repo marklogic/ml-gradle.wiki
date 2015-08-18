@@ -4,7 +4,7 @@ The main benefit of using MlcpTask vs JavaExec is that MlcpTask will pull host/x
 
 MlcpTask also provides task properties for a subset of mlcp's command-line arguments. These are just syntactic sugar - since MlcpTask extends JavaExec, you can always pass properties through JavaExec's "args" property.
 
-Below is an example of using MlcpTask and pulling in the mlcp dependencies:
+Below is an example of using MlcpTask and pulling in the mlcp dependencies (this omits the configuration needed for pulling in ml-gradle - see [the sample-project build file](https://github.com/rjrudin/ml-gradle/blob/master/sample-project/build.gradle) for a more complete example, which shows both import and export tasks):
 
     configurations {
       mlcp
