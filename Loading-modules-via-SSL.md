@@ -1,0 +1,8 @@
+ml-gradle and its underlying libraries - ml-javaclient-util and ml-app-deployer - provide support for creating an app server with a certificate template and then, in the case of a REST API server, loading modules via an SSL connection with that server.
+
+[sample-project](https://github.com/rjrudin/ml-gradle/tree/master/sample-project) shows an example of how this works - here are the moving parts:
+
+- A [certificate template config file](https://github.com/rjrudin/ml-gradle/tree/master/sample-project/src/main/ml-config/security/certificate-templates) defines the template configuration.
+- The [REST API server file](https://github.com/rjrudin/ml-gradle/blob/master/sample-project/src/main/ml-config/servers/rest-api-server.json) includes a reference to the SSL certificate template (see https://github.com/rjrudin/ml-gradle/wiki/Referring-to-a-resource-by-its-ID for how this ID reference works).
+- The [build.gradle](https://github.com/rjrudin/ml-gradle/blob/master/sample-project/build.gradle) file adds an instance of GenerateTemporaryCertificateCommand to the mlDeploy task. This temporary certificate is then used by the REST API server (the management API offers other options for generating real certificates). Without generating this certificate, the REST API server won't be able to accept HTTP or HTTPS connections.
+- [gradle.properties](https://github.com/rjrudin/ml-gradle/blob/master/sample-project/gradle.properties) includes mlSimpleSsl=true. This tells ml-gradle to use a very basic SSLContext and SSLHostnameVerifier (basic in that they do no validation) when loading modules into a REST API server.
