@@ -6,3 +6,14 @@ ml-gradle and its underlying libraries - ml-javaclient-util and ml-app-deployer 
 - The [REST API server file](https://github.com/rjrudin/ml-gradle/blob/master/sample-project/src/main/ml-config/servers/rest-api-server.json) includes a reference to the SSL certificate template (see https://github.com/rjrudin/ml-gradle/wiki/Referring-to-a-resource-by-its-ID for how this ID reference works).
 - The [build.gradle](https://github.com/rjrudin/ml-gradle/blob/master/sample-project/build.gradle) file adds an instance of GenerateTemporaryCertificateCommand to the mlDeploy task. This temporary certificate is then used by the REST API server (the management API offers other options for generating real certificates). Without generating this certificate, the REST API server won't be able to accept HTTP or HTTPS connections.
 - [gradle.properties](https://github.com/rjrudin/ml-gradle/blob/master/sample-project/gradle.properties) includes mlSimpleSsl=true. This tells ml-gradle to use a very basic SSLContext and SSLHostnameVerifier (basic in that they do no validation) when loading modules into a REST API server.
+
+Instead of using mlSimpleSsl, you can always configure your own SSLContext and SSLHostnameVerifier. The [AppConfig](https://github.com/rjrudin/ml-app-deployer/blob/master/src/main/java/com/rjrudin/marklogic/appdeployer/AppConfig.java) instance that is stored under the key "mlAppConfig" by ml-gradle has properties named "restSslContext" and "restSslHostnameVerifier" for these objects. You can set these to anything in your build.gradle file - here's a pseudocode example:
+
+    ext {
+      def mySSLContext = write any Groovy code you want to create your own SSLContext
+      def mySSLHostnameVerifier = write any Groovy code you want to create your own SSLHostnameVerifier
+      mlAppConfig.restSslContext = mySSLContext
+      mlAppConfig.restSslHostnameVerifier = mySSLHostnameVerifier
+    }
+
+Note that SSLHostnameVerifier is a [MarkLogic Java Client class](http://docs.marklogic.com/javadoc/client/com/marklogic/client/DatabaseClientFactory.SSLHostnameVerifier.html). It includes a few built-in implementations that may suffice for you. 
