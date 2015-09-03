@@ -2,8 +2,8 @@ See the [flexrep-example project](https://github.com/rjrudin/ml-gradle/tree/mast
 
 You can try this project out locally by doing the following:
 
-# Clone this repository
-# cd examples/flexrep-project
-# gradle mlDeploy
+1. Clone this repository
+1. cd examples/flexrep-project
+1. gradle mlDeploy
 
 See the comments in the build.gradle file for more info, along with the README files in the ml-config directories in the project. 
