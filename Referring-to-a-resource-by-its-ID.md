@@ -2,4 +2,4 @@ In some cases, a resource - such as an app server - must refer to another resour
 
 See how [ml-app-deployer supports this](https://github.com/rjrudin/ml-app-deployer/wiki/Referring-to-a-resource-by-its-ID). 
 
-The sample-project [includes an example of this too](https://github.com/rjrudin/ml-gradle/blob/master/sample-project/src/main/ml-config/servers/xdbc-server.xml). 
+The sample-project [includes an example of this too](https://github.com/rjrudin/ml-gradle/blob/master/examples/sample-project/src/main/ml-config/servers/xdbc-server.xml). 
