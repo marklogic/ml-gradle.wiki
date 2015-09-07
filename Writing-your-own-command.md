@@ -7,4 +7,4 @@ But, in some cases, you'll want to insert new steps in the middle of the deploym
 
 Now, when you run "gradle mlDeploy", your command will be executed. If you need to perform some cleanup work during "gradle mlUndeploy", then just make your Command implementation implement [UndoableCommand](https://github.com/rjrudin/ml-app-deployer/blob/master/src/main/java/com/rjrudin/marklogic/appdeployer/command/UndoableCommand.java). 
 
-For an example of this, see the custom command class that's defined in the [sample-project Gradle build file](https://github.com/rjrudin/ml-gradle/blob/master/sample-project/build.gradle). 
+For an example of this, see the custom command class that's defined in the [sample-project Gradle build file](https://github.com/rjrudin/ml-gradle/blob/master/examples/sample-project/build.gradle). 
