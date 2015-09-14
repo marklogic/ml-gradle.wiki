@@ -1,0 +1,3 @@
+See the [failover example project](https://github.com/rjrudin/ml-gradle/tree/master/examples/failover-project) for an example of how to configure failover - i.e. forest replicas - for any primary forest, including the out-of-the-box forests such as Security, Schemas, and App-Services.
+
+The [Management API for forests](http://docs.marklogic.com/REST/POST/manage/v2/forests) also allows for easy configuration of replicas for your application's forests. 
