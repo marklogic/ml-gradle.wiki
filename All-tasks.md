@@ -1,0 +1,151 @@
+This is a list of all of the tasks registered by ml-gradle as of version 2.0b13. You can see the same list by running "gradle tasks".
+
+Ml-gradle Admin tasks
+---------------------
+mlInit - Perform a one-time initialization of a MarkLogic server
+
+mlInstallAdmin - Perform a one-time installation of an admin user
+
+Ml-gradle Alert tasks
+---------------------
+mlDeleteAllAlertConfigs - Delete all alert configs, which also deletes all of the actions rules associated with them
+
+mlDeployAlerting - Deploy each alerting resource - configs, actions, and rules
+
+Ml-gradle Cluster tasks
+-----------------------
+mlDisableSslFips - Disable SSL FIPS across the cluster
+
+mlEnableSslFips - Enable SSL FIPS across the cluster
+
+Ml-gradle CPF tasks
+-------------------
+mlDeployCpf - Deploy each CPF resource - domains, pipelines, and CPF configs
+
+mlLoadDefaultPipelines - Load default pipelines into a triggers database
+
+mlRedeployCpf - Clears the triggers database and then calls mlDeployCpf; be sure to reload custom triggers after doing this, as they will be deleted as well
+
+Ml-gradle Database tasks
+------------------------
+mlClearContentDatabase - Deletes all documents in the content database; requires -PdeleteAll=true to be set so you don't accidentally do this
+
+mlClearModulesDatabase - Deletes potentially all of the documents in the modules database; has a property for excluding documents from deletion
+
+mlClearSchemasDatabase - Deletes all documents in the schemas database
+
+mlClearTriggersDatabase - Deletes all documents in the triggers database
+
+mlDeployDatabases - Deploy each database, updating it if it exists
+
+Ml-gradle Deploy tasks
+----------------------
+mlDeploy - Deploys the application and allows for additional steps via mlPostDeploy.dependsOn
+
+mlPostDeploy - Add dependsOn to this task to add tasks at the end of mlDeploy
+
+mlPostUndeploy - Add dependsOn to this task to add tasks at the end of mlUndeploy
+
+mlRedeploy - Clears the modules database and then deploys the application
+
+mlUndeploy - Undeploys the application and allows for additional steps via mlPostUndeploy.dependsOn
+
+Ml-gradle Development tasks
+---------------------------
+mlCreateResource - Create a new resource extension in the modules services directory
+
+mlCreateTransform - Create a new transform in the modules transforms directory
+
+mlPrepareRestApiDependencies - Downloads (if necessary) and unzips in the build directory all mlRestApi dependencies
+
+mlScaffold - Generate project scaffold for a new project
+
+Ml-gradle Flexible Replication tasks
+------------------------------------
+mlDeleteAllFlexrepConfigs - Delete all Flexrep configs and their associated targets
+
+mlDeployFlexrep - Deploy Flexrep configs and targets
+
+Ml-gradle Forest tasks
+----------------------
+mlConfigureForestReplicas - Deprecated - configure forest replicas via the command.forestNamesAndReplicaCounts map
+
+mlDeleteForestReplicas - Delete forest replicas via the command.forestNamesAndReplicaCounts map
+
+mlDeployForestReplicas - Prefer this over mlConfigureForestReplicas; it does the same thing, but uses the 
+
+ConfigureForestReplicasCommand that is used by mlDeploy
+
+Ml-gradle General tasks
+-----------------------
+mlPrintCommands - Print information about each command used by mlDeploy and mlUndeploy
+
+Ml-gradle Group tasks
+---------------------
+mlDeployGroups - Deploy each group, updating it if it exists
+
+Ml-gradle Modules tasks
+-----------------------
+mlDeleteModuleTimestampsFile - Delete the properties file in the build directory that keeps track of when each module was last loaded
+
+mlLoadModules - Loads modules from directories defined by mlAppConfig or via a property on this task
+
+mlReloadModules - Reloads modules by first clearing the modules database and then loading modules
+
+mlWatch - Run a loop that checks for new/modified modules every second and loads any that it finds
+
+Ml-gradle Security tasks
+------------------------
+mlDeployAmps - Deploy each amp, updating it if it exists
+
+mlDeployCertificateAuthorities - Deploy each certificate authority, updating it if it exists
+
+mlDeployCertificateTemplates - Deploy each certificate template, updating it if it exists
+
+mlDeployExternalSecurity - Deploy external security configurations, updating each if it exists
+
+mlDeployPrivileges - Deploy each privilege, updating it if it exists
+
+mlDeployProtectedCollections - Deploy each protected collection, updating it if it exists
+
+mlDeployRoles - Deploy each role, updating it if it exists
+
+mlDeploySecurity - Deploy each security resource, updating it if it exists
+
+mlDeployUsers - Deploy each user, updating it if it exists
+
+mlUndeployAmps - Undeploy (delete) each amp
+
+mlUndeployCertificateTemplates - Undeploy (delete) each certificate template
+
+mlUndeployExternalSecurity - Undeploy (delete) each external security configuration
+
+mlUndeployPrivileges - Undeploy (delete) each privilege
+
+mlUndeployProtectedCollections - Undeploy (delete) each protected collection
+
+mlUndeployRoles - Undeploy (delete) each role
+
+mlUndeploySecurity - Undeploy (delete) all security resources
+
+mlUndeployUsers - Undeploy (delete) each user
+
+Ml-gradle Server tasks
+----------------------
+mlDeployServers - Updates the REST API server (if it exists) and deploys each other server, updating it if it exists
+
+Ml-gradle SQL tasks
+-------------------
+mlDeployViewSchemas - Deploy each SQL view schema, updating it if it exists
+
+Ml-gradle Task tasks
+--------------------
+mlDeleteAllTasks - Delete all scheduled tasks in the cluster
+
+mlDeployTasks - Deploy each scheduled task, updating it if it exists
+
+mlUndeployTasks - Undeploy (delete) each scheduled task
+
+Ml-gradle Trigger tasks
+-----------------------
+mlDeployTriggers - Deploy each trigger, updating it if it exists
