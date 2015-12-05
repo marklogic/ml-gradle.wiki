@@ -1,5 +1,7 @@
 This is a list of all of the tasks registered by ml-gradle as of version 2.0b13. You can see the same list by running "gradle tasks".
 
+Don't forget that you can also [write your own tasks](https://github.com/rjrudin/ml-gradle/wiki/Writing-your-own-management-task). 
+
 Ml-gradle Admin tasks
 ---------------------
 mlInit - Perform a one-time initialization of a MarkLogic server
