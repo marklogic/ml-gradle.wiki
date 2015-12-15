@@ -2,6 +2,8 @@
 
 ml-gradle, with ml-app-deployer, now provides support for Groovy-based scripting against the Management API. The code is currently on the feature/resource-api branch in each project, with the bulk of it being in [the ml-app-deployer branch](https://github.com/rjrudin/ml-app-deployer/tree/feature/resource-api/src/main/java/com/rjrudin/marklogic/mgmt/api). 
 
+From a high level, the API is simple - there's an instance of the API class that provides methods for obtaining instances of classes that subclass the Resource class. The Resource class provides common methods like "save", "list", and "delete", and subclasses have resource-specific methods, such as the Database class has "merge" and "clear" methods. 
+
 Below is a quick overview of what you can do.
 
 ### Running the shell
@@ -42,6 +44,12 @@ And you can then print out the JSON:
 
     db.json
 
+This works for any other resource too.
+
+### See all the databases
+    ml.db().list()
+
+This works for any other resource too.
 
 ### Attaching a forest to a database
 
