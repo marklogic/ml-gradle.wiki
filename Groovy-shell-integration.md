@@ -4,7 +4,11 @@ ml-gradle, with ml-app-deployer, now provides support for Groovy-based scripting
 
 From a high level, the API is simple - there's an instance of the API class that provides methods for obtaining instances of classes that subclass the Resource class. The Resource class provides common methods like "save", "list", and "delete", and subclasses have resource-specific methods, such as the Database class has "merge" and "clear" methods. 
 
-Below is a quick overview of what you can do.
+Below is a quick overview of what you can do. To try this out, just do the following:
+
+1. Clone this repository
+1. Checkout the feature/resource-api branch
+1. cd examples/shell-project
 
 ### Running the shell
     gradle -q shell
