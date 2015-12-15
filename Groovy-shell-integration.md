@@ -80,6 +80,27 @@ Or you can instantiate a RestApi object and configure it before saving it:
     app.port = 8008
     app.save()
 
+### Create an app server
+
+Very similar to working with databases and forests:
+
+    s = ml.server("my-server") // or ml.server("my-server", port)
+    s.port = 8010
+    s.serverType = "odbc"
+    s.save()
+
+### Create users and roles and other security resources
+
+After reading what's above, this should be just what you expect:
+
+    user = ml.user("my-user")
+    user.description = "Just more examples of configuring resource objects and saving them"
+    user.save()
+    role = ml.role("my-role")
+    role.save()
+    user.addRole(role)
+    user.save()
+
 ### Restarting the cluster
     ml.restart()
 
