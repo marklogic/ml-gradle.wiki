@@ -32,7 +32,59 @@ And then modify some properties:
     db.maintainLastModified = true
     db.save()
 
-### Adding a forest to a database
+### Get a database
+
+When you call "ml.db(name)", the API will see if the database exists, and if so, it will populate the Database object based on the JSON it gets from the Management API:
+
+    db = ml.db("my-db")
+
+And you can then print out the JSON:
+
+    db.json
 
 
+### Attaching a forest to a database
 
+The API offers a few ways to do this - you can do it in multiple steps:
+
+    db = ml.db("my-db") // assuming it exists already
+    f1 = ml.forest("my-forest-1")
+    f1.save()
+    f2 = ml.forest("my-forest-2")
+    f2.save()
+    db.addForest(f1)
+    db.addForest(f2)
+    db.save()
+
+Or you could use some convenience methods on the Database class:
+
+    db.attach(f1)
+    db.attach(f2)
+
+Or you could create the forest and attach it in one step:
+
+    db.attachNewForest("my-forest-1")
+    db.attachNewForest("my-forest-2")
+
+### Create a REST API application
+
+A REST API application is different from a Database or a Forest or any other resource - it's not really a resource, it's a collection of resources. So while there's a "RestApi" class, it's not a resource, it's just a Java class for configuring a new REST API application. The API then has methods for quickly creating a REST API application:
+
+    ml.createRestApi("my-app")
+    ml.createRestApi("my-app", 8008)
+
+Or you can instantiate a RestApi object and configure it before saving it:
+
+    app = ml.restApi("my-app")
+    app.forestsPerHost = 2
+    app.port = 8008
+    app.save()
+
+### Restarting the cluster
+    ml.restart()
+
+Or:
+
+    ml.cluster().restart()
+
+With the latter exposing a Cluster object that you can then do other things with. 
