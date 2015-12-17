@@ -7,7 +7,6 @@ From a high level, the API is simple - there's an instance of the API class that
 Below is a quick overview of what you can do. To try this out, just do the following:
 
 1. Clone this repository
-1. Checkout the feature/resource-api branch
 1. cd examples/shell-project
 
 ### Running the shell
@@ -112,6 +111,12 @@ After reading what's above, this should be just what you expect:
     role.save()
     user.addRole(role)
     user.save()
+
+### Adding/remove trace events
+The vast majority of the time, ML apps are deployed to the "Default" group, so the API object has some convenience methods for adding and removing trace events on the Default group:
+
+    ml.trace("my-trace-1", "my-trace-2")
+    ml.untrace("ml-trace-2")
 
 ### Restarting the cluster
     ml.restart()
