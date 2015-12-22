@@ -4,7 +4,7 @@ The pages on the right cover ml-gradle tasks and features for both ml-gradle 1 (
 * The "Content Pump" and "Corb" pages cover how ml-gradle supports using these tools.
 * To extend ml-gradle with new functionality that utilizes the MarkLogic Management REST API, check out the "Writing your own management task" and "Writing your own command" pages.
 
-### Frequently Asked Questions
+## Frequently Asked Questions
 
 **Where should I start to learn ml-gradle?**
 
@@ -19,6 +19,10 @@ Gradle reads all of its properties from a single file - gradle.properties. Typic
 **How do I override properties when deploying to a particular environment?**
 
 Similar to overriding properties for local development above, the [sample-project build file](https://github.com/rjrudin/ml-gradle/blob/master/sample-project/build.gradle#L21) has a technique for doing this. Again, this is not specific to ml-gradle, it's just a Gradle technique.
+
+**How are the tokens set in configuration files?**
+
+The mlAppConfig.customTokens property in a build.gradle file translates to the customTokens Map on an instance of [AppConfig](https://github.com/rjrudin/ml-app-deployer/blob/master/src/main/java/com/rjrudin/marklogic/appdeployer/AppConfig.java) in ml-app-deployer. For more information, see the [ml-app-deployer Wiki page](https://github.com/rjrudin/ml-app-deployer/wiki/Commands-and-tokens).
 
 **How do I add a new resource or transform?**
 
