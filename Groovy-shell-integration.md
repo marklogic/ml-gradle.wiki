@@ -21,6 +21,16 @@ This is a [groovysh command](http://www.groovy-lang.org/groovysh.html#GroovyShel
     :inspect (name of variable)
 This is a very helpful [groovysh command](http://www.groovy-lang.org/groovysh.html#GroovyShell-inspect) that pops open a little dialog that shows all the properties and methods of a variable.
 
+### Inspect the ml API object
+    :inspect ml
+This is an easy way to see all the methods you have at your disposal via the ml object.
+
+### Connect to another Mgmt API
+    :ml.connect("host")
+    :ml.connect("host", "managerUsername", "managerPassword")
+    :ml.connect("host", "managerUsername", "managerPassword", "adminUsername", "adminPassword")
+By default, the API object will connect to the host in your gradle.properties file, using the standard ml-gradle properties to determine who your manage-admin user is and who your admin user is. But once you're in the shell, you can use the connect method to connect to any ML cluster. The first method above assumes that the username/password combos are the same as your current connection.
+
 ### Create a database
     db = ml.db("my-db")
 This expression instantiates a new instance of the Database class with a variable name of "db". It's not saved yet - to do that, just call:
