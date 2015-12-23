@@ -23,7 +23,7 @@ We also need to tell Corb where these modules are. One convention is to use "/ex
 
 So with this in mind, let's look at a basic configuration of CorbTask:
 
-    task runCorb(type: com.rjrudin.marklogic.gradle.task.CorbTask) {
+    task runCorb(type: com.marklogic.gradle.task.CorbTask) {
       classpath = configurations.corb
       moduleRoot = "/ext/sample/corb/"
       modulePrefix = "test"
@@ -38,7 +38,7 @@ In a typical development cycle, you'll probably make tweaks to your URIs/transfo
 
 If you find yourself writing a lot of Corb tasks in your Gradle file, you may end up repeating the same classpath, moduleRoot, and threadCount. In that case, you may want to make a helper class as shown below:
 
-    class MyCorbTask extends com.rjrudin.marklogic.gradle.task.CorbTask {
+    class MyCorbTask extends com.marklogic.gradle.task.CorbTask {
       @TaskAction
       @Override
       public void exec() {
