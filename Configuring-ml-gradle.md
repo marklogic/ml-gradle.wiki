@@ -23,3 +23,13 @@ Each of those objects can be manipulated within a Gradle "ext" block. The most l
     }
 
 The instance of AppConfig that's stored under the property name "mlAppConfig" is very important, as it's passed to each of the [Command](https://github.com/rjrudin/ml-app-deployer/blob/master/src/main/java/com/marklogic/appdeployer/command/Command.java) objects that are invoked when you run "gradle mlDeploy" and "gradle mlUndeploy". By manipulating a property on AppConfig, you don't have to know what command to modify or even what command uses the property. 
+
+If needed, you can always fiddle with the set of commands that are run during mlDeploy/mlUndeploy (this is shown in sample-project as well):
+
+    ext {
+      mlAppDeployer.commands.add(new MyCommand()) // MyCommand would be a class defined in the build.gradle file
+      mlAppDeployer.getCommands().remove(mlAppDeployer.getCommand("DeployRestApiServersCommand")) // remove a command that you don't want to use
+      mlAppDeployer.getCommand("DeployContentDatabaseCommand").setDatabaseFilename("my-content-database.xml") // change the default database filename for the content database
+    }
+
+The list of commands loaded into mlAppDeployer can be found in the [MarkLogicPlugin class](https://github.com/rjrudin/ml-gradle/blob/master/src/main/groovy/com/marklogic/gradle/MarkLogicPlugin.groovy#L279) (look for the newAppDeployer method). 
