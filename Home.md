@@ -10,6 +10,9 @@ The pages on the right cover ml-gradle tasks and features for both ml-gradle 1 (
 
 By all means, start by examining the [sample-project build file](https://github.com/rjrudin/ml-gradle/tree/master/sample-project). Documentation has a nasty habit of not being kept up-to-date, while executable code tends to stay in sync with reality. The sample-project is intended to show all the different features of ml-gradle in executable form with comments to explain what's going on. 
 
+**But how does ml-gradle really work?**
+
+See [How ml-gradle works](https://github.com/rjrudin/ml-gradle/wiki/How-ml-gradle-works).
 
 **How do I override properties for local development?**
 
