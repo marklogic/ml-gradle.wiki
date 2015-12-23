@@ -7,7 +7,7 @@ Of course, all of the files under src/main/ml-config can be considered configura
 
 ##Properties
 
-The [example projects](https://github.com/rjrudin/ml-gradle/tree/master/examples) in this repository show the different properties you can set in gradle.properties. For a complete list though, take a look at the [factory class in ml-app-deployer](https://github.com/rjrudin/ml-app-deployer/blob/master/src/main/java/com/marklogic/appdeployer/DefaultAppConfigFactory.java) that reads properties from a property source object (the PropertySource interface exists to hide where the properties come from - in ml-gradle, they come from the Gradle Project class, whereas in other environments, using system properties or a java.util.Properties may be desired). The AppConfig object produced by that factory is very important and is discussed below.
+The [example projects](https://github.com/rjrudin/ml-gradle/tree/master/examples), particularly the sample-project, in this repository show the different properties you can set in gradle.properties. For a complete list though, take a look at the [factory class in ml-app-deployer](https://github.com/rjrudin/ml-app-deployer/blob/master/src/main/java/com/marklogic/appdeployer/DefaultAppConfigFactory.java) that reads properties from a property source object (the PropertySource interface exists to hide where the properties come from - in ml-gradle, they come from the Gradle Project class, whereas in other environments, using system properties or a java.util.Properties may be desired). The AppConfig object produced by that factory is very important and is discussed below.
 
 ##Scripting
 
