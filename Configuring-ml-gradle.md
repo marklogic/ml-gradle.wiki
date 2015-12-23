@@ -3,7 +3,7 @@ ml-gradle is configured via two ways:
 1. Properties in gradle.properties
 2. Scripting in build.gradle
 
-Of course, all of the files under src/main/ml-config can be considered configuration as well, but those are configuration files sent to MarkLogic. This page discusses how to modify how ml-gradle works, not what payloads it sends to MarkLogic - configuring the latter is simply a matter of adding and modifying configuration files under src/main/ml-config.
+Of course, all of the files under src/main/ml-config can be considered configuration as well, but those are configuration files sent to MarkLogic. This page discusses how to modify how ml-gradle works, which includes what tokens it can replace in configuration files. 
 
 ##Properties
 
