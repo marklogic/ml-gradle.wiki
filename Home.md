@@ -22,7 +22,7 @@ Similar to overriding properties for local development above, the [sample-projec
 
 **How are the tokens set in configuration files?**
 
-The mlAppConfig.customTokens property in a build.gradle file translates to the customTokens Map on an instance of [AppConfig](https://github.com/rjrudin/ml-app-deployer/blob/master/src/main/java/com/rjrudin/marklogic/appdeployer/AppConfig.java) in ml-app-deployer. For more information, see the [ml-app-deployer Wiki page](https://github.com/rjrudin/ml-app-deployer/wiki/Commands-and-tokens).
+The mlAppConfig.customTokens property in a build.gradle file translates to the customTokens Map on an instance of [AppConfig](https://github.com/rjrudin/ml-app-deployer/blob/master/src/main/java/com/marklogic/appdeployer/AppConfig.java) in ml-app-deployer. For more information, see the [ml-app-deployer Wiki page](https://github.com/rjrudin/ml-app-deployer/wiki/Commands-and-tokens).
 
 **How do I add a new resource or transform?**
 
