@@ -39,3 +39,7 @@ The [disconnected-project build file](https://github.com/rjrudin/ml-gradle/blob/
 **Do the names of configuration files matter?**
 
 They only matter for ordering purposes when ml-gradle processes each file in a directory. And so far, that only matters for roles - since a role can depend on another role, it's important that you can use the file name to control the order in which each file is processed (and the order is alphabetic). Otherwise, the name of the file has no bearing at all on what's actually sent to the management REST API - the contents of the file are what's read in and sent in the request. 
+
+**How do I extend ml-gradle?**
+
+The easiest way to extend what ml-gradle can do is by [writing your own commands](https://github.com/rjrudin/ml-gradle/wiki/Writing-your-own-command) and [writing your own tasks](https://github.com/rjrudin/ml-gradle/wiki/Writing-your-own-management-task).
