@@ -20,6 +20,10 @@ Gradle reads all of its properties from a single file - gradle.properties. Typic
 
 Similar to overriding properties for local development above, the [sample-project build file](https://github.com/rjrudin/ml-gradle/blob/master/sample-project/build.gradle#L21) has a technique for doing this. Again, this is not specific to ml-gradle, it's just a Gradle technique.
 
+**What are all the different ways to configure ml-gradle?**
+
+See [Configuring ml-gradle](https://github.com/rjrudin/ml-gradle/wiki/Configuring-ml-gradle).
+
 **How are the tokens set in configuration files?**
 
 The mlAppConfig.customTokens property in a build.gradle file translates to the customTokens Map on an instance of [AppConfig](https://github.com/rjrudin/ml-app-deployer/blob/master/src/main/java/com/marklogic/appdeployer/AppConfig.java) in ml-app-deployer. For more information, see the [ml-app-deployer Wiki page](https://github.com/rjrudin/ml-app-deployer/wiki/Commands-and-tokens).
