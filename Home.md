@@ -8,7 +8,7 @@ The pages on the right cover ml-gradle tasks and features for both ml-gradle 1 (
 
 **Where should I start to learn ml-gradle?**
 
-By all means, start by examining the [sample-project build file](https://github.com/rjrudin/ml-gradle/tree/master/sample-project). Documentation has a nasty habit of not being kept up-to-date, while executable code tends to stay in sync with reality. The sample-project is intended to show all the different features of ml-gradle in executable form with comments to explain what's going on. 
+By all means, start by examining the [sample-project build file](https://github.com/rjrudin/ml-gradle/tree/master/examples/sample-project). Documentation has a nasty habit of not being kept up-to-date, while executable code tends to stay in sync with reality. The sample-project is intended to show all the different features of ml-gradle in executable form with comments to explain what's going on. 
 
 **But how does ml-gradle really work?**
 
@@ -16,12 +16,12 @@ See [How ml-gradle works](https://github.com/rjrudin/ml-gradle/wiki/How-ml-gradl
 
 **How do I override properties for local development?**
 
-Gradle reads all of its properties from a single file - gradle.properties. Typically, you'll have these properties default to values that are useful for local development. But sometimes, a developer may want to override some of them - but without modifying gradle.properties. Check out the [sample-project build file](https://github.com/rjrudin/ml-gradle/blob/master/sample-project/build.gradle#L28) for an example of how to apply a "local.gradle" file (note that this has nothing to do with ml-gradle, it's just a Gradle technique).
+Gradle reads all of its properties from a single file - gradle.properties. Typically, you'll have these properties default to values that are useful for local development. But sometimes, a developer may want to override some of them - but without modifying gradle.properties. Check out the [sample-project build file](https://github.com/rjrudin/ml-gradle/blob/master/examples/sample-project/build.gradle#L28) for an example of how to apply a "local.gradle" file (note that this has nothing to do with ml-gradle, it's just a Gradle technique).
 
 
 **How do I override properties when deploying to a particular environment?**
 
-Similar to overriding properties for local development above, the [sample-project build file](https://github.com/rjrudin/ml-gradle/blob/master/sample-project/build.gradle#L21) has a technique for doing this. Again, this is not specific to ml-gradle, it's just a Gradle technique.
+Similar to overriding properties for local development above, the [sample-project build file](https://github.com/rjrudin/ml-gradle/blob/master/examples/sample-project/build.gradle#L21) has a technique for doing this. Again, this is not specific to ml-gradle, it's just a Gradle technique.
 
 **What are all the different ways to configure ml-gradle?**
 
@@ -41,7 +41,7 @@ You can put a search options file at src/main/ml-modules/options, and when you r
 
 **How do I perform a deployment in an environment that doesn't have access to my dependency repositories?**
 
-The [disconnected-project build file](https://github.com/rjrudin/ml-gradle/blob/master/disconnected-project/build.gradle) shows a non-ml-gradle-specific way of creating a package that can be used for offline/disconnected depoyments that don't depend on any repositories. 
+The [disconnected-project build file](https://github.com/rjrudin/ml-gradle/blob/master/examples/disconnected-project/build.gradle) shows a non-ml-gradle-specific way of creating a package that can be used for offline/disconnected depoyments that don't depend on any repositories. 
 
 **Do the names of configuration files matter?**
 
