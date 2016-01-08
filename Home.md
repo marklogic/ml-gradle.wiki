@@ -16,12 +16,12 @@ See [How ml-gradle works](https://github.com/rjrudin/ml-gradle/wiki/How-ml-gradl
 
 **How do I override properties for local development?**
 
-Gradle reads all of its properties from a single file - gradle.properties. Typically, you'll have these properties default to values that are useful for local development. But sometimes, a developer may want to override some of them - but without modifying gradle.properties. Check out the [sample-project build file](https://github.com/rjrudin/ml-gradle/blob/master/examples/sample-project/build.gradle#L28) for an example of how to apply a "local.gradle" file (note that this has nothing to do with ml-gradle, it's just a Gradle technique).
+Gradle reads all of its properties from a single file - gradle.properties. Typically, you'll have these properties default to values that are useful for local development. But sometimes, a developer may want to override some of them - but without modifying gradle.properties. Check out the [sample-project build file](https://github.com/rjrudin/ml-gradle/blob/master/examples/sample-project/build.gradle#L23) for an example of how to apply a "local.gradle" file (note that this has nothing to do with ml-gradle, it's just a Gradle technique).
 
 
 **How do I override properties when deploying to a particular environment?**
 
-Similar to overriding properties for local development above, the [sample-project build file](https://github.com/rjrudin/ml-gradle/blob/master/examples/sample-project/build.gradle#L21) has a technique for doing this. Again, this is not specific to ml-gradle, it's just a Gradle technique.
+Similar to overriding properties for local development above, the [sample-project build file](https://github.com/rjrudin/ml-gradle/blob/master/examples/sample-project/build.gradle#L11) has a technique for doing this. Again, this is not specific to ml-gradle, it's just a Gradle technique.
 
 **What are all the different ways to configure ml-gradle?**
 
