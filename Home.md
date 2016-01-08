@@ -8,7 +8,7 @@ The pages on the right cover ml-gradle tasks and features for both ml-gradle 1 (
 
 **Where should I start to learn ml-gradle?**
 
-By all means, start by examining the [sample-project build file](https://github.com/rjrudin/ml-gradle/tree/master/examples/sample-project). Documentation has a nasty habit of not being kept up-to-date, while executable code tends to stay in sync with reality. The sample-project is intended to show all the different features of ml-gradle in executable form with comments to explain what's going on. 
+Start by examining the [sample-project build file](https://github.com/rjrudin/ml-gradle/tree/master/examples/sample-project). The sample-project is intended to show many different features of ml-gradle in executable form with comments to explain what's going on. The [examples directory](https://github.com/rjrudin/ml-gradle/tree/master/examples) includes several other projects to demonstrate other features of ml-gradle. 
 
 **But how does ml-gradle really work?**
 
