@@ -1,4 +1,4 @@
-These tasks are present in both ml-gradle 1.* and 2.*.
+You can run "gradle tasks" to see all the tasks that ml-gradle offers. Below are some of the more commonly used tasks with a description of how each one works. 
 
 ## Automatically load new/modified modules
 
@@ -45,31 +45,11 @@ This will create the following file in your project:
 
 1. src/main/ml-modules/transforms/sample.xqy
 
-## Create a trigger
-
-The [CreateTriggersTask](https://github.com/rjrudin/ml-gradle/blob/master/src/main/groovy/com/marklogic/gradle/task/trigger/CreateTriggersTask.groovy) (which is mistakenly named "CreateTriggers" instead of "CreateTrigger") allows you to create a trigger in your application's triggers database. The task assumes a number of defaults for the various inputs for creating a trigger. 
-
-An example is shown below:
-
-    task createMyTrigger(type: com.rjrudin.marklogic.gradle.task.trigger.CreateTriggersTask) {
-      xccUrl = appConfig.contentXccUrl
-      triggerName = "my-trigger"
-      description = "This is an example of creating a trigger"
-      dataEventCommit = "post"
-      dataEventScopeArgs = ["some-collection"]
-      dataEventContentArgs = ["create", "modify", "delete"]
-      moduleRoot = "/"
-      modulePath = "/ext/sample-app/triggers/my-trigger.xqy"
-    }
-
-
 ## Loading modules
 
 gradle mlLoadModules
 
-The purpose of this task is to use the Client REST API to load modules from one or more directory paths. This work of loading modules is handled by the DefaultModulesLoader class found in the ml-java module. See [[How modules are loaded]] for more information. 
-
-In ml-gradle 2.+, assets - those under /ext - are loaded by XCC by default, as this is typically much faster than loading each module one at a time via the REST API. 
+The purpose of this task is to use the Client REST API to load modules from one or more directory paths. This work of loading modules is handled by the DefaultModulesLoader class found in the ml-javaclient-util module. See [[How modules are loaded]] for more information. 
 
 By default, this task looks in the src/main/xqy directory for modules to load via the MarkLogic Service Extension REST API. This can be customized in the build.gradle file by modifying the "modulePaths" property in "mlAppConfig" (an instance of AppConfig added by MarkLogicPlugin). For example, a project may have both application modules and test modules that need to be loaded for testing purposes. The build.gradle for such a project would have the following script:
 
