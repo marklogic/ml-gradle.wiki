@@ -1,28 +1,44 @@
 You can run "gradle tasks" to see all the tasks that ml-gradle offers. Below are some of the more commonly used tasks with a description of how each one works. 
 
+## Deploying an application
+
+    gradle mlDeploy
+
+Perform a full deploy of an application - see the [README page and example applications](https://github.com/rjrudin/ml-gradle) for more info. Normally, after running this once, you won't run this too often, as there are dozens of more fine-grained tasks to deploy just the updated parts of an application (i.e. if you update a role, just run mlDeployRoles, which will be much faster than waiting for a full deploy to be performed).
+
+## Undeploying an application
+
+    gradle mlUndeploy
+
+Undeploys an application, removing all resources that are were deployed via mlDeploy.
+
+## Loading modules
+
+    gradle mlLoadModules
+
+Loads modules from one or more directory paths via the Client Rest API. See [[How modules are loaded]] for more information. 
+
 ## Automatically load new/modified modules
 
-"gradle mlWatch" - invokes the WatchTask. 
+    gradle mlWatch
 
-This runs an infinite loop, checking every second for modifications in the application's set of module paths. This is a useful task to run when you're developing modules and you only want to load what you've created/modified, and you don't want to have to run a command after every change to load your modules. 
+Runs an infinite loop, checking every second for modifications in the application's set of module paths. This is a useful task to run when you're developing modules and you only want to load what you've created/modified, and you don't want to have to run a command after every change to load your modules. It's very common to having this running all the time during development, only stopping it so that some other task can be run, and then firing it back up again. 
 
-See [[How modules are loaded]] for information on how modules are actually loaded. 
+## Reload modules
 
-Note that this does not yet account for deleted modules - i.e. it won't delete the corresponding module from the modules database. 
+    gradle mlReloadModules
+
+Combines mlClearModules and mlLoadModules together. This is useful to run when you want to ensure you have a clean modules database - i.e. some modules may have been deleted from your version control system, but they're still hanging out in your modules database. 
 
 ## Clearing the content database
 
-Call "gradle mlClearContentDatabase" (or usually "gradle mlclearcon") to delete all documents in your content database. You must include the property -PdeleteAll=true. This property is required to decrease the chance that you run this task accidentally. 
+    gradle mlClearContentDatabase -PdeleteAll=true
 
-## Clearing the modules database
-
-gradle mlClearModules
-
-Invokes the ClearModulesTask for clearing out all or most of the modules in a modules database. Useful for when you need to do a fresh load of modules because some of the ones in the modules database may have been deleted from your project. 
+Deletes all documents in your content database. You must include the property -PdeleteAll=true, which is required to decrease the chance that you run this task accidentally. 
 
 ## Create a new resource
 
-You can easily create - i.e. stub out - a new REST API resource (or "service") via the following command:
+You can create - i.e. stub out - a new REST API resource (or "service") via the following command:
 
     gradle mlCreateResource -PresourceName=sample
 
@@ -35,9 +51,9 @@ The metadata file is used to provide metadata to the REST API when your resource
 
 ## Create a new transform
 
-You can easily create - i.e. stub out - a new REST API transform via the following command:
+You can create - i.e. stub out - a new REST API transform via the following command:
 
-gradle mlCreateTransform -PtransformName=sample -PtransformType=xsl
+    gradle mlCreateTransform -PtransformName=sample -PtransformType=xsl
 
 where transformType defaults to "xqy" and can be either "xqy" or "xsl". 
 
@@ -45,23 +61,9 @@ This will create the following file in your project:
 
 1. src/main/ml-modules/transforms/sample.xqy
 
-## Loading modules
-
-gradle mlLoadModules
-
-The purpose of this task is to use the Client REST API to load modules from one or more directory paths. This work of loading modules is handled by the DefaultModulesLoader class found in the ml-javaclient-util module. See [[How modules are loaded]] for more information. 
-
-By default, this task looks in the src/main/xqy directory for modules to load via the MarkLogic Service Extension REST API. This can be customized in the build.gradle file by modifying the "modulePaths" property in "mlAppConfig" (an instance of AppConfig added by MarkLogicPlugin). For example, a project may have both application modules and test modules that need to be loaded for testing purposes. The build.gradle for such a project would have the following script:
-
-    ext {
-      mlAppConfig {
-        modulePaths = ["src/main/xqy", "src/test/xqy"]
-      }
-    }
-
 ## Preparing REST API dependencies
 
-gradle mlPrepareRestApiDependencies
+    gradle mlPrepareRestApiDependencies
 
 The purpose of this task is to take each of the dependencies declared in the "mlRestApi" configuration and unzip them to build directories that are then included in the list of directories configured by mlLoadModules. This task is implemented by PrepareRestApiDependenciesTask.groovy and is registered under mlPrepareRestApiDependencies by MarkLogicPlugin.
 
@@ -76,9 +78,3 @@ Here's a sample of an mlRestApi dependency:
     }
 
 The "prepared" depedencies will be unzipped under "build/mlRestApi" in your project directory. 
-
-## Reload modules
-
-gradle mlReloadModules
-
-This task simply combines mlClearModules and mlLoadModules together. This is useful to invoke when you want to ensure you have a clean modules database - i.e. some modules may have been deleted from your version control system, but they're still hanging out in your modules database. 
