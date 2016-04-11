@@ -12,7 +12,8 @@ And then we'll add a "corb" configuration and a couple dependencies for it:
     configurations { corb }
     dependencies {
       corb "com.marklogic:corb:2.3.0"
-      corb "com.marklogic:marklogic-xcc:8.0.4"
+      // optional
+      //corb 'org.jasypt:jasypt:1.9.2' // would be necessary to leverage JasyptDecrypter
     }
 
 You may not need a separate configuration - for example, if you're using the Gradle java plugin, and you already have XCC on your compile/runtime classpath, you could skip the "corb" configuration and just add a "runtime 'com.marklogic:corb:2.3.0'" dependency. 
