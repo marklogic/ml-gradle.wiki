@@ -33,6 +33,8 @@ If you need to talk to a different port, or you'd prefer a different API for sen
 
 And then you can import the classes you need and write your task. See the [HTTPBuilder Wiki](https://github.com/jgritman/httpbuilder/wiki) for examples of how to use it. 
 
+Also see the [RESTClient API](https://github.com/jgritman/httpbuilder/wiki/RESTClient) in HTTPBuilder - you may find this to be a better fit than HTTPBuilder.
+
 There is also [an issue](https://github.com/rjrudin/ml-gradle/issues/92) for providing nicer integration with HTTPBuilder.
 
     
