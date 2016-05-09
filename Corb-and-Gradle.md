@@ -11,7 +11,7 @@ And then we'll add a "corb" configuration and a couple dependencies for it:
 
     configurations { corb }
     dependencies {
-      corb "com.marklogic:corb:2.3.0"
+      corb "com.marklogic:marklogic-corb:2.3.0"
       // optional
       //corb 'org.jasypt:jasypt:1.9.2' // would be necessary to leverage JasyptDecrypter
     }
