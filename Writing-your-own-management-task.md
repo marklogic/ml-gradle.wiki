@@ -7,3 +7,12 @@ The [sample-project Gradle file](https://github.com/rjrudin/ml-gradle/blob/maste
             getManageClient().postJson("/manage/v2/databases/" + getAppConfig().getContentDatabaseName(), '{"operation":"merge-database"}')
         }
     }
+
+You can also write a task with custom XQuery code (and perhaps SJS code - it's sent over XCC, I haven't tried SJS yet) by extending XccTask:
+
+    task myTask(type: com.marklogic.gradle.task.XccTask) {
+      xquery = "my XQuery code here"
+      xccUri = "my XCC connection URI here"
+    }
+
+You can use Gradle variables to populate xccUri - e.g. "${mlUsername}:${mlPassword}@${mlHost}:8000/some-database". 
