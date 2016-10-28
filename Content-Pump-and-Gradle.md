@@ -21,6 +21,8 @@ Below is an example of using MlcpTask and pulling in the mlcp dependencies (this
       input_file_path = "my-input-file.txt"
       input_file_type = "delimited_text"
       output_collections = "my-collection"
+      // Can also override the default properties
+      // username = "some-other-username"
       etc...
     }
 
