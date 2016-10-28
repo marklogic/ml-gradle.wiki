@@ -1,3 +1,5 @@
+**This is very out of date!** Running "gradle tasks" with ml-gradle applied as a plugin is the right way to get an up-to-date list of tasks added by ml-gradle (or you can look at the [plugin source code](https://github.com/rjrudin/ml-gradle/blob/master/src/main/groovy/com/marklogic/gradle/MarkLogicPlugin.groovy#L126) where all the tasks are registered). Consider this a representative but not complete list. 
+
 This is a list of all of the tasks registered by ml-gradle as of version 2.0rc5. You can see the same list by running "gradle tasks".
 
 You can also see more details on some of the more [commonly used tasks](https://github.com/rjrudin/ml-gradle/wiki/Common-tasks).
