@@ -1,3 +1,5 @@
+Note that the Groovy Shell plugin doesn't work with Gradle version 2.13 and higher. A replacement is coming soon. 
+
 [Groovy Shell](http://www.groovy-lang.org/groovysh.html), also known as groovysh, is a command-line application which  allows for scripting in Groovy. And a [Gradle plugin exists](https://github.com/tkruse/gradle-groovysh-plugin) for running groovysh from Gradle. So if you like using ml-gradle for interacting with the MarkLogic Management API via Gradle on a task-driven basis, why not leverage all the same features for interacting with the Management API on an ad hoc basis in a scripting environment?
 
 ml-gradle, with ml-app-deployer, now provides support for Groovy-based scripting against the Management API. This first appeared in the 2.0b15 build of ml-gradle. 
