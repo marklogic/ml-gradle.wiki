@@ -11,4 +11,4 @@ mlWatch will also tell you what it's loading when you use the Gradle "-i" or "--
 
     gradle -i mlWatch
 
-Also see 
+Also see [Loading modules with static checking](https://github.com/rjrudin/ml-gradle/wiki/Loading-modules-with-static-checking) for support for statically checking modules as they're loaded. 
