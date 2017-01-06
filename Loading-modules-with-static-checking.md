@@ -8,7 +8,7 @@ Then, when mlWatch tries to load an asset module that has a compilation error in
 
 **A note about library modules**
 
-This feature will attempt to static check both main and library modules. For library modules, it does some hacky parsing of the module contents to determine its namespace so that it can use xdmp:invoke on a script that imports the module. It assumes your imports have at least this much on one line (you can use either single or double quotes around the namespace):
+This feature will attempt to static check both main and library modules. For library modules, it does some hacky parsing of the module contents to determine its namespace so that it can use xdmp:invoke on a script that imports the module. It assumes your library modules have at least this on one line (you can use either single or double quotes around the namespace):
 
     module namespace someprefix = "any:namespace";
 
