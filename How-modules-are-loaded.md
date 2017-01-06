@@ -18,6 +18,8 @@ By default, ml-gradle (via DefaultModulesLoader) looks in src/main/ml-modules. T
 
 Only loading modules that need loading
 ------------------
+See [Watching for module changes](https://github.com/rjrudin/ml-gradle/wiki/Watching-for-module-changes) for more information on this topic. 
+
 The /v1/ext endpoint in the ML Client REST API only allows for loading one module at a time, and thus loading hundreds of modules or more can take minutes. This isn't too painful for initializing an empty modules database, but it's unacceptable during a code-test cycle. 
 
 To address this, DefaultModulesLoader keeps track of when it last loaded each module. This is done via a properties file in the "build" directory of the project (so that the properties file is not in version control). The path of the file is build/ml-last-installed-timestamp.properties. When DefaultModulesLoader tries to load a module, it first checks to see if the module's last-modified timestamp is greater than what is recorded in the properties file. If so, the module is loaded, and the properties file is updated. 
