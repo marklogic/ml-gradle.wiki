@@ -1,4 +1,4 @@
-As of version 2.5.0, you can load modules - via any task, such as mlDeploy, mlLoadModules, and (most typically) mlWatch - with static checking of asset modules enabled. The REST API will automatically statically check a REST API service, transform, or options file, but it won't do so for asset modules - i.e. those loaded via /v1/ext and stored under /ext. 
+As of version 2.5.0, you can load modules - via any task, such as mlDeploy, mlLoadModules, and (most typically) [mlWatch](https://github.com/rjrudin/ml-gradle/wiki/Watching-for-module-changes) - with static checking of asset modules enabled. The REST API will automatically statically check a REST API service, transform, or options file, but it won't do so for asset modules - i.e. those loaded via /v1/ext and stored under /ext. 
 
 To enable this, just include the following command line property flag:
 
