@@ -1,19 +1,17 @@
-Note that the Groovy Shell plugin doesn't work with Gradle version 2.13 and higher. A replacement is coming soon. 
+This information is specific to the mlShell task introduced in ml-gradle 2.5.0. The previous support was a beta feature that depended on the Groovy Shell plugin, which doesn't work with Gradle version 2.13 and higher. 
 
-[Groovy Shell](http://www.groovy-lang.org/groovysh.html), also known as groovysh, is a command-line application which  allows for scripting in Groovy. And a [Gradle plugin exists](https://github.com/tkruse/gradle-groovysh-plugin) for running groovysh from Gradle. So if you like using ml-gradle for interacting with the MarkLogic Management API via Gradle on a task-driven basis, why not leverage all the same features for interacting with the Management API on an ad hoc basis in a scripting environment?
+[Groovy Shell](http://www.groovy-lang.org/groovysh.html), also known as groovysh, is a command-line application which  allows for scripting in Groovy. As of ml-gradle 2.5.0, you can launch groovysh via Gradle and perform many commands against the Management API on an ad hoc basis.
 
-ml-gradle, with ml-app-deployer, now provides support for Groovy-based scripting against the Management API. This first appeared in the 2.0b15 build of ml-gradle. 
-
-From a high level, the API is simple - there's an instance of the API class that provides methods for obtaining instances of classes that subclass the Resource class. The Resource class provides common methods like "save", "list", and "delete", and subclasses have resource-specific methods, such as the Database class has "merge" and "clear" methods. 
+From a high level, the API is simple - there's an instance of the [ml-app-deployer API class](https://github.com/rjrudin/ml-app-deployer/blob/master/src/main/java/com/marklogic/mgmt/api/API.java) that provides methods for obtaining instances of classes that subclass the Resource class. The Resource class provides common methods like "save", "list", and "delete", and subclasses have resource-specific methods, such as the Database class has "merge" and "clear" methods. 
 
 Below is a quick overview of what you can do. To try this out, just do the following:
 
 1. Clone this repository
-1. cd examples/shell-project
+1. cd examples/shell-project (note the configuration in build.gradle if you want to add this to your own project)
 
 ### Running the shell
-    gradle -q shell
-When you run this, ml-gradle (in the MarkLogicPlugin class) will setup some useful objects for you to use, most notably an instance of the API class, which is a facade-style class for interacting with the Management API at a high level.
+    gradle --no-daemon mlShell
+When you run this, ml-gradle will setup some useful objects for you to use, most notably an instance of the API class, which is a facade-style class for interacting with the Management API at a high level.
 
 ### See all the variables
     :show variables
