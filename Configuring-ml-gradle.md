@@ -1,3 +1,5 @@
+This page deals with how the ml-gradle plugin is configured. For information on how resource payloads are configured, please see [Configuring payloads](https://github.com/rjrudin/ml-gradle/wiki/Configuring-payloads).
+
 ml-gradle is configured via two ways:
 
 1. Properties in gradle.properties
