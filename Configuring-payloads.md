@@ -16,3 +16,5 @@ You can also add your own tokens via the "customTokens" Map<String, String> that
     }
 
 Note that you don't need to use the "%%" prefix and suffix - tokens can be any string. ml-gradle just uses "%%" to make it more obvious that tokens are in fact tokens.
+
+Also see [this Wiki page in ml-app-deployer](https://github.com/rjrudin/ml-app-deployer/wiki/Commands-and-tokens).
