@@ -42,6 +42,8 @@ You can create - i.e. stub out - a new REST API resource (or "service") via the 
 
     gradle mlCreateResource -PresourceName=sample
 
+As of 2.6.0, you can specify "-PresourceType=sjs" to create a serverside JavaScript resource.
+
 The resourceName project property is required; it is used to name the resource file and its namespace. The following files will be created in your project:
 
 1. src/main/ml-modules/services/sample.xqy
@@ -55,7 +57,7 @@ You can create - i.e. stub out - a new REST API transform via the following comm
 
     gradle mlCreateTransform -PtransformName=sample -PtransformType=xsl
 
-where transformType defaults to "xqy" and can be either "xqy" or "xsl". 
+where transformType defaults to "xqy" and can be either "xqy" or "xsl" or, as of 2.6.0, "sjs". 
 
 This will create the following file in your project:
 
