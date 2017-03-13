@@ -1,0 +1,1 @@
+As of ml-gradle 2.6.0, schemas can be loaded from child directories of src/main/ml-schemas, and they can also be loaded into custom collections. See https://github.com/rjrudin/ml-javaclient-util/wiki/Loading-files#specifying-collections-and-permissions for more information. 
