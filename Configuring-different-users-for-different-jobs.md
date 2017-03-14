@@ -1,0 +1,1 @@
+ml-gradle supports different MarkLogic user accounts for the various jobs performed during a deployment. See [the sample project gradle.properties](https://github.com/rjrudin/ml-gradle/blob/master/examples/sample-project/gradle.properties) file for a list of those accounts and what they're used for. 
