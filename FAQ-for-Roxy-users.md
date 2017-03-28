@@ -36,6 +36,12 @@ Having a lot of small files is often helpful from a version control perspective 
 
 It certainly would be possible to support one large XML or JSON file for ml-gradle. It would restrict the user to only using JSON or XML, which may not be desirable. And it would require a new schema in addition to the schemas used by the Management API. And it would need to be kept in sync as support for new resources are added. For those reasons, the priority of supporting this isn't high, but it's doable if anyone wants to pursue it.
 
+## Will deploying and undeploying be as fast as Roxy?
+
+No. This is a matter of using the Management API vs using the Admin API over XCC. The Management API is great at making it easy to automate any kind of configuration within MarkLogic, but it's currently very granular, and every operation is a separate HTTP request and transaction. Roxy uses the Admin API, which is a bit more complicated, but can get a lot more done in one request to MarkLogic. 
+
+ml-gradle will soon (2.7.0 or 2.8.0) have improvements for parallelizing certain requests to the Management API, but the real solution here is to file RFEs with MarkLogic for providing higher level operations that can get a lot done in one request - e.g. creating a database with N forests. 
+
 ## What about my data directory? What do I do now?
 
 One of the benefits of using Gradle is that the jars for tools like mlcp and corb can be downloaded via [Gradle's dependency management feature](https://docs.gradle.org/3.4.1/userguide/artifact_dependencies_tutorial.html). So ml-gradle doesn't include any of these libraries by default, which means you're not bound to a specific version. Instead, you include them like you'd include any other jar.
