@@ -2,6 +2,7 @@
 1. [Starting a new project](https://github.com/rjrudin/ml-gradle/wiki/Getting-started#starting-a-new-gradle-project-with-ml-gradle)
 1. [Configuring the application](https://github.com/rjrudin/ml-gradle/wiki/Getting-started#configuring-the-application)
 1. [Adding resources to the application](https://github.com/rjrudin/ml-gradle/wiki/Getting-started#adding-resources-to-the-application)
+1. [Using other ml-gradle tasks]
 
 ## Installing and learning Gradle
 
@@ -137,3 +138,16 @@ One of the benefits of using Gradle is there's [a whole ecosystem of Gradle plug
 ## Adding resources to the application
 
 TODO
+
+## Using other ml-gradle tasks
+
+mlDeploy is just one of dozens of tasks that ml-gradle provides. Gradle plugins typically add one or more tasks to your Gradle build file; to see all the tasks added by ml-gradle, just run:
+
+    gradle tasks
+
+Gradle will group all the tasks together, and you can see many such groups specific to MarkLogic and ml-gradle. Each task has a description with it. You can see things a bit more cleanly by running the built-in Gradle "help" task, specifying a task to get help for:
+
+    gradle help --task mlCreateResource
+
+
+
