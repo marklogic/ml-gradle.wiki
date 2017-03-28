@@ -37,7 +37,7 @@ Next, use your favorite text editor to create a file named build.gradle with the
 
 ### Running a default deploy
 
-Because ml-gradle applies a number of sensible defaults, we already have a working build file that can create a new REST API-based application. To see that in action, run the following command (this assumes your MarkLogic admin password is "admin" and that port 8003 is open - if neither is true, it will fail, and you can [see how to change those below](https://github.com/rjrudin/ml-gradle/wiki/Getting-started#configuring-our-application)):
+Because ml-gradle applies a number of defaults for configuration items like host, port, and the admin username and password, we already have a working build file that can create a new REST API-based application. To see that in action, run the following command (this assumes your MarkLogic admin password is "admin" and that port 8003 is open - if neither is true, it will fail, and you can [see how to change those below](https://github.com/rjrudin/ml-gradle/wiki/Getting-started#configuring-our-application)):
 
     gradle mlDeploy
 
@@ -96,7 +96,7 @@ This does what you'd expect - the app server, database, and forests are all remo
 
 Of course we'll almost never use the default configuration. That configuration may not have worked for you because your admin password isn't "admin", or because port 8003 is taken already. 
 
-To change the configuration, we'll adjust the properties that ml-gradle reads in. With Gradle, properties are commonly stored in the [gradle.properties file](https://docs.gradle.org/3.4.1/userguide/build_environment.html) that's in the project root directory along with build.gradle. Every property that ml-gradle looks for is prefixed with "ml" to help avoid overlap with other Gradle plugins. So let's create a gradle.properties file with the 5 most common properties to adjust right away:
+To change the configuration, we'll adjust the properties that ml-gradle reads in. With Gradle, properties are commonly stored in the [gradle.properties file](https://docs.gradle.org/3.4.1/userguide/build_environment.html) that's in the project root directory along with build.gradle. Every property that ml-gradle looks for is prefixed with "ml" to help avoid overlap with other Gradle plugins. So let's create a gradle.properties file with the most common properties to adjust right away:
 
 **gradle.properties**
 
