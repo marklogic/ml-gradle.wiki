@@ -1,9 +1,8 @@
-# Getting started with ml-gradle
-
 1. [Installing and learning Gradle](https://github.com/rjrudin/ml-gradle/wiki/Getting-started#installing-and-learning-gradle)
 1. [Starting a new project](https://github.com/rjrudin/ml-gradle/wiki/Getting-started#starting-a-new-gradle-project-with-ml-gradle)
 1. [Running a default deploy](https://github.com/rjrudin/ml-gradle/wiki/Getting-started#running-a-default-deploy)
-1. [Configuring the application](https://github.com/rjrudin/ml-gradle/wiki/Getting-started#configuring-our-application)
+1. [Configuring the application](https://github.com/rjrudin/ml-gradle/wiki/Getting-started#configuring-the-application)
+1. [Adding resources to the application](https://github.com/rjrudin/ml-gradle/wiki/Getting-started#adding-resources-to-the-application)
 
 ## Installing and learning Gradle
 
@@ -14,6 +13,7 @@ Next, if you've never used Gradle, consider at least skimming through some of th
 - [Gradle overview](https://docs.gradle.org/3.4.1/userguide/overview.html)
 - [Using Gradle from the command line](https://docs.gradle.org/3.4.1/userguide/tutorial_gradle_command_line.html)
 - [Gradle build script basics](https://docs.gradle.org/3.4.1/userguide/tutorial_using_tasks.html)
+- [The Gradle build environment and how properties are used](https://docs.gradle.org/3.4.1/userguide/build_environment.html)
 - [How to write custom Gradle tasks](https://guides.gradle.org/writing-gradle-tasks/)
 
 Finally, you'll need MarkLogic installed somewhere. You should have at least MarkLogic 8.0-4 installed, as the Manage API that ml-gradle depends on reached a fairly stable state in that version. Ideally, you can install the latest version of 8.0.x, which as of this writing is 8.0.6.3. MarkLogic doesn't have to be on the same computer that you installed Gradle on, but that's of course easier for getting started. Below, you'll see how to point at a different host. Unless otherwise stated, this tutorial assumes you have installed MarkLogic on localhost.
@@ -92,6 +92,49 @@ Having deployed a default application, we can easily undeploy it, and we'll do s
 
 This does what you'd expect - the app server, database, and forests are all removed in the correct order. Undeploying can take a little time, as each time an app server is removed, ml-gradle has to wait for MarkLogic to restart.
 
-## Configuring our application
+## Configuring the application
 
 Of course we'll almost never use the default configuration. That configuration may not have worked for you because your admin password isn't "admin", or because port 8003 is taken already. 
+
+To change the configuration, we'll adjust the properties that ml-gradle reads in. With Gradle, properties are commonly stored in the [gradle.properties file](https://docs.gradle.org/3.4.1/userguide/build_environment.html) that's in the project root directory along with build.gradle. Every property that ml-gradle looks for is prefixed with "ml" to help avoid overlap with other Gradle plugins. So let's create a gradle.properties file with the 5 most common properties to adjust right away:
+
+**gradle.properties**
+
+    mlAppName=petstore
+    mlHost=localhost
+    mlRestPort=8010
+    mlUsername=admin
+    mlPassword=changeme
+
+Now let's run mlDeploy (assuming you undeployed the application from the first part of this tutorial) with info-level logging:
+
+    gradle -i mlDeploy
+
+First, we'll see some useful logging near the start of the task:
+
+    Initializing ml-gradle
+    Admin host: localhost
+    Admin username: admin
+    App name: petstore
+    App host: localhost
+    App REST port: 8010
+    REST admin username: admin
+    Manage host: localhost
+    Manage username: admin
+
+Any properties in gradle.properties that ml-gradle reads in, except for passwords, will be logged at the info-level so you can quickly confirm them. One thing to note from the logging above is that ml-gradle supports multiple MarkLogic user accounts for different tasks - you can find out more about this in [this sample project's gradle.properties file](https://github.com/rjrudin/ml-gradle/blob/master/examples/sample-project/gradle.properties). 
+
+And next, we'll see that we now have the following resources:
+
+1. An app-server named "petstore" on port 8010
+2. And databases of petstore-content, petstore-modules, and petstore-triggers, with associated forests
+
+For more information on all the configuration properties that are available, [see the Wiki page on the topic](https://github.com/rjrudin/ml-gradle/wiki/Configuring-ml-gradle). 
+
+### Configuring the application for multiple environments
+
+One of the benefits of using Gradle is there's [a whole ecosystem of Gradle plugins](https://plugins.gradle.org/), and thus ml-gradle doesn't provide specific support for multiple enviroments, because there's already another Gradle plugin for this - the aptly named [Gradle properties plugin](https://github.com/stevesaliman/gradle-properties-plugin). It supports property files for each environment that you need to deploy to, and it's definitely the way to go for this requirement.
+
+## Adding resources to the application
+
+TODO
