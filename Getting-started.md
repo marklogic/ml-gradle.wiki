@@ -9,19 +9,82 @@ Next, if you've never used Gradle, consider at least skimming through some of th
 - [Gradle build script basics](https://docs.gradle.org/3.4.1/userguide/tutorial_using_tasks.html)
 - [How to write custom Gradle tasks](https://guides.gradle.org/writing-gradle-tasks/)
 
+Finally, you'll need MarkLogic installed somewhere. You should have at least MarkLogic 8.0-4 installed, as the Manage API that ml-gradle depends on reached a fairly stable state in that version. Ideally, you can install the latest version of 8.0.x, which as of this writing is 8.0.6.3. MarkLogic doesn't have to be on the same computer that you installed Gradle on, but that's of course easier for getting started. Below, you'll see how to point at a different host. Unless otherwise stated, this tutorial assumes you have installed MarkLogic on localhost.
+
 ## Starting a new Gradle project with ml-gradle
 
 To start a new project, Gradle provides an [init plugin](https://docs.gradle.org/3.4.1/userguide/build_init_plugin.html) that can stub out a variety of projects. But for this tutorial, we're going to start from scratch. 
 
-First, let's make a new directory for our MarkLogic-based application (equivalent to a "project") and cd into it:
+First, let's make a new directory for our MarkLogic-based application (equivalent to a "project") which we'll name "petstore" and cd into it:
 
-    mkdir myapp
-    cd myapp
+    mkdir petstore
+    cd petstore
 
-Next, use your favorite text editor to create a file named **build.gradle** with the following Groovy ([why Groovy?](https://docs.gradle.org/3.4.1/userguide/overview.html#sec:why_groovy)) code in it (spaces/tabs/newlines do not matter, you can format this however you wish, but what's below is customary for Groovy code):
+Next, use your favorite text editor to create a file named build.gradle with the following Groovy ([why Groovy?](https://docs.gradle.org/3.4.1/userguide/overview.html#sec:why_groovy)) code in it (spaces/tabs/newlines do not matter, you can format this however you wish, but what's below is customary for Groovy code):
+
+**build.gradle**
 
     plugins { 
       id "com.marklogic.ml-gradle" version "2.6.0"
     }
 
+### Running a default deploy
 
+Because ml-gradle applies a number of sensible defaults, we already have a working build file that can create a new REST API-based application. To see that in action, run the following command (this assumes your MarkLogic admin password is "admin" and that port 8003 is open - if neither is true, it will fail, and you can see how to change those below):
+
+    gradle mlDeploy
+
+You should see some logging like this:
+
+    :mlDeleteModuleTimestampsFile
+    :mlPrepareRestApiDependencies
+    :mlDeployApp
+    :mlPostDeploy UP-TO-DATE
+    :mlDeploy
+    BUILD SUCCESSFUL
+    Total time: 22.518 secs
+
+So what did that actually do? To find out, go to the Admin app on your MarkLogic instance, and you'll see the following resources:
+
+1. An app server named "my-app" on port 8003
+1. Databases named "my-app-content", "my-app-modules", and "my-app-triggers"
+1. 3 forests for my-app-content, 1 for my-app-modules, and 1 for my-app-triggers
+
+You can check out your new REST API server by going to http://localhost:8003 .
+
+All of these resources were created via the [MarkLogic Management API](http://docs.marklogic.com/REST/management). We'll soon see how to customize these resources and create anything else we'd like to create.
+
+### Running a deploy with logging
+
+One issue with what we did above though is that we have little insight into how ml-gradle talks to the Management API. To solve that, we can turn on [info-level logging](https://docs.gradle.org/3.4.1/userguide/logging.html) when we run a Gradle task:
+
+    gradle -i mlDeploy
+
+You can run that again, though mlDeploy won't create anything new because the app server, databases, and forests already exist. But you'll see a lot of logging like this:
+
+    Executing command [com.marklogic.appdeployer.command.restapis.DeployRestApiServersCommand] with sort order [200]
+    Could not find REST API file at D:\workspace\temp\myapp\src\main\ml-config\rest-api.json, will use default payload
+    Checking for existence of REST API with name: my-app
+    Sending XML GET request as user 'admin' to path: /v1/rest-apis?format=xml
+    REST API server already exists with name: my-app
+    Finished executing command [com.marklogic.appdeployer.command.restapis.DeployRestApiServersCommand]
+
+Via this logging, you can see that mlDeploy runs a series of commands, each of which attempts to deploy one or more instances of a particular resource type. This commands aren't defined in ml-gradle though - they're instead part of [ml-app-deployer](https://github.com/rjrudin/ml-app-deployer), a Java library that is both a Java Management API client and a command-driven deployment framework. In fact, there's really not a lot of code in ml-gradle - most of the interesting code is in ml-app-deployer, and ml-gradle provides a thin layer of Gradle-specific code around it. To learn more about this, [see the Wiki page on how ml-gradle works](https://github.com/rjrudin/ml-gradle/wiki/How-ml-gradle-works). 
+
+Gradle also supports debug-level logging, which is very verbose, as you'd expect:
+
+    gradle -d mlDeploy
+
+Typically though, info-level logging is sufficient for debugging errors that pop up, such as errors in a payload file. ml-gradle will show exactly what REST call it made when the error occurred, which is a very useful starting point for debugging.
+
+### Undeploying the application
+
+Having deployed a default application, we can easily undeploy it, and we'll do so with info-level logging:
+
+    gradle -i mlUndeploy
+
+This does what you'd expect - the app server, database, and forests are all removed in the correct order. Undeploying can take a little time, as each time an app server is removed, ml-gradle has to wait for MarkLogic to restart.
+
+## Configuring our application
+
+Of course we'll almost never use the default configuration. That configuration may not have worked for you because your admin password isn't "admin", or because port 8003 is taken already. 
