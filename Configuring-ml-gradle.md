@@ -7,11 +7,11 @@ ml-gradle is configured via two ways:
 
 Of course, all of the files under src/main/ml-config can be considered configuration as well, but those are configuration files sent to MarkLogic. This page discusses how to modify how ml-gradle works, which includes what tokens it can replace in configuration files. 
 
-##Properties
+## Properties
 
 The [example projects](https://github.com/rjrudin/ml-gradle/tree/master/examples), particularly the sample-project, in this repository show the different properties you can set in gradle.properties. For a complete list though, take a look at the [factory class in ml-app-deployer](https://github.com/rjrudin/ml-app-deployer/blob/master/src/main/java/com/marklogic/appdeployer/DefaultAppConfigFactory.java) that reads properties from a property source object (the PropertySource interface exists to hide where the properties come from - in ml-gradle, they come from the Gradle Project class, whereas in other environments, using system properties or a java.util.Properties may be desired). The AppConfig object produced by that factory is very important and is discussed below.
 
-##Scripting
+## Scripting
 
 One of the main benefits of Gradle is that you can write any Groovy code that you want in build.gradle. One use case for this is to manipulate the objects that ml-gradle adds to the Gradle Project instance. You can see what these objects are [in the MarkLogicPlugin class](https://github.com/rjrudin/ml-gradle/blob/master/src/main/groovy/com/marklogic/gradle/MarkLogicPlugin.groovy#L217) (that line number may change over time - look for the initializeAppDeployerObjects). 
 
