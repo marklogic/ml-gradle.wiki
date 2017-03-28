@@ -1,6 +1,5 @@
 1. [Installing and learning Gradle](https://github.com/rjrudin/ml-gradle/wiki/Getting-started#installing-and-learning-gradle)
 1. [Starting a new project](https://github.com/rjrudin/ml-gradle/wiki/Getting-started#starting-a-new-gradle-project-with-ml-gradle)
-1. [Running a default deploy](https://github.com/rjrudin/ml-gradle/wiki/Getting-started#running-a-default-deploy)
 1. [Configuring the application](https://github.com/rjrudin/ml-gradle/wiki/Getting-started#configuring-the-application)
 1. [Adding resources to the application](https://github.com/rjrudin/ml-gradle/wiki/Getting-started#adding-resources-to-the-application)
 
