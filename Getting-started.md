@@ -18,7 +18,7 @@ First, let's make a new directory for our MarkLogic-based application (equivalen
     mkdir myapp
     cd myapp
 
-Next, use your favorite text editor to create a file named build.gradle with the following Groovy ([why Groovy?](https://docs.gradle.org/3.4.1/userguide/overview.html#sec:why_groovy)) code in it (spaces/tabs/newlines do not matter, you can format this however you wish, but what's below is customary for Groovy code):
+Next, use your favorite text editor to create a file named **build.gradle** with the following Groovy ([why Groovy?](https://docs.gradle.org/3.4.1/userguide/overview.html#sec:why_groovy)) code in it (spaces/tabs/newlines do not matter, you can format this however you wish, but what's below is customary for Groovy code):
 
     plugins { 
       id "com.marklogic.ml-gradle" version "2.6.0"
