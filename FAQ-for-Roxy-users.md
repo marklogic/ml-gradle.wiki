@@ -27,12 +27,12 @@ Gradle by default reads properties in from gradle.properties. The [aforementione
 
 ## I'm used to ml-config.xml. What's the equivalent of that?
 
-The way ml-gradle handles defining resources (databases, app servers, etc) to deploy is significantly different from how Roxy does it, with the significant difference being that there are many small XML or JSON files in directories as opposed to one large XML file. There are pros and cons to both approaches. But if you [study the Management API a bit](http://docs.marklogic.com/REST/management), you'll notice that the docs for the Management API suggest the ml-gradle approach for the following reasons:
+The way ml-gradle handles defining resources (databases, app servers, etc) to deploy is significantly different from how Roxy does it, with the significant difference being that there are many small XML or JSON files in directories as opposed to one large XML file. There are pros and cons to both approaches. But if you [study the Management API a bit](http://docs.marklogic.com/REST/management), you'll notice that the docs for the Management API suggest the many-small-files approach for the following reasons:
 
 1. The Management API table of contents is broken up into many resource types - this implies a directory structure
 1. Each Management API endpoint accepts an XML or JSON payload - this suggests a file per payload, particularly so that the user can choose the best fit (JSON is more concise, but XML is nice when inline comments are helpful)
 
-Having a lot of small files is often helpful from a version control perspective too, though that's a more subjective topic. And being able to quickly scan a directory structure to understand an application's resource profile is also helpful - but again, that's a bit subjective.
+Having a lot of small files is often helpful from a version control perspective too, though that's a more subjective topic. And being able to quickly scan a directory structure to understand an application's resource profile is also helpful - but again, that's a bit subjective. Generally, in software development, lots of small things are preferable to a few big things - but again, subjective. 
 
 It certainly would be possible to support one large XML or JSON file for ml-gradle. It would restrict the user to only using JSON or XML, which may not be desirable. And it would require a new schema in addition to the schemas used by the Management API. And it would need to be kept in sync as support for new resources are added. For those reasons, the priority of supporting this isn't high, but it's doable if anyone wants to pursue it.
 
