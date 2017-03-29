@@ -11,6 +11,7 @@ The main class for this feature is DefaultModulesLoader, which implements the Mo
 By default, ml-gradle (via DefaultModulesLoader) looks in src/main/ml-modules. These are the subdirectories that DefaultModulesLoader will then look for:
 
 1. /ext - Assets are stored here. The path of an asset relative to the parent directory of /ext will match the directory that the module is loaded into.
+1. /root - You store any modules here. The "/ext" directory is influenced by the REST API's /v1/ext endpoint, but you may not always want to put modules under /ext. Anything you put under /root will be loaded into the root of the modules database (minus the /root path).
 1. /options - Search options are stored here. The name of the file (minus the extension) is used to name the search options loaded into ML.
 1. /services - Resource extensions are stored here. The name of the file (minus the extension) is used to name the resource extension. 
 1. /transforms - Transforms are stored here. The name of the file (minus the extension) is used to name the transform.
