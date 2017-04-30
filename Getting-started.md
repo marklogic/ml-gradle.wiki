@@ -137,7 +137,7 @@ One of the benefits of using Gradle is there's [a whole ecosystem of Gradle plug
 
 ## Adding resources to the application
 
-TODO
+TODO, but for now, see all the different [example projects](https://github.com/rjrudin/ml-gradle/tree/master/examples) for examples of different resources to add. 
 
 ## Using other ml-gradle tasks
 
