@@ -137,7 +137,15 @@ One of the benefits of using Gradle is there's [a whole ecosystem of Gradle plug
 
 ## Adding resources to the application
 
-TODO, but for now, see all the different [example projects](https://github.com/rjrudin/ml-gradle/tree/master/examples) for examples of different resources to add. 
+TODO, but for now, see all the different [example projects](https://github.com/rjrudin/ml-gradle/tree/master/examples) for examples of different resources to add. And see the [payload configuration page](http://stackoverflow.com/questions/tagged/marklogic) for information on configuring Management API payloads.
+
+Also, to quickly generate a set of configuration files for a new project, run the scaffolding task:
+
+    gradle mlScaffold
+
+This will generate a directory structure containing several configuration files - one for a content database, a REST API server, an application role, an application user, and more.
+
+More will be here soon, including support for exporting an application to configuration files. 
 
 ## Using other ml-gradle tasks
 
