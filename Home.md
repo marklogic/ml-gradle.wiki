@@ -8,24 +8,23 @@ Otherwise, checkout the FAQ below and all the other pages in the index on the ri
 
 **Where should I start to learn ml-gradle?**
 
-Start by examining the [sample-project build file](https://github.com/rjrudin/ml-gradle/tree/master/examples/sample-project). The sample-project is intended to show many different features of ml-gradle in executable form with comments to explain what's going on. The [examples directory](https://github.com/rjrudin/ml-gradle/tree/master/examples) includes several other projects to demonstrate other features of ml-gradle. 
+Start with the [Getting Started guide](https://github.com/rjrudin/ml-gradle/wiki/Getting-started) mentioned above. 
 
 **But how does ml-gradle really work?**
 
 See [How ml-gradle works](https://github.com/rjrudin/ml-gradle/wiki/How-ml-gradle-works).
 
-**How do I override properties for local development?**
+**How do I override properties for local development or some other environment?**
 
-Gradle reads all of its properties from a single file - gradle.properties. Typically, you'll have these properties default to values that are useful for local development. But sometimes, a developer may want to override some of them - but without modifying gradle.properties. Check out the [sample-project build file](https://github.com/rjrudin/ml-gradle/blob/master/examples/sample-project/build.gradle#L23) for an example of how to apply a "local.gradle" file (note that this has nothing to do with ml-gradle, it's just a Gradle technique).
-
-
-**How do I override properties when deploying to a particular environment?**
-
-Similar to overriding properties for local development above, the [sample-project build file](https://github.com/rjrudin/ml-gradle/blob/master/examples/sample-project/build.gradle#L11) has a technique for doing this. Again, this is not specific to ml-gradle, it's just a Gradle technique.
+See [this project](https://github.com/rjrudin/ml-gradle/tree/master/examples/properties-project) for an example of using the Gradle properties plugin for customizing properties for local development and any other environment. 
 
 **What are all the different ways to configure ml-gradle?**
 
 See [Configuring ml-gradle](https://github.com/rjrudin/ml-gradle/wiki/Configuring-ml-gradle).
+
+**What are all the properties that ml-gradle looks for?**
+
+See [the Property Reference](https://github.com/rjrudin/ml-gradle/wiki/Property-reference).
 
 **How are the tokens set in configuration files?**
 
