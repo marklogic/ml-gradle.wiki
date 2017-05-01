@@ -1,30 +1,32 @@
-Table example
-
+# General properties
 
 | Property  | Description |
 | --- | --- |
-| mlUsername | The default MarkLogic username for any call to MarkLogic. Defaults to admin. |
-| mlPassword | The default MarkLogic password for any call to MarkLogic. Defaults to admin. |
 | mlAppName | Application name that is used as a prefix for creating a variety of resources, such as a REST API server and a content database. No default value. |
+| mlAppServicesPort | Port number for the MarkLogic AppServices app server. It is rare for this port to be changed, but if it is, this can be set to the correct port. Used for loading modules via XCC. Defaults to 8000. |
+| mlHost | The MarkLogic host that requests should be sent to. Defaults to localhost. |
+| mlPassword | The password for the user defined by mlUsername. Defaults to admin. |
+| mlUsername | The default MarkLogic username for any call to MarkLogic. Defaults to admin. |
+
+# Resource properties
+
+| Property  | Description |
+| --- | --- |
 | mlConfigDir | Deprecated, use mlConfigPath |
 | mlConfigPath | Path to the parent directory containing all of the configuration directories. Defaults to src/main/ml-config. |
-| mlSchemasPath | Path to files that should be loaded into the application's schemas database. Defaults to src/main/ml-schemas. |
-| mlHost | The MarkLogic host that requests should be sent to. Defaults to localhost. |
-| mlNoRestServer | Set this to true so that mlDeploy will not create a REST API server by default. No default value. |
-| mlRestPort | If a REST API server is created by default (will be unless mlNoRestServer is set to true), this port number is used for it. No default value. |
-| mlTestRestPort | If set to above zero, a test REST API server is created using this port number. No default value. |
-| mlAppServicesPort | Port number for the MarkLogic AppServices app server. It is rare for this port to be changed, but if it is, this can be set to the correct port. Used for loading modules via XCC. Defaults to 8000. |
+| mlContentDatabaseName | When a REST API server is created, the content database name will default to "(mlAppName)-content". This property can be used to override that name. No default value. |
 | mlContentForestsPerHost | When a content database is created, specifies the number of forests per host for it. Only applied when the database is created via the databases/content-database.json file. Defaults to 3. |
 | mlDatabaseNamesAndReplicaCounts | Comma-delimited string of database names and forest replica counts. Useful for when you want to configure failover for a database and you don't need to specify any configuration for the forest replicas other than how many you want for each database. No default value. |
 | mlDeleteForests | When a database is deleted via mlUndeploy, controls whether or not forests are deleted. If mlDeleteReplicas is set to true, this has no impact - currently, the forests and their replicas will be deleted together for efficiency reasons (far fewer calls to the Management API). Defaults to true. |
 | mlDeleteReplicas | When a database is deleted via mlUndeploy, controls whether primary forests and their replicas are deleted first. Most of the time, you want this set to true as otherwise, the database can't be deleted. Defaults to true. |
-| mlContentDatabaseName | When a REST API server is created, the content database name will default to "(mlAppName)-content". This property can be used to override that name. No default value. |
-| mlModulesDatabaseName | When a REST API server is created, the modules database name will default to "(mlAppName)-modules". This property can be used to override that name. No default value. |
-| mlSimpleSsl | When modules are loaded via the Client REST API, if the app server requires an SSL connection, then setting this property to true will force the simplest SSL connection to be created (a simple SSL context and 'ANY' hostname verifier). No default value. |
 | mlFlexrepPath | Specifies the path for Flexrep configuration files. No default value for this property, but Flexrep files by default are expected to be found at "(mlConfigPath)/flexrep". |
 | mlGroupName | Specifies the group that group-specific resources should be deployed to, such as scheduled tasks and app servers. Default value is "Default". |
+| mlModulesDatabaseName | When a REST API server is created, the modules database name will default to "(mlAppName)-modules". This property can be used to override that name. No default value. |
+| mlNoRestServer | Set this to true so that mlDeploy will not create a REST API server by default. No default value. |
+| mlRestPort | If a REST API server is created by default (will be unless mlNoRestServer is set to true), this port number is used for it. No default value. |
+| mlTestRestPort | If set to above zero, a test REST API server is created using this port number. No default value. |
 
-Module properties 
+# Module and schema properties 
 
 | Property  | Description |
 | --- | --- |
@@ -36,11 +38,13 @@ Module properties
 | mlReplaceTokensInModules | Enables or disables whether tokens will be replaced in module files. This is used to support Roxy-like token substitutions in modules. Also see mlUseRoxyTokenPrefix. Defaults to true. |
 | mlRestAdminUsername | MarkLogic user for operations involving a client REST API, such as loading modules. If not set, mlUsername is used. No default value. |
 | mlRestAdminPassword | Password for the user specified by mlRestAdminUsername. No default value. |
+| mlSchemasPath | Path to files that should be loaded into the application's schemas database. Defaults to src/main/ml-schemas. |
+| mlSimpleSsl | When modules are loaded via the Client REST API, if the app server requires an SSL connection, then setting this property to true will force the simplest SSL connection to be created (a simple SSL context and 'ANY' hostname verifier). No default value. |
 | mlStaticCheckAssets | Specifies whether or not to statically check asset modules after they're loaded. Defaults to false. |
 | mlStaticCheckLibraryAssets | Specifies whether or not to attempt to statically check asset library modules after they're loaded. If mlStaticCheckAssets is true and this is false, then no errors will be thrown for library modules. Defaults to false. |
 | mlUseRoxyTokenPrefix | When mlReplaceTokensInModules is set to true, then if this is true as well, tokens in modules are expected to start with "@ml.". If you do not want this behavior, set this property to false. Defaults to true. |
 
-Entity Services properties 
+# Entity Services properties 
 
 | Property  | Description |
 | --- | --- |
