@@ -14,8 +14,6 @@ Table example
 | mlRestPort | If a REST API server is created by default (will be unless mlNoRestServer is set to true), this port number is used for it. No default value. |
 | mlTestRestPort | If set to above zero, a test REST API server is created using this port number. No default value. |
 | mlAppServicesPort | Port number for the MarkLogic AppServices app server. It is rare for this port to be changed, but if it is, this can be set to the correct port. Used for loading modules via XCC. Defaults to 8000. |
-| mlRestAdminUsername | MarkLogic user for operations involving a client REST API, such as loading modules. If not set, mlUsername is used. No default value. |
-| mlRestAdminPassword | Password for the user specified by mlRestAdminUsername. No default value. |
 | mlContentForestsPerHost | When a content database is created, specifies the number of forests per host for it. Only applied when the database is created via the databases/content-database.json file. Defaults to 3. |
 | mlDatabaseNamesAndReplicaCounts | Comma-delimited string of database names and forest replica counts. Useful for when you want to configure failover for a database and you don't need to specify any configuration for the forest replicas other than how many you want for each database. No default value. |
 | mlDeleteForests | When a database is deleted via mlUndeploy, controls whether or not forests are deleted. If mlDeleteReplicas is set to true, this has no impact - currently, the forests and their replicas will be deleted together for efficiency reasons (far fewer calls to the Management API). Defaults to true. |
@@ -25,25 +23,32 @@ Table example
 | mlSimpleSsl | When modules are loaded via the Client REST API, if the app server requires an SSL connection, then setting this property to true will force the simplest SSL connection to be created (a simple SSL context and 'ANY' hostname verifier). No default value. |
 | mlFlexrepPath | Specifies the path for Flexrep configuration files. No default value for this property, but Flexrep files by default are expected to be found at "(mlConfigPath)/flexrep". |
 | mlGroupName | Specifies the group that group-specific resources should be deployed to, such as scheduled tasks and app servers. Default value is "Default". |
-| mlModulePermissions | Comma-delimited string of role/capability/role/capability/etc that defines permissions for deployed modules. No default value. |
+
+Module properties 
+
+| Property  | Description |
+| --- | --- |
 | mlAdditionalBinaryExtensions | Comma-delimited string of extensions for modules that should be loaded as binaries. The [ml-javaclient-util](https://github.com/rjrudin/ml-javaclient-util) library defines a number of extensions, and this can be used to add more. No default value. |
-| mlReplaceTokensInModules | Enables or disables whether tokens will be replaced in module files. This is used to support Roxy-like token substitutions in modules. Also see mlUseRoxyTokenPrefix. Defaults to true. |
-| mlUseRoxyTokenPrefix | When mlReplaceTokensInModules is set to true, then if this is true as well, tokens in modules are expected to start with "@ml.". If you do not want this behavior, set this property to false. Defaults to true. |
-| mlModulePaths | Comma-separated list of paths for loading modules. Defaults to src/main/ml-modules. |
-| mlModuleTimestampsPath | Specifies the path to the timestamps file that tasks like mlLoadModules and mlWatch use for knowing whether a module file is new or modified so that modules aren't loaded over and over without any changes. Defaults to build/ml-last-configured-timestamps.properties. |
 | mlBulkLoadAssets | Specifies whether or not to load asset modules in bulk - i.e. in one request, which is normally more performant than one request per module. Defaults to true. |
+| mlModulePaths | Comma-separated list of paths for loading modules. Defaults to src/main/ml-modules. |
+| mlModulePermissions | Comma-delimited string of role/capability/role/capability/etc that defines permissions for deployed modules. No default value. |
+| mlModuleTimestampsPath | Specifies the path to the timestamps file that tasks like mlLoadModules and mlWatch use for knowing whether a module file is new or modified so that modules aren't loaded over and over without any changes. Defaults to build/ml-last-configured-timestamps.properties. |
+| mlReplaceTokensInModules | Enables or disables whether tokens will be replaced in module files. This is used to support Roxy-like token substitutions in modules. Also see mlUseRoxyTokenPrefix. Defaults to true. |
+| mlRestAdminUsername | MarkLogic user for operations involving a client REST API, such as loading modules. If not set, mlUsername is used. No default value. |
+| mlRestAdminPassword | Password for the user specified by mlRestAdminUsername. No default value. |
 | mlStaticCheckAssets | Specifies whether or not to statically check asset modules after they're loaded. Defaults to false. |
 | mlStaticCheckLibraryAssets | Specifies whether or not to attempt to statically check asset library modules after they're loaded. If mlStaticCheckAssets is true and this is false, then no errors will be thrown for library modules. Defaults to false. |
+| mlUseRoxyTokenPrefix | When mlReplaceTokensInModules is set to true, then if this is true as well, tokens in modules are expected to start with "@ml.". If you do not want this behavior, set this property to false. Defaults to true. |
 
 Entity Services properties 
 
 | Property  | Description |
 | --- | --- |
-| mlModelsPath | Directory path for Entity Services models. Defaults to data/entity-services. |
-| mlInstanceConverterPath | Directory path for instance converters, relative to mlModulePaths. Defaults to ext/entity-services. |
+| mlGenerateDatabaseProperties | Whether or not to generate database properties. Defaults to true. |
+| mlGenerateExtractionTemplate | Whether or not to generate an extraction template. Defaults to true. |
 | mlGenerateInstanceConverter | Whether or not to generate instance converters. Defaults to true. |
 | mlGenerateSchema | Whether or not to generate a schema. Defaults to true. |
 | mlGenerateSearchOptions | Whether or not to generate search options. Defaults to true. |
-| mlGenerateDatabaseProperties | Whether or not to generate database properties. Defaults to true. |
-| mlGenerateExtractionTemplate | Whether or not to generate an extraction template. Defaults to true. |
+| mlInstanceConverterPath | Directory path for instance converters, relative to mlModulePaths. Defaults to ext/entity-services. |
+| mlModelsPath | Directory path for Entity Services models. Defaults to data/entity-services. |
 
