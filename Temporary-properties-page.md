@@ -1,14 +1,17 @@
 # General properties
 
+These properties are used by a variety of tasks and commands. 
+
 | Property  | Description |
 | --- | --- |
 | mlAppName | Application name that is used as a prefix for creating a variety of resources, such as a REST API server and a content database. No default value. |
-| mlAppServicesPort | Port number for the MarkLogic AppServices app server. It is rare for this port to be changed, but if it is, this can be set to the correct port. Used for loading modules via XCC. Defaults to 8000. |
 | mlHost | The MarkLogic host that requests should be sent to. Defaults to localhost. |
 | mlPassword | The password for the user defined by mlUsername. Defaults to admin. |
-| mlUsername | The default MarkLogic username for any call to MarkLogic. Defaults to admin. |
+| mlUsername | The default MarkLogic username for any call to MarkLogic. Defaults to admin. Depending on the task, can be overridden by mlRestAdminUsername, mlManageUsername, or mlAdminUsername. |
 
 # Resource properties
+
+These properties specify how certain resources are to be deployed. 
 
 | Property  | Description |
 | --- | --- |
@@ -28,9 +31,12 @@
 
 # Module and schema properties 
 
+These properties specify how modules and schemas should be loaded. 
+
 | Property  | Description |
 | --- | --- |
 | mlAdditionalBinaryExtensions | Comma-delimited string of extensions for modules that should be loaded as binaries. The [ml-javaclient-util](https://github.com/rjrudin/ml-javaclient-util) library defines a number of extensions, and this can be used to add more. No default value. |
+| mlAppServicesPort | Port number for the MarkLogic AppServices app server. It is rare for this port to be changed, but if it is, this can be set to the correct port. Used for loading modules via XCC. Defaults to 8000. |
 | mlBulkLoadAssets | Specifies whether or not to load asset modules in bulk - i.e. in one request, which is normally more performant than one request per module. Defaults to true. |
 | mlModulePaths | Comma-separated list of paths for loading modules. Defaults to src/main/ml-modules. |
 | mlModulePermissions | Comma-delimited string of role/capability/role/capability/etc that defines permissions for deployed modules. No default value. |
@@ -45,6 +51,8 @@
 | mlUseRoxyTokenPrefix | When mlReplaceTokensInModules is set to true, then if this is true as well, tokens in modules are expected to start with "@ml.". If you do not want this behavior, set this property to false. Defaults to true. |
 
 # Entity Services properties 
+
+These properties specify how Entity Services models should be processed. 
 
 | Property  | Description |
 | --- | --- |
