@@ -30,4 +30,20 @@ Table example
 | mlReplaceTokensInModules | Enables or disables whether tokens will be replaced in module files. This is used to support Roxy-like token substitutions in modules. Also see mlUseRoxyTokenPrefix. Defaults to true. |
 | mlUseRoxyTokenPrefix | When mlReplaceTokensInModules is set to true, then if this is true as well, tokens in modules are expected to start with "@ml.". If you do not want this behavior, set this property to false. Defaults to true. |
 | mlModulePaths | Comma-separated list of paths for loading modules. Defaults to src/main/ml-modules. |
-| 
+| mlModuleTimestampsPath | Specifies the path to the timestamps file that tasks like mlLoadModules and mlWatch use for knowing whether a module file is new or modified so that modules aren't loaded over and over without any changes. Defaults to build/ml-last-configured-timestamps.properties. |
+| mlBulkLoadAssets | Specifies whether or not to load asset modules in bulk - i.e. in one request, which is normally more performant than one request per module. Defaults to true. |
+| mlStaticCheckAssets | Specifies whether or not to statically check asset modules after they're loaded. Defaults to false. |
+| mlStaticCheckLibraryAssets | Specifies whether or not to attempt to statically check asset library modules after they're loaded. If mlStaticCheckAssets is true and this is false, then no errors will be thrown for library modules. Defaults to false. |
+
+Entity Services properties 
+
+| Property  | Description |
+| --- | --- |
+| mlModelsPath | Directory path for Entity Services models. Defaults to data/entity-services. |
+| mlInstanceConverterPath | Directory path for instance converters, relative to mlModulePaths. Defaults to ext/entity-services. |
+| mlGenerateInstanceConverter | Whether or not to generate instance converters. Defaults to true. |
+| mlGenerateSchema | Whether or not to generate a schema. Defaults to true. |
+| mlGenerateSearchOptions | Whether or not to generate search options. Defaults to true. |
+| mlGenerateDatabaseProperties | Whether or not to generate database properties. Defaults to true. |
+| mlGenerateExtractionTemplate | Whether or not to generate an extraction template. Defaults to true. |
+
