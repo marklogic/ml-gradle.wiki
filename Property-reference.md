@@ -12,6 +12,18 @@ These properties are used by a variety of tasks and commands.
 | mlPassword | The password for the user defined by mlUsername. Defaults to admin. |
 | mlUsername | The default MarkLogic username for any call to MarkLogic. Defaults to admin. Depending on the task, can be overridden by mlRestAdminUsername, mlManageUsername, or mlAdminUsername. |
 
+# Additional connection properties
+
+It is rare that you'll need to modify these, but just in case:
+
+| Property  | Description |
+| --- | --- |
+| mlAdminHost | Specifies the host to connect to for admin-required operations. If not specified, mlHost is used. No default value. |
+| mlAdminPort | Specifies the port for the Admin server in MarkLogic. Defaults to 8001. |
+| mlAppServicesPort | Specifies the port for the AppServices server in MarkLogic. Used for loading modules via XCC. Defaults to 8000. |
+| mlManageHost | Specifies the host to connect to for Manage API operations. If not specified, mlHost is used. No default value. |
+| mlManagePort | Specifies the port for the Manage server in MarkLogic. Defaults to 8002. |
+
 # Additional user properties
 
 These properties are used for specifying different MarkLogic users for different operations. ml-gradle defaults to using mlUsername/mlPassword when any of the below properties are not specified.
@@ -53,7 +65,6 @@ These properties specify how modules and schemas should be loaded.
 | Property  | Description |
 | --- | --- |
 | mlAdditionalBinaryExtensions | Comma-delimited string of extensions for modules that should be loaded as binaries. The [ml-javaclient-util](https://github.com/rjrudin/ml-javaclient-util) library defines a number of extensions, and this can be used to add more. No default value. |
-| mlAppServicesPort | Port number for the MarkLogic AppServices app server. It is rare for this port to be changed, but if it is, this can be set to the correct port. Used for loading modules via XCC. Defaults to 8000. |
 | mlBulkLoadAssets | Specifies whether or not to load asset modules in bulk - i.e. in one request, which is normally more performant than one request per module. Defaults to true. |
 | mlModulePaths | Comma-separated list of paths for loading modules. Defaults to src/main/ml-modules. |
 | mlModulePermissions | Comma-delimited string of role/capability/role/capability/etc that defines permissions for deployed modules. No default value. |
