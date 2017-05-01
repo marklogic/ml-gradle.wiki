@@ -12,6 +12,20 @@ These properties are used by a variety of tasks and commands.
 | mlPassword | The password for the user defined by mlUsername. Defaults to admin. |
 | mlUsername | The default MarkLogic username for any call to MarkLogic. Defaults to admin. Depending on the task, can be overridden by mlRestAdminUsername, mlManageUsername, or mlAdminUsername. |
 
+# Additional user properties
+
+These properties are used for specifying different MarkLogic users for different operations. ml-gradle defaults to using mlUsername/mlPassword when any of the below properties are not specified.
+
+| Property  | Description |
+| --- | --- |
+| mlAdminUsername | MarkLogic user for operations that require the MarkLogic "admin" role. Primarily involves creating additional users and roles via the Management API; once those users are created, they can be used for operations that don't require admin access. No default value. |
+| mlAdminPassword | Password for the user specified by mlAdminUsername. No default value. |
+| mlManageUsername | MarkLogic user for operations that require the MarkLogic "manage-admin" role. Used for all Management API operations except those that require the admin role; mlAdminUsername is used for those. No default value. |
+| mlManagePassword | Password for the user specified by mlManageUsername. No default value. |
+| mlRestAdminUsername | MarkLogic user for operations involving a client REST API, such as loading modules. No default value. |
+| mlRestAdminPassword | Password for the user specified by mlRestAdminUsername. No default value. |
+
+
 # Resource properties
 
 These properties specify how certain resources are to be deployed. 
@@ -45,8 +59,6 @@ These properties specify how modules and schemas should be loaded.
 | mlModulePermissions | Comma-delimited string of role/capability/role/capability/etc that defines permissions for deployed modules. No default value. |
 | mlModuleTimestampsPath | Specifies the path to the timestamps file that tasks like mlLoadModules and mlWatch use for knowing whether a module file is new or modified so that modules aren't loaded over and over without any changes. Defaults to build/ml-last-configured-timestamps.properties. |
 | mlReplaceTokensInModules | Enables or disables whether tokens will be replaced in module files. This is used to support Roxy-like token substitutions in modules. Also see mlUseRoxyTokenPrefix. Defaults to true. |
-| mlRestAdminUsername | MarkLogic user for operations involving a client REST API, such as loading modules. If not set, mlUsername is used. No default value. |
-| mlRestAdminPassword | Password for the user specified by mlRestAdminUsername. No default value. |
 | mlSchemasPath | Path to files that should be loaded into the application's schemas database. Defaults to src/main/ml-schemas. |
 | mlSimpleSsl | When modules are loaded via the Client REST API, if the app server requires an SSL connection, then setting this property to true will force the simplest SSL connection to be created (a simple SSL context and 'ANY' hostname verifier). No default value. |
 | mlStaticCheckAssets | Specifies whether or not to statically check asset modules after they're loaded. Defaults to false. |
