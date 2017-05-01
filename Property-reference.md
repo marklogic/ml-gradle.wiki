@@ -1,3 +1,6 @@
+The tables below show all available properties for configuring ml-gradle as of version 2.6.0. This page is based on the 
+[factory class in ml-app-deployer](https://github.com/rjrudin/ml-app-deployer/blob/master/src/main/java/com/marklogic/appdeployer/DefaultAppConfigFactory.java) that reads properties from a property source object (the PropertySource interface exists to hide where the properties come from - in ml-gradle, they come from the Gradle Project class, whereas in other environments, using system properties or a java.util.Properties may be desired).
+
 # General properties
 
 These properties are used by a variety of tasks and commands. 
