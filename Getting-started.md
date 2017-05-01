@@ -2,7 +2,7 @@
 1. [Starting a new project](https://github.com/rjrudin/ml-gradle/wiki/Getting-started#starting-a-new-gradle-project-with-ml-gradle)
 1. [Configuring the application](https://github.com/rjrudin/ml-gradle/wiki/Getting-started#configuring-the-application)
 1. [Adding resources to the application](https://github.com/rjrudin/ml-gradle/wiki/Getting-started#adding-resources-to-the-application)
-1. [Using other ml-gradle tasks]
+1. [Using other ml-gradle tasks](https://github.com/rjrudin/ml-gradle/wiki/Getting-started#using-other-ml-gradle-tasks)
 
 ## Installing and learning Gradle
 
@@ -139,15 +139,30 @@ For more information, see [this sample project](https://github.com/rjrudin/ml-gr
 
 ## Adding resources to the application
 
-TODO, but for now, see all the different [example projects](https://github.com/rjrudin/ml-gradle/tree/master/examples) for examples of different resources to add. And see the [payload configuration page](http://stackoverflow.com/questions/tagged/marklogic) for information on configuring Management API payloads.
+Generally, a resource is created and added to an ml-gradle application in one of two ways:
 
-Also, to quickly generate a set of configuration files for a new project, run the scaffolding task:
+1. (Usually much easier) Find an example in the [example projects](https://github.com/rjrudin/ml-gradle/tree/master/examples) and copy that to your own project. 
+1. Create the resource manually via the Admin UI, and then go to host:8002/manage/v2, navigate to the created resource, click on its properties, and copy them as JSON or XML to a new file in the appropriate directory. 
+
+ml-gradle uses a directory structure for storing resource files, so your first question will be - in which directory do I store a particular resource file? The example projects generally should answer that, and the breakout of the [Manage API docs](http://docs.marklogic.com/REST/management) also indicates what directory to use, as ml-gradle generally follows the same hierarchy established by those docs. 
+
+As for what to put in a resource file, see the [payload configuration page](https://github.com/rjrudin/ml-gradle/wiki/Configuring-payloads) for more information, including how to define your own tokens for substituting values in a file.
+
+### Scaffolding
+
+To quickly generate a set of configuration files for a new project, run the scaffolding task:
 
     gradle mlScaffold
 
 This will generate a directory structure containing several configuration files - one for a content database, a REST API server, an application role, an application user, and more.
 
-More will be here soon, including support for exporting an application to configuration files. 
+### Starting a new project
+
+TODO - a future version of ml-gradle (possibly 2.7.0) will have a way to interactively start a new project.
+
+### Exporting an existing project to resource files
+
+TODO - a future version of ml-gradle (possibly 2.7.0) will have support for this.
 
 ## Using other ml-gradle tasks
 
