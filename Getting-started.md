@@ -135,6 +135,8 @@ For more information on all the configuration properties that are available, [se
 
 One of the benefits of using Gradle is there's [a whole ecosystem of Gradle plugins](https://plugins.gradle.org/), and thus ml-gradle doesn't provide specific support for multiple enviroments, because there's already another Gradle plugin for this - the aptly named [Gradle properties plugin](https://github.com/stevesaliman/gradle-properties-plugin). It supports property files for each environment that you need to deploy to, and it's definitely the way to go for this requirement.
 
+For more information, see [this sample project](https://github.com/rjrudin/ml-gradle/tree/master/examples/properties-project). 
+
 ## Adding resources to the application
 
 TODO, but for now, see all the different [example projects](https://github.com/rjrudin/ml-gradle/tree/master/examples) for examples of different resources to add. And see the [payload configuration page](http://stackoverflow.com/questions/tagged/marklogic) for information on configuring Management API payloads.
