@@ -1,5 +1,6 @@
 1. [Installing and learning Gradle](https://github.com/rjrudin/ml-gradle/wiki/Getting-started#installing-and-learning-gradle)
 1. [Starting a new project](https://github.com/rjrudin/ml-gradle/wiki/Getting-started#starting-a-new-gradle-project-with-ml-gradle)
+1. [Using the new project wizard](https://github.com/rjrudin/ml-gradle/wiki/Getting-started#using-the-new-project-wizard)
 1. [Configuring the application](https://github.com/rjrudin/ml-gradle/wiki/Getting-started#configuring-the-application)
 1. [Adding resources to the application](https://github.com/rjrudin/ml-gradle/wiki/Getting-started#adding-resources-to-the-application)
 1. [Using other ml-gradle tasks](https://github.com/rjrudin/ml-gradle/wiki/Getting-started#using-other-ml-gradle-tasks)
@@ -91,6 +92,16 @@ Having deployed a default application, we can easily undeploy it, and we'll do s
     gradle -i mlUndeploy
 
 This does what you'd expect - the app server, database, and forests are all removed in the correct order. Undeploying can take a little time, as each time an app server is removed, ml-gradle has to wait for MarkLogic to restart.
+
+## Using the new project wizard
+
+In ml-gradle 2.7.0, you'll still need to stub out a build.gradle file that applies the ml-gradle plugin, but once you've done that, you can run "mlNewProject" or simply "mlNew" to use a wizard approach for setting up a new project:
+
+    gradle mlNew
+
+The wizard will ask you several questions to help stub out a new project, which optionally includes running the "mlScaffold" task to generate some basic resources like a database file and user/role files. 
+
+The below sections for configuring the application and adding resources are still relevant for moving past what the wizard generates for, but with ml-gradle 2.7.0, using the wizard will typically be the best way to start a new project. 
 
 ## Configuring the application
 
