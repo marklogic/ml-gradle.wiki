@@ -12,6 +12,8 @@ In version 2.7.0, support is provided for exporting the following resources:
 
 More resources will be supported in future versions - the goal in 2.7.0 is to get something basic in place and get feedback on it and how it's used.
 
+**Important!** Don't expect to be able to export files and then deploy them to another cluster. As noted in the Notes section below, some resources will need manual editing in order for them to be deployable.
+
 ## Selecting what to export 
 
 mlExportResources provides multiple options for specifying resources to export - each is specified via a Gradle property flag on the command line. 
@@ -23,4 +25,26 @@ You can export resources whose name starts with a prefix:
 You can export resources whose name matches a prefix:
 
     gradle -Pregex=.*myapp.* mlExportResources
+
+For the most control, but which requires the most work, you can use a properties file to specify the exact name of each resource. 
+
+    gradle -PpropertiesFile=path/to/file.properties mlExportResources
+
+And in that properties file, you specify the names using any of the following keys with comma-delimited values:
+
+    databases=my-database1,my-database2
+    privilegesExecute=my-privilege-1
+    privilegesUri=my-privilege-2
+    roles=my-role-1,my-role-2
+    servers=my-server-1,my-server-2
+    tasks=/path/to/task.xqy,/path/to/other/task.xqy
+    users=user1,user2
+
+Note that privileges are separated into "privilegesExecute" and "privilegesUri", as the Manage API requires specifying the kind of privilege when exporting it. 
+
+## Notes
+
+1. Generally, prefer the regex selector over the prefix selector.
+1. The prefix selector above may not work on the command line with Gradle, as if a task path begins with "/", Gradle thinks it's something else and prepends other text to it. It's better to use a regex for selecting tasks.
+1. When an export finishes, it will print all the files that were written, along with a set of messages. These messages often provide warnings about the exported resources, such as how exported users are missing their passwords (as passwords cannot be retrieved via the Manage API, for good reason). Pay attention to these, as you'll most likely need to make some changes to the exported files in order for them to be deployable.
 
