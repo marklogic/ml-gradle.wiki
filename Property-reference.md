@@ -54,8 +54,9 @@ These properties specify how certain resources are to be deployed.
 | mlFlexrepPath | Specifies the path for Flexrep configuration files. No default value for this property, but Flexrep files by default are expected to be found at "(mlConfigPath)/flexrep". |
 | mlGroupName | Specifies the group that group-specific resources should be deployed to, such as scheduled tasks and app servers. Default value is "Default". |
 | mlModulesDatabaseName | When a REST API server is created, the modules database name will default to "(mlAppName)-modules". This property can be used to override that name. No default value. |
-| mlNoRestServer | Set this to true so that mlDeploy will not create a REST API server by default. No default value. |
+| mlNoRestServer | New in 2.7.0 - set this to true so that mlDeploy will not create a REST API server by default. No default value. |
 | mlRestPort | If a REST API server is created by default (will be unless mlNoRestServer is set to true), this port number is used for it. No default value. |
+| mlRestAuthentication | New in 2.7.0 - set this to choose a different authentication, as defined in the Java Client API's Authentication class. Defaults to DIGEST. |
 | mlTestRestPort | If set to above zero, a test REST API server is created using this port number. No default value. |
 
 # Module and schema properties 
