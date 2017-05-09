@@ -1,4 +1,4 @@
-To generate Eclipse files, just run "gradle eclipse". This task is provided by the Eclipse plugin, which is loaded via:
+To generate Eclipse files, just run `gradle eclipse`. This task is provided by the Eclipse plugin, which is loaded via:
 
     apply plugin: 'eclipse'
 
