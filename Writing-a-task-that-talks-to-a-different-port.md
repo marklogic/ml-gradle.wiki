@@ -1,4 +1,4 @@
-Writing a task that talks to the Management REST API on port 8002 is straightforward - you can write a custom task that references mlManageClient, which is an instance of [ManageClient](https://github.com/rjrudin/ml-app-deployer/blob/master/src/main/java/com/marklogic/mgmt/ManageClient.java):
+Writing a task that talks to the Management REST API on port 8002 is straightforward - you can write a custom task that references mlManageClient, which is an instance of [ManageClient](https://github.com/marklogic-community/ml-app-deployer/blob/master/src/main/java/com/marklogic/mgmt/ManageClient.java):
 
     task example {
       doLast {
@@ -35,6 +35,6 @@ And then you can import the classes you need and write your task. See the [HTTPB
 
 Also see the [RESTClient API](https://github.com/jgritman/httpbuilder/wiki/RESTClient) in HTTPBuilder - you may find this to be a better fit than HTTPBuilder.
 
-There is also [an issue](https://github.com/rjrudin/ml-gradle/issues/92) for providing nicer integration with HTTPBuilder.
+There is also [an issue](https://github.com/marklogic-community/ml-gradle/issues/92) for providing nicer integration with HTTPBuilder.
 
     
