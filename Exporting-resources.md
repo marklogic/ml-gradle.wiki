@@ -50,6 +50,10 @@ By default, resources are exported to files in mlConfigDir, which defaults to sr
 
     gradle -PexportPath=/some/other/path -Pprefix=test mlExportResources
 
+And to see what ml-gradle is up to while exporting, just include the Gradle "-i" or "--info" flag - every call to the Manage API will be logged, along with what files are being written:
+
+    gradle -i -Pprefix=test mlExportResources
+
 ## Notes
 
 1. Generally, prefer the regex selector over the prefix selector.
