@@ -1,3 +1,3 @@
 The main challenge with providing this support has less to do with Gradle or ml-gradle and more to do with converting the Roxy XML configuration file into a set of Manage API-compliant payloads, along with whether the Roxy XML file is converted into XML or JSON. This should largely be a straightforward mapping, but there could likely be some unexpected gotchas with particular resources. And of course there are many MarkLogic resources to cover as well.
 
-If you're interested in supporting this sort of conversion, please see the ticket at https://github.com/rjrudin/ml-gradle/issues/169
+If you're interested in supporting this sort of conversion, please see the ticket at https://github.com/marklogic-community/ml-gradle/issues/169
