@@ -1,6 +1,6 @@
 If you've used Roxy on a number of projects (as the author of ml-gradle has), this should be a useful FAQ for understanding how certain things work in ml-gradle as compared to Roxy.
 
-First, read through the [Getting Started guide](https://github.com/rjrudin/ml-gradle/wiki/Getting-started) to get an overview of Gradle and how ml-gradle works. Then, check out the items below.
+First, read through the [Getting Started guide](https://github.com/marklogic-community/ml-gradle/wiki/Getting-started) to get an overview of Gradle and how ml-gradle works. Then, check out the items below.
 
 ## What are Gradle and ml-gradle?
 
@@ -23,7 +23,7 @@ Running "gradle tasks" will reveal dozens of different tasks that ml-gradle adds
 
 ## I'm used to the property files under the deploy directory. What's the equivalent of those?
 
-Gradle by default reads properties in from gradle.properties. The [aforementioned properties plugin](https://github.com/stevesaliman/gradle-properties-plugin) is most commonly used for supporting multiple environments. And [this Wiki page](https://github.com/rjrudin/ml-gradle/wiki/Configuring-ml-gradle) details how ml-gradle is configured via gradle.properties and via scripting in build.gradle as well. 
+Gradle by default reads properties in from gradle.properties. The [aforementioned properties plugin](https://github.com/stevesaliman/gradle-properties-plugin) is most commonly used for supporting multiple environments. And [[Configuring-ml-gradle]] details how ml-gradle is configured via gradle.properties and via scripting in build.gradle as well. 
 
 ## I'm used to ml-config.xml. What's the equivalent of that?
 
@@ -50,14 +50,14 @@ And because tools like mlcp and corb are Java programs, it's easy to execute the
 
 That means there's not default support for a "data" directory. There is a ticket for this, but the demand hasn't really been there for it because it's usually easier/better to just setup your own MLCP Gradle task that does exactly what you want to do with MLCP.
 
-To see examples of MLCP and corb in action, check out [the mlcp sample project](https://github.com/rjrudin/ml-gradle/tree/master/examples/mlcp-project) and the [corb sample project](https://github.com/rjrudin/ml-gradle/tree/master/examples/corb2-project). 
+To see examples of MLCP and corb in action, check out [the mlcp sample project](https://github.com/marklogic-community/ml-gradle/tree/master/examples/mlcp-project) and the [corb sample project](https://github.com/marklogic-community/ml-gradle/tree/master/examples/corb2-project). 
 
 ## What do I do with my Roxy tests?
 
-Testing is a good example of something that's within the scope of Gradle, but not ml-gradle. [There's an issue](https://github.com/rjrudin/ml-gradle/issues/179) for integrating Roxy test results into the Gradle "test" task that's provided by Gradle's Java plugin - shouldn't be difficult to do, as Roxy can output test results in a JUnit-compliant format. 
+Testing is a good example of something that's within the scope of Gradle, but not ml-gradle. [There's an issue](https://github.com/marklogic-community/ml-gradle/issues/179) for integrating Roxy test results into the Gradle "test" task that's provided by Gradle's Java plugin - shouldn't be difficult to do, as Roxy can output test results in a JUnit-compliant format. 
 
 ## What's the equivalent of the Roxy capture command?
 
-Support for this doesn't exist yet. This is more of a Management API challenge than an ml-gradle challenge - i.e. using the Management API, how do you determine what resources to export to JSON or XML files? [There is a ticket](https://github.com/rjrudin/ml-gradle/issues/175) for this. But as noted there, the Management API - via host:8002 - already provides a way to do this manually, and it's not clear how to automate this to work in a variety of scenarios. Having this support would be useful, but defining how it should work will be a challenge (it perhaps it something that the Management API itself would support one day).
+Support for this doesn't exist yet. This is more of a Management API challenge than an ml-gradle challenge - i.e. using the Management API, how do you determine what resources to export to JSON or XML files? [There is a ticket](https://github.com/marklogic-community/ml-gradle/issues/175) for this. But as noted there, the Management API - via host:8002 - already provides a way to do this manually, and it's not clear how to automate this to work in a variety of scenarios. Having this support would be useful, but defining how it should work will be a challenge (it perhaps it something that the Management API itself would support one day).
 
 
