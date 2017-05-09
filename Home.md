@@ -1,6 +1,6 @@
 Welcome to the ml-gradle Wiki! 
 
-The page you're most likely to start with here is the [Getting Started guide](../Getting-started).
+The page you're most likely to start with here is the [[Getting Started guide|Getting-started]].
 
 Otherwise, checkout the FAQ below and all the other pages in the index on the right.
 
@@ -8,11 +8,11 @@ Otherwise, checkout the FAQ below and all the other pages in the index on the ri
 
 **Where should I start to learn ml-gradle?**
 
-Start with the [Getting Started guide](../Getting-started) mentioned above. 
+Start with the [[Getting Started guide|Getting-started]] mentioned above. 
 
 **But how does ml-gradle really work?**
 
-See [How ml-gradle works](../How-ml-gradle-works).
+See [[How ml-gradle works|How-ml-gradle-works]].
 
 **How do I override properties for local development or some other environment?**
 
@@ -20,11 +20,11 @@ See [this project](../../tree/master/examples/properties-project) for an example
 
 **What are all the different ways to configure ml-gradle?**
 
-See [Configuring ml-gradle](../Configuring-ml-gradle).
+See [[Configuring ml-gradle|Configuring-ml-gradle]].
 
 **What are all the properties that ml-gradle looks for?**
 
-See [the Property Reference](../Property-reference).
+See [[the Property Reference|Property-reference]].
 
 **How are the tokens set in configuration files?**
 
@@ -32,7 +32,7 @@ The mlAppConfig.customTokens property in a build.gradle file translates to the c
 
 **How do I add a new resource or transform?**
 
-See [Creating a new resource](../Common-tasks#create-a-new-resource) and [Creating a new transform](../Common-tasks#create-a-new-transform).
+See [[Creating a new resource|Common-tasks#create-a-new-resource]] and [[Creating a new transform|Common-tasks#create-a-new-transform]].
 
 **How do I add a new set of search options?**
 
@@ -48,4 +48,4 @@ They only matter for ordering purposes when ml-gradle processes each file in a d
 
 **How do I extend ml-gradle?**
 
-The easiest way to extend what ml-gradle can do is by [writing your own commands](../Writing-your-own-command) and [writing your own tasks](../Writing-your-own-management-task).
+The easiest way to extend what ml-gradle can do is by [[writing your own commands|Writing-your-own-command]] and [[writing your own tasks|Writing-your-own-management-task]].
