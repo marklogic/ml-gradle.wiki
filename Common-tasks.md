@@ -4,7 +4,7 @@ You can run "gradle tasks" to see all the tasks that ml-gradle offers. Below are
 
     gradle mlDeploy
 
-Perform a full deploy of an application - see the [README page and example applications](https://github.com/rjrudin/ml-gradle) for more info. Normally, after running this once, you won't run this too often, as there are dozens of more fine-grained tasks to deploy just the updated parts of an application (i.e. if you update a role, just run mlDeployRoles, which will be much faster than waiting for a full deploy to be performed).
+Perform a full deploy of an application - see the [README page and example applications](https://github.com/marklogic-community/ml-gradle) for more info. Normally, after running this once, you won't run this too often, as there are dozens of more fine-grained tasks to deploy just the updated parts of an application (i.e. if you update a role, just run mlDeployRoles, which will be much faster than waiting for a full deploy to be performed).
 
 ## Undeploying an application
 
