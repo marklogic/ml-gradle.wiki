@@ -1,6 +1,6 @@
-The [management REST API in ML8](http://docs.marklogic.com/REST/management/content-processing-framework-(cpf)) provides endpoints for managing the building blocks of CPF - pipelines, domains, and CPF configurations. The sample-project in this repository includes [examples of these config files](https://github.com/rjrudin/ml-gradle/tree/master/examples/sample-project/src/main/ml-config/cpf). 
+The [management REST API in ML8](http://docs.marklogic.com/REST/management/content-processing-framework-(cpf)) provides endpoints for managing the building blocks of CPF - pipelines, domains, and CPF configurations. The sample-project in this repository includes [examples of these config files](https://github.com/marklogic-community/ml-gradle/tree/master/examples/sample-project/src/main/ml-config/cpf). 
 
-You can also easily load all of the default CPF pipelines as part of your deployment process, as the management API provides [an operation for this](http://docs.marklogic.com/REST/POST/manage/v2/databases/[id-or-name]/pipelines). See the [sample-project build file](https://github.com/rjrudin/ml-gradle/blob/master/examples/sample-project/build.gradle) for an example of how to add this command to your deployment. 
+You can also easily load all of the default CPF pipelines as part of your deployment process, as the management API provides [an operation for this](http://docs.marklogic.com/REST/POST/manage/v2/databases/[id-or-name]/pipelines). See the [sample-project build file](https://github.com/marklogic-community/ml-gradle/blob/master/examples/sample-project/build.gradle) for an example of how to add this command to your deployment. 
 
 ### Pipeline issue
 
