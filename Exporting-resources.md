@@ -26,7 +26,7 @@ You can export resources whose name matches a prefix:
 
     gradle -Pregex=.*myapp.* mlExportResources
 
-When using a prefix or regex, you can also restrict the types that are exported via -PincludeTypes:
+When using a prefix or regex, you can also restrict the types that are exported via -PincludeTypes (the type values are all defined in the properties file example below):
 
     gradle -PincludeTypes=databases,servers -Pregex=.*myapp.* mlExportResources
 
