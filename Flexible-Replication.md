@@ -1,4 +1,4 @@
-See the [flexrep-example project](https://github.com/rjrudin/ml-gradle/tree/master/examples/flexrep-project) for an example of how to configure [Flexrep](https://docs.marklogic.com/guide/flexrep). 
+See the [flexrep-example project](https://github.com/marklogic-community/ml-gradle/tree/master/examples/flexrep-project) for an example of how to configure [Flexrep](https://docs.marklogic.com/guide/flexrep). 
 
 You can try this project out locally by doing the following:
 
