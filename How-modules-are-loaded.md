@@ -19,7 +19,7 @@ By default, ml-gradle (via DefaultModulesLoader) looks in src/main/ml-modules. T
 
 Only loading modules that need loading
 ------------------
-See [Watching for module changes](https://github.com/rjrudin/ml-gradle/wiki/Watching-for-module-changes) for more information on this topic. 
+See [[Watching for module changes]] for more information on this topic. 
 
 The /v1/ext endpoint in the ML Client REST API only allows for loading one module at a time, and thus loading hundreds of modules or more can take minutes. This isn't too painful for initializing an empty modules database, but it's unacceptable during a code-test cycle. 
 
