@@ -1,4 +1,4 @@
-If you run into encoding issues with loading modules, please see https://github.com/rjrudin/ml-gradle/issues/155 . The solution most likely involves making the following call to modify your GRADLE_OPTS:
+If you run into encoding issues with loading modules, please see https://github.com/marklogic-community/ml-gradle/issues/155 . The solution most likely involves making the following call to modify your GRADLE_OPTS:
 
     export GRADLE_OPTS="-Dfile.encoding=utf-8"
 
