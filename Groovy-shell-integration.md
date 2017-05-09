@@ -2,7 +2,7 @@ This information is specific to the mlShell task introduced in ml-gradle 2.5.0. 
 
 [Groovy Shell](http://www.groovy-lang.org/groovysh.html), also known as groovysh, is a command-line application which  allows for scripting in Groovy. As of ml-gradle 2.5.0, you can launch groovysh via Gradle and perform many commands against the Management API on an ad hoc basis.
 
-From a high level, the API is simple - there's an instance of the [ml-app-deployer API class](https://github.com/rjrudin/ml-app-deployer/blob/master/src/main/java/com/marklogic/mgmt/api/API.java) that provides methods for obtaining instances of classes that subclass the Resource class. The Resource class provides common methods like "save", "list", and "delete", and subclasses have resource-specific methods, such as the Database class has "merge" and "clear" methods. 
+From a high level, the API is simple - there's an instance of the [ml-app-deployer API class](https://github.com/marklogic-community/ml-app-deployer/blob/master/src/main/java/com/marklogic/mgmt/api/API.java) that provides methods for obtaining instances of classes that subclass the Resource class. The Resource class provides common methods like "save", "list", and "delete", and subclasses have resource-specific methods, such as the Database class has "merge" and "clear" methods. 
 
 Below is a quick overview of what you can do. To try this out, just do the following:
 
