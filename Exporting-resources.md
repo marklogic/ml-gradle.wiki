@@ -14,7 +14,7 @@ More resources will be supported in future versions - the goal in 2.7.0 is to ge
 
 **Important!** Don't expect to be able to export files and then deploy them to another cluster. As noted in the Notes section below, some resources will need manual editing in order for them to be deployable.
 
-## Selecting what to export 
+## Usage
 
 mlExportResources provides multiple options for specifying resources to export - each is specified via a Gradle property flag on the command line. 
 
@@ -26,7 +26,11 @@ You can export resources whose name matches a prefix:
 
     gradle -Pregex=.*myapp.* mlExportResources
 
-For the most control, but which requires the most work, you can use a properties file to specify the exact name of each resource. 
+When using a prefix or regex, you can also restrict the types that are exported via -PincludeTypes:
+
+    gradle -PincludeTypes=databases,servers -Pregex=.*myapp.* mlExportResources
+
+For the most control, but which requires the most work, you can use a properties file to specify the exact name of each resource: 
 
     gradle -PpropertiesFile=path/to/file.properties mlExportResources
 
@@ -41,6 +45,10 @@ And in that properties file, you specify the names using any of the following ke
     users=user1,user2
 
 Note that privileges are separated into "privilegesExecute" and "privilegesUri", as the Manage API requires specifying the kind of privilege when exporting it. 
+
+By default, resources are exported to files in mlConfigDir, which defaults to src/main/ml-config. You can override this too:
+
+    gradle -PexportPath=/some/other/path -Pprefix=test mlExportResources
 
 ## Notes
 
