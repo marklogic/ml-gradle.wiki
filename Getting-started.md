@@ -1,9 +1,9 @@
-1. [Installing and learning Gradle](https://github.com/rjrudin/ml-gradle/wiki/Getting-started#installing-and-learning-gradle)
-1. [Starting a new project](https://github.com/rjrudin/ml-gradle/wiki/Getting-started#starting-a-new-gradle-project-with-ml-gradle)
-1. [Using the new project wizard](https://github.com/rjrudin/ml-gradle/wiki/Getting-started#using-the-new-project-wizard)
-1. [Configuring the application](https://github.com/rjrudin/ml-gradle/wiki/Getting-started#configuring-the-application)
-1. [Adding resources to the application](https://github.com/rjrudin/ml-gradle/wiki/Getting-started#adding-resources-to-the-application)
-1. [Using other ml-gradle tasks](https://github.com/rjrudin/ml-gradle/wiki/Getting-started#using-other-ml-gradle-tasks)
+1. [[Installing and learning Gradle|Getting-started#installing-and-learning-gradle]]
+1. [[Starting a new project|Getting-started#starting-a-new-gradle-project-with-ml-gradle]]
+1. [[Using the new project wizard|Getting-started#using-the-new-project-wizard]]
+1. [[Configuring the application|Getting-started#configuring-the-application]]
+1. [[Adding resources to the application|Getting-started#adding-resources-to-the-application]]
+1. [[Using other ml-gradle tasks|Getting-started#using-other-ml-gradle-tasks]]
 
 ## Installing and learning Gradle
 
@@ -38,7 +38,7 @@ Next, use your favorite text editor to create a file named build.gradle with the
 
 ### Running a default deploy
 
-Because ml-gradle applies a number of defaults for configuration items like host, port, and the admin username and password, we already have a working build file that can create a new REST API-based application. To see that in action, run the following command (this assumes your MarkLogic admin password is "admin" and that port 8003 is open - if neither is true, it will fail, and you can [see how to change those below](https://github.com/rjrudin/ml-gradle/wiki/Getting-started#configuring-our-application)):
+Because ml-gradle applies a number of defaults for configuration items like host, port, and the admin username and password, we already have a working build file that can create a new REST API-based application. To see that in action, run the following command (this assumes your MarkLogic admin password is "admin" and that port 8003 is open - if neither is true, it will fail, and you can [[see how to change those below|Getting-started#configuring-our-application]]):
 
     gradle mlDeploy
 
@@ -77,7 +77,7 @@ You can run that again, though mlDeploy won't create anything new because the ap
     REST API server already exists with name: my-app
     Finished executing command [com.marklogic.appdeployer.command.restapis.DeployRestApiServersCommand]
 
-Via this logging, you can see that mlDeploy runs a series of commands, each of which attempts to deploy one or more instances of a particular resource type. This commands aren't defined in ml-gradle though - they're instead part of [ml-app-deployer](https://github.com/rjrudin/ml-app-deployer), a Java library that is both a Java Management API client and a command-driven deployment framework. In fact, there's really not a lot of code in ml-gradle - most of the interesting code is in ml-app-deployer, and ml-gradle provides a thin layer of Gradle-specific code around it. To learn more about this, [see the Wiki page on how ml-gradle works](https://github.com/rjrudin/ml-gradle/wiki/How-ml-gradle-works). 
+Via this logging, you can see that mlDeploy runs a series of commands, each of which attempts to deploy one or more instances of a particular resource type. This commands aren't defined in ml-gradle though - they're instead part of [ml-app-deployer](https://github.com/marklogic-community/ml-app-deployer), a Java library that is both a Java Management API client and a command-driven deployment framework. In fact, there's really not a lot of code in ml-gradle - most of the interesting code is in ml-app-deployer, and ml-gradle provides a thin layer of Gradle-specific code around it. To learn more about this, see the Wiki page on [[How ml-gradle works]]. 
 
 Gradle also supports debug-level logging, which is very verbose, as you'd expect:
 
@@ -133,7 +133,7 @@ First, we'll see some useful logging near the start of the task:
     Manage host: localhost
     Manage username: admin
 
-Any properties in gradle.properties that ml-gradle reads in, except for passwords, will be logged at the info-level so you can quickly confirm them. One thing to note from the logging above is that ml-gradle supports multiple MarkLogic user accounts for different tasks - you can find out more about this in [this sample project's gradle.properties file](https://github.com/rjrudin/ml-gradle/blob/master/examples/sample-project/gradle.properties). 
+Any properties in gradle.properties that ml-gradle reads in, except for passwords, will be logged at the info-level so you can quickly confirm them. One thing to note from the logging above is that ml-gradle supports multiple MarkLogic user accounts for different tasks - you can find out more about this in [this sample project's gradle.properties file](https://github.com/marklogic-community/ml-gradle/blob/master/examples/sample-project/gradle.properties). 
 
 And next, we'll see that we now have the following resources:
 
@@ -144,20 +144,20 @@ For more information on all the configuration properties that are available, [se
 
 ### Configuring the application for multiple environments
 
-One of the benefits of using Gradle is there's [a whole ecosystem of Gradle plugins](https://plugins.gradle.org/), and thus ml-gradle doesn't provide specific support for multiple enviroments, because there's already another Gradle plugin for this - the aptly named [Gradle properties plugin](https://github.com/stevesaliman/gradle-properties-plugin). It supports property files for each environment that you need to deploy to, and it's definitely the way to go for this requirement.
+One of the benefits of using Gradle is there's [a whole ecosystem of Gradle plugins](https://plugins.gradle.org/), and thus ml-gradle doesn't provide specific support for multiple environments, because there's already another Gradle plugin for this - the aptly named [Gradle properties plugin](https://github.com/stevesaliman/gradle-properties-plugin). It supports property files for each environment that you need to deploy to, and it's definitely the way to go for this requirement.
 
-For more information, see [this sample project](https://github.com/rjrudin/ml-gradle/tree/master/examples/properties-project). 
+For more information, see [this sample project](https://github.com/marklogic-community/ml-gradle/tree/master/examples/properties-project). 
 
 ## Adding resources to the application
 
 Generally, a resource is created and added to an ml-gradle application in one of two ways:
 
-1. (Usually much easier) Find an example in the [example projects](https://github.com/rjrudin/ml-gradle/tree/master/examples) and copy that to your own project. 
+1. (Usually much easier) Find an example in the [example projects](https://github.com/marklogic-community/ml-gradle/tree/master/examples) and copy that to your own project. 
 1. Create the resource manually via the Admin UI, and then go to host:8002/manage/v2, navigate to the created resource, click on its properties, and copy them as JSON or XML to a new file in the appropriate directory. 
 
 ml-gradle uses a directory structure for storing resource files, so your first question will be - in which directory do I store a particular resource file? The example projects generally should answer that, and the breakout of the [Manage API docs](http://docs.marklogic.com/REST/management) also indicates what directory to use, as ml-gradle generally follows the same hierarchy established by those docs. 
 
-As for what to put in a resource file, see the [payload configuration page](https://github.com/rjrudin/ml-gradle/wiki/Configuring-payloads) for more information, including how to define your own tokens for substituting values in a file.
+As for what to put in a resource file, see the [[Configuring payloads]] for more information, including how to define your own tokens for substituting values in a file.
 
 ### Scaffolding
 
