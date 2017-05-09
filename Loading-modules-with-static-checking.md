@@ -1,4 +1,4 @@
-As of version 2.5.0, you can load modules - via any task, such as mlDeploy, mlLoadModules, and (most typically) [mlWatch](https://github.com/rjrudin/ml-gradle/wiki/Watching-for-module-changes) - with static checking of asset modules enabled. The REST API will automatically statically check a REST API service, transform, or options file, but it won't do so for asset modules - i.e. those loaded via /v1/ext and stored under /ext. 
+As of version 2.5.0, you can load modules - via any task, such as mlDeploy, mlLoadModules, and (most typically) [[mlWatch|Watching-for-module-changes]] - with static checking of asset modules enabled. The REST API will automatically statically check a REST API service, transform, or options file, but it won't do so for asset modules - i.e. those loaded via /v1/ext and stored under /ext. 
 
 To enable this, just include the following command line property flag:
 
@@ -8,10 +8,10 @@ Then, when mlWatch tries to load an asset module that has a compilation error in
 
 **A note about library modules**
 
-This feature will attempt to static check both main and library modules. For library modules, it does some hacky parsing of the module contents to determine its namespace so that it can use xdmp:invoke on a script that imports the module. It assumes your library modules have at least this on one line (you can use either single or double quotes around the namespace):
+This feature will attempt to static check both main and library modules. For library modules, it does some hacky parsing of the module contents to determine its namespace so that it can use `xdmp:invoke` on a script that imports the module. It assumes your library modules have at least this on one line (you can use either single or double quotes around the namespace):
 
     module namespace someprefix = "any:namespace";
 
-As long as that's the case, the feature should be able to extract the module's namespace and include it in an XQuery script that is then invoked via xdmp:invoke. If you run into problems with this, please file an issue and include your module's namespace declaration.
+As long as that's the case, the feature should be able to extract the module's namespace and include it in an XQuery script that is then invoked via `xdmp:invoke`. If you run into problems with this, please file an issue and include your module's namespace declaration.
 
 Also, this doesn't work for server-side JavaScript modules yet, only XQuery. If you'd like SSJS support, please file an issue for that too.
