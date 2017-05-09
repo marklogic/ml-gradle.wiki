@@ -2,9 +2,9 @@
 
 This is a list of all of the tasks registered by ml-gradle as of version 2.0rc5. You can see the same list by running "gradle tasks".
 
-You can also see more details on some of the more [commonly used tasks](../Common-tasks).
+You can also see more details on some of the more [[commonly used tasks|Common-tasks]].
 
-Don't forget that you can also [write your own tasks](../Writing-your-own-management-task). 
+Don't forget that you can also [[write your own tasks|Writing-your-own-management-task]]. 
 
 Ml-gradle Admin tasks
 ---------------------
