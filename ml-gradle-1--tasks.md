@@ -34,7 +34,7 @@ Reasons why this task would fail:
 
 ## Managing security resources
 
-ml-gradle provides [several tasks](https://github.com/rjrudin/marklogic-java/tree/master/ml-gradle/src/main/groovy/com/marklogic/gradle/task/security) for managing security resources - users, roles, and amps. No support exists yet for creating many of these via, for example, a single XML file; that support is planned for the future. Instead, these tasks are used by declaring new tasks in your build file that have a type of one of these tasks.
+ml-gradle provides [several tasks](https://github.com/marklogic-community/marklogic-java/tree/master/ml-gradle/src/main/groovy/com/marklogic/gradle/task/security) for managing security resources - users, roles, and amps. No support exists yet for creating many of these via, for example, a single XML file; that support is planned for the future. Instead, these tasks are used by declaring new tasks in your build file that have a type of one of these tasks.
 
 For example, you can create a user:
 
@@ -55,7 +55,7 @@ And you can create a role:
 
 Note that both of these tasks must prefix their "description" property with "user" and "role" so as to avoid conflicting with the built-in "description" property on a Gradle task. 
 
-Each of these tasks supports additional task properties for customizing users and roles - see [the source code](https://github.com/rjrudin/marklogic-java/tree/master/ml-gradle/src/main/groovy/com/marklogic/gradle/task/security) for more information. 
+Each of these tasks supports additional task properties for customizing users and roles - see [the source code](https://github.com/marklogic-community/marklogic-java/tree/master/ml-gradle/src/main/groovy/com/marklogic/gradle/task/security) for more information. 
 
 ## Merging database packages
 
@@ -63,7 +63,7 @@ gradle mlMergeDatabasePackages
 
 The purpose of this task is to merge two or more database package files together. This provides an easy way of sharing package files and avoiding duplication between them. 
 
-This task requires a list of file paths to be provided. It then uses "default-content-database.xml" as a starting point, and then uses "content-database-transform.xsl" to merge in each of the packages at the given file paths (both of these files live in the [ml-app-deployer project](https://github.com/rjrudin/ml-app-deployer)). Since this task is registered by MarkLogicPlugin, you can configure it in the following manner:
+This task requires a list of file paths to be provided. It then uses "default-content-database.xml" as a starting point, and then uses "content-database-transform.xsl" to merge in each of the packages at the given file paths (both of these files live in the [ml-app-deployer project](https://github.com/marklogic-community/ml-app-deployer)). Since this task is registered by MarkLogicPlugin, you can configure it in the following manner:
 
     ext {
       mlAppConfig {
@@ -131,7 +131,7 @@ By default, as specified in ManageConfig, this task expects to find a database p
 
 ## Managing CPF resources
 
-ml-gradle provides [several tasks](https://github.com/rjrudin/marklogic-java/tree/master/ml-gradle/src/main/groovy/com/marklogic/gradle/task/cpf) for managing CPF resources. These tasks allow you to perform the steps necessary for utilizing CPF:
+ml-gradle provides [several tasks](https://github.com/marklogic-community/marklogic-java/tree/master/ml-gradle/src/main/groovy/com/marklogic/gradle/task/cpf) for managing CPF resources. These tasks allow you to perform the steps necessary for utilizing CPF:
 
 1. Creating a domain
 1. Creating a domain configuration
