@@ -17,7 +17,7 @@ Next, if you've never used Gradle, consider at least skimming through some of th
 - [The Gradle build environment and how properties are used](https://docs.gradle.org/3.4.1/userguide/build_environment.html)
 - [How to write custom Gradle tasks](https://guides.gradle.org/writing-gradle-tasks/)
 
-Finally, you'll need MarkLogic installed somewhere. You should have at least MarkLogic 8.0-4 installed, as the Manage API that ml-gradle depends on reached a fairly stable state in that version. Ideally, you can install the latest version of 8.0.x, which as of this writing is 8.0.6.3. MarkLogic doesn't have to be on the same computer that you installed Gradle on, but that's of course easier for getting started. Below, you'll see how to point at a different host. Unless otherwise stated, this tutorial assumes you have installed MarkLogic on localhost.
+Finally, you'll need MarkLogic installed somewhere. You should have at least MarkLogic 8.0-4 installed, as the Manage API that ml-gradle depends on reached a fairly stable state in that version. Ideally, you can install the latest version of 8.0.x (which as of this writing is 8.0.6.3) or 9.0.x. MarkLogic doesn't have to be on the same computer that you installed Gradle on, but that's of course easier for getting started. Below, you'll see how to point at a different host. Unless otherwise stated, this tutorial assumes you have installed MarkLogic on localhost.
 
 ## Starting a new Gradle project with ml-gradle
 
