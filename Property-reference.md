@@ -20,9 +20,11 @@ It is rare that you'll need to modify these, but just in case:
 | --- | --- |
 | mlAdminHost | Specifies the host to connect to for admin-required operations. If not specified, mlHost is used. No default value. |
 | mlAdminPort | Specifies the port for the Admin server in MarkLogic. Defaults to 8001. |
+| mlAdminScheme | New in 2.7.0 - specifies the scheme - http or https - to use when connecting to the Admin server. Defaults to http. |
 | mlAppServicesPort | Specifies the port for the AppServices server in MarkLogic. Used for loading modules via XCC. Defaults to 8000. |
 | mlManageHost | Specifies the host to connect to for Manage API operations. If not specified, mlHost is used. No default value. |
 | mlManagePort | Specifies the port for the Manage server in MarkLogic. Defaults to 8002. |
+| mlManageScheme | New in 2.7.0 - specifies the scheme - http or https - to use when connecting to the Manage server. Defaults to http. |
 
 # Additional user properties
 
