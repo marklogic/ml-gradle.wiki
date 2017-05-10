@@ -1,6 +1,6 @@
 Welcome to the ml-gradle Wiki! 
 
-The page you're most likely to start with here is the [[Getting Started guide|Getting-started]].
+The page you're most likely to start with here is the [[Getting Started guide|Getting-started]]. You may also be interested in [[the Property Reference|Property-reference]].
 
 Otherwise, checkout the FAQ below and all the other pages in the index on the right.
 
