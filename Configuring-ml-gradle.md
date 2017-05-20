@@ -15,6 +15,8 @@ Gradle projects can be configured [in a number of ways](https://docs.gradle.org/
 
 Gradle projects typically use the [Gradle properties plugin](https://github.com/stevesaliman/gradle-properties-plugin) to define different properties for different environments. See [this sample project](https://github.com/marklogic-community/ml-gradle/tree/master/examples/properties-project) for an example of a basic dev/qa/prod setup using this plugin and ml-gradle together.
 
+**Important!** Be sure that the Gradle properties plugin is always applied before ml-gradle. This allows the properties plugin to process the gradle-(environmentName).properties files before ml-gradle starts reading in properties. 
+
 ## Scripting
 
 One of the main benefits of Gradle is that you can write any Groovy code that you want in build.gradle. One use case for this is to manipulate the objects that ml-gradle adds to the Gradle Project instance. You can see what these objects are [in the MarkLogicPlugin class](https://github.com/marklogic-community/ml-gradle/blob/master/src/main/groovy/com/marklogic/gradle/MarkLogicPlugin.groovy#L217) (that line number may change over time - look for the initializeAppDeployerObjects). 
