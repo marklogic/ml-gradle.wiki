@@ -33,7 +33,7 @@ Next, use your favorite text editor to create a file named build.gradle with the
 **build.gradle**
 
     plugins { 
-      id "com.marklogic.ml-gradle" version "2.7.0"
+      id "com.marklogic.ml-gradle" version "2.7.1"
     }
 
 ### Running a default deploy
@@ -167,13 +167,9 @@ To quickly generate a set of configuration files for a new project, run the scaf
 
 This will generate a directory structure containing several configuration files - one for a content database, a REST API server, an application role, an application user, and more.
 
-### Starting a new project
-
-TODO - a future version of ml-gradle (possibly 2.7.0) will have a way to interactively start a new project.
-
 ### Exporting an existing project to resource files
 
-TODO - a future version of ml-gradle (possibly 2.7.0) will have support for this.
+New in ml-gradle 2.7.0 - see https://github.com/marklogic-community/ml-gradle/wiki/Exporting-resources for more information. 
 
 ## Using other ml-gradle tasks
 
