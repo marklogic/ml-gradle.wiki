@@ -58,6 +58,6 @@ Testing is a good example of something that's within the scope of Gradle, but no
 
 ## What's the equivalent of the Roxy capture command?
 
-Support for this doesn't exist yet. This is more of a Management API challenge than an ml-gradle challenge - i.e. using the Management API, how do you determine what resources to export to JSON or XML files? [There is a ticket](https://github.com/marklogic-community/ml-gradle/issues/175) for this. But as noted there, the Management API - via host:8002 - already provides a way to do this manually, and it's not clear how to automate this to work in a variety of scenarios. Having this support would be useful, but defining how it should work will be a challenge (it perhaps it something that the Management API itself would support one day).
+See [[Exporting resources]] for something similar to "capture". More support is planned for migrating Roxy properties and source files to a Gradle project too. 
 
 
