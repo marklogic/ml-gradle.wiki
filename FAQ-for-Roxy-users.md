@@ -36,6 +36,10 @@ Having a lot of small files is often helpful from a version control perspective 
 
 It certainly would be possible to support one large XML or JSON file for ml-gradle. It would restrict the user to only using JSON or XML, which may not be desirable. And it would require a new schema in addition to the schemas used by the Management API. And it would need to be kept in sync as support for new resources are added. For those reasons, the priority of supporting this isn't high, but it's doable if anyone wants to pursue it.
 
+## Where do my modules go?
+
+See [[How modules are loaded]] for information on where different modules go under src/main/ml-modules, which is the default path for all modules. 
+
 ## Will deploying and undeploying be as fast as Roxy?
 
 No. This is a matter of using the Management API vs using the Admin API over XCC. The Management API is great at making it easy to automate any kind of configuration within MarkLogic, but it's currently very granular, and every operation is a separate HTTP request and transaction. Roxy uses the Admin API, which is a bit more complicated, but can get a lot more done in one request to MarkLogic. 
