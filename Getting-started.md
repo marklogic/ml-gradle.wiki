@@ -159,6 +159,10 @@ ml-gradle uses a directory structure for storing resource files, so your first q
 
 As for what to put in a resource file, see the [[Configuring payloads]] for more information, including how to define your own tokens for substituting values in a file.
 
+### Adding modules
+
+See [[How modules are loaded]] for information on the different child directories of "src/main/ml-modules", which is the default location for application module files. 
+
 ### Scaffolding
 
 To quickly generate a set of configuration files for a new project, run the scaffolding task:
@@ -180,6 +184,5 @@ mlDeploy is just one of dozens of tasks that ml-gradle provides. Gradle plugins 
 Gradle will group all the tasks together, and you can see many such groups specific to MarkLogic and ml-gradle. Each task has a description with it. You can see things a bit more cleanly by running the built-in Gradle "help" task, specifying a task to get help for:
 
     gradle help --task mlCreateResource
-
 
 
