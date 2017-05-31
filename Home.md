@@ -14,10 +14,6 @@ Start with the [[Getting Started guide|Getting-started]] mentioned above.
 
 See [[How ml-gradle works|How-ml-gradle-works]].
 
-**How do I override properties for local development or some other environment?**
-
-See [this project](../../tree/master/examples/properties-project) for an example of using the Gradle properties plugin for customizing properties for local development and any other environment. 
-
 **What are all the different ways to configure ml-gradle?**
 
 See [[Configuring ml-gradle|Configuring-ml-gradle]].
@@ -25,6 +21,10 @@ See [[Configuring ml-gradle|Configuring-ml-gradle]].
 **What are all the properties that ml-gradle looks for?**
 
 See [[the Property Reference|Property-reference]].
+
+**How do I override properties for local development or some other environment?**
+
+See [this project](../tree/master/examples/properties-project) for an example of using the Gradle properties plugin for customizing properties for local development and any other environment. 
 
 **How are the tokens set in configuration files?**
 
