@@ -7,4 +7,5 @@ Overall plan:
 1. Need to migrate resources (this will involve exporting them from an already-deployed Roxy app)
 1. Need to map/copy Roxy properties into Gradle properties
 1. Need to copy ML module files into expected locations in Gradle project
+1. Need to copy/migrate custom Roxy tasks into custom Gradle tasks
 1. (Optional) Provide support for running Roxy tests (this is really a separate effort that doesn't have much to do with Gradle)
