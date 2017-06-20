@@ -1,6 +1,6 @@
 [Version 3.0 of ml-gradle](https://github.com/marklogic-community/ml-gradle/releases/tag/untagged-411ad059d24b3e41dc2b) will include support for migrating a Roxy project into a Gradle project. The current plan is to achieve this via a single Gradle task, followed by some zero or more manual steps that cannot be automated - e.g. 
 
-    ./gradlew mlMigrateRoxyProject -Ppath=/path/to/roxy/project
+    gradle mlMigrateRoxyProject -Ppath=/path/to/roxy/project
 
 Here's an overview of the steps that will the [tickets for Roxy migration](https://github.com/marklogic-community/ml-gradle/issues?utf8=%E2%9C%93&q=is%3Aissue%20label%3Aroxy%20) will cover:
 
