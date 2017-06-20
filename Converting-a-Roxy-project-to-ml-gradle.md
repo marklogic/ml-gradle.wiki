@@ -8,4 +8,12 @@ Overall plan:
 1. Need to map/copy Roxy properties into Gradle properties
 1. Need to copy ML module files into expected locations in Gradle project
 1. Need to copy/migrate custom Roxy tasks into custom Gradle tasks
+1. Need to document what's not automated and/or what must be addressed manually
 1. (Optional) Provide support for running Roxy tests (this is really a separate effort that doesn't have much to do with Gradle)
+
+
+Ultimate goal:
+
+1. ./gradlew mlCopyRoxyProject -Ppath=/path/to/gradle/project
+1. Then do zero or more manual steps
+
