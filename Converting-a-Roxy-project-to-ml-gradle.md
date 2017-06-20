@@ -1,19 +1,13 @@
-The main challenge with providing this support has less to do with Gradle or ml-gradle and more to do with converting the Roxy XML configuration file into a set of Manage API-compliant payloads, along with whether the Roxy XML file is converted into XML or JSON. This should largely be a straightforward mapping, but there could likely be some unexpected gotchas with particular resources. And of course there are many MarkLogic resources to cover as well.
+[Version 3.0 of ml-gradle](https://github.com/marklogic-community/ml-gradle/releases/tag/untagged-411ad059d24b3e41dc2b) will include support for migrating a Roxy project into a Gradle project. The current plan is to achieve this via a single Gradle task, followed by some zero or more manual steps that cannot be automated - e.g. 
 
-To see the tickets for Roxy support, just go to https://github.com/marklogic-community/ml-gradle/issues?utf8=%E2%9C%93&q=is%3Aissue%20label%3Aroxy%20
+    ./gradlew mlMigrateRoxyProject -Ppath=/path/to/roxy/project
 
-Overall plan:
+Here's an overview of the steps that will the [tickets for Roxy migration](https://github.com/marklogic-community/ml-gradle/issues?utf8=%E2%9C%93&q=is%3Aissue%20label%3Aroxy%20) will cover:
 
-1. Need to migrate resources (this will involve exporting them from an already-deployed Roxy app)
-1. Need to map/copy Roxy properties into Gradle properties
-1. Need to copy ML module files into expected locations in Gradle project
-1. Need to copy/migrate custom Roxy tasks into custom Gradle tasks
-1. Need to document what's not automated and/or what must be addressed manually
-1. (Optional) Provide support for running Roxy tests (this is really a separate effort that doesn't have much to do with Gradle)
+1. Resources (e.g. databases, app servers, users) will be migrated by exporting them via the Manage API from an already-deployed Roxy application. This avoids trying to map the Roxy config file to Manage API payloads.
+1. Roxy properties will be mapped to Gradle properties and copied into gradle.properties
+1. ML module files will be copied from the Roxy project into the appropriate directories in the Gradle project
+1. Custom Roxy tasks in app_specific.rb will be copied into build.gradle as custom Gradle tasks
+1. Any manual steps that must be performed will be documented (e.g. when a user is exported, its password is not included, so the password will need to be added manually)
 
-
-Ultimate goal:
-
-1. ./gradlew mlCopyRoxyProject -Ppath=/path/to/gradle/project
-1. Then do zero or more manual steps
-
+In addition, support is planned for running Roxy tests from Gradle, though this is a separate effort from migrating a Roxy project and may not be supported in the same release. 
