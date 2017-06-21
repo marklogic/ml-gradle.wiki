@@ -33,7 +33,7 @@ Next, use your favorite text editor to create a file named build.gradle with the
 **build.gradle**
 
     plugins { 
-      id "com.marklogic.ml-gradle" version "2.7.3"
+      id "com.marklogic.ml-gradle" version "2.8.0"
     }
 
 ### Running a default deploy
