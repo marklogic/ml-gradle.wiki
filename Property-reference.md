@@ -38,6 +38,7 @@ These properties are used for specifying different MarkLogic users for different
 | mlManagePassword | Password for the user specified by mlManageUsername. No default value. |
 | mlRestAdminUsername | MarkLogic user for operations involving a client REST API, such as loading modules. No default value. |
 | mlRestAdminPassword | Password for the user specified by mlRestAdminUsername. No default value. |
+| mlRestAuthentication | New in 2.7.0 - set this to choose a different authentication, as defined in the Java Client API's Authentication class. Defaults to DIGEST. |
 
 
 # Resource properties
@@ -62,7 +63,6 @@ These properties specify how certain resources are to be deployed.
 | mlReplicaForestLargeDataDirectory | New in 2.8.0 - set this to define the large-data-directory of forests created dynamically via mlDatabaseNamesAndReplicaCounts. No default value. |
 | mlResourceFilenamesToIgnore | Comma-separated list of resource filenames that should be ignored and not deployed. Useful for when different environments require different resources to be deployed. No default value. |
 | mlRestPort | If a REST API server is created by default (will be unless mlNoRestServer is set to true), this port number is used for it. No default value. |
-| mlRestAuthentication | New in 2.7.0 - set this to choose a different authentication, as defined in the Java Client API's Authentication class. Defaults to DIGEST. |
 | mlTestRestPort | If set to above zero, a test REST API server is created using this port number. No default value. |
 
 # Module and schema properties 
