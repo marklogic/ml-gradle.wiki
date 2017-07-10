@@ -18,7 +18,7 @@ Or you can extend MarkLogicTask and access the ManageClient that way as well:
 
 ## Interacting with a Client REST API
 
-But sometimes, you need to talk to a port other than the Management one. If you need to talk to the REST API port associated with your application, you can extend MarkLogicTask and get an instance of a MarkLogic DatabaseClient:
+If you need to talk to the REST API port associated with your application, you can extend MarkLogicTask and get an instance of a MarkLogic DatabaseClient:
 
     task example(type: com.marklogic.gradle.task.MarkLogicTask) {
       doLast {
