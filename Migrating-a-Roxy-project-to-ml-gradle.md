@@ -1,10 +1,10 @@
 Version 2.9.0 of ml-gradle includes support for migrating a Roxy project into an ml-gradle project. More support will be provided in future release, but what's supported in 2.9.0 is described below.
 
-## Overview
+# Overview
 
 Migrating a Roxy project into an ml-gradle project involves two high-level tasks - migrating the source files, properties, and build steps from the Roxy project files, and then exporting your Roxy project resources from MarkLogic, which requires that the Roxy project already be deployed to MarkLogic. These two tasks are described in more detail below.
 
-## Getting started
+# Getting started
 
 To migrate a Roxy project into an ml-gradle project, you need two things - you need [Gradle installed](https://gradle.org/install/), and you need a Gradle build file that applies the ml-gradle plugin. You can create this file in your Roxy project directory, but it's recommended to try this out first in a new directory so that you can examine the results separate from your Roxy project, as there's some overlap with the "src" directory. 
 
@@ -12,7 +12,7 @@ So let's assume you make a new directory for your ml-gradle project - then just 
 
     plugins { id "com.marklogic.ml-gradle" version "2.9.0" }
 
-## Running the migration tasks
+# Running the migration tasks
 
 Running "gradle tasks" shows the following new group of tasks in 2.9.0:
 
@@ -39,7 +39,7 @@ There are no dependencies between these tasks, so you can run them in any order.
 
 The sections below have more information on each task.
 
-### Migrating source files
+## Migrating source files
 
 The "mlRoxyMigrateFiles" task copies files from the Roxy "src" and "rest-api" directories into the correct locations in the ml-gradle project. All MarkLogic modules in an ml-gradle project are under "src/main/ml-modules" - the mapping of Roxy files to directories under that directory is:
 
@@ -48,7 +48,7 @@ The "mlRoxyMigrateFiles" task copies files from the Roxy "src" and "rest-api" di
 - rest-api/ext -> /services
 - rest-api/transforms -> transforms
 
-### Migrating properties
+## Migrating properties
 
 The "mlRoxyMigrateProperties" task copies Roxy properties from deploy/default.properties and deploy/build.properties into the standard Gradle properties file, which is gradle.properties. 
 
@@ -61,13 +61,17 @@ This task will map known Roxy properties into their associated Gradle properties
 - group -> mlGroupName
 - content-forests-per-host -> mlContentForestsPerHost
 
-### Migrating build steps
+## Migrating build steps
 
 The "mlRoxyMigrateBuildSteps" task attempts to migrate custom Roxy build steps in the ./deploy/app_specific.rb file into custom Gradle tasks. This support is limited - it relies on parsing text, and it only works for build steps that executes queries. For each such build step, this task will add to the build.gradle file a new task that makes a call to /v1/eval with the same XQuery as the associated Roxy build step. 
 
-## Exporting the current Roxy application
+# Exporting the current Roxy application
 
+TODO
 
+Instead of trying to convert the contents of the Roxy ml-config.xml into 
+
+https://github.com/marklogic-community/ml-gradle/wiki/Exporting-resources
 
 # Migration plan
 
