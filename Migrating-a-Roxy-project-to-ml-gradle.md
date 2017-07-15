@@ -81,20 +81,14 @@ Resources are by default exported to the location that ml-gradle expects to find
 
 # Deploying the application
 
-Once you've migrated all the Roxy files and exported your application resources, try deploying the application:
+Once you've migrated all the Roxy files and exported your application resources, try deploying the application (the "-i" flag tells Gradle to log at the info level, which is normally helpful when using ml-gradle, as you'll see every call that's made to the Manage API):
 
     gradle -i mlDeploy
 
-# Migration plan
+# Troubleshooting
 
-This information is a little out of date and is being replaced with the content above.
+Here are some of the problems you may run into that require manual changes or exporting additional resources:
 
-Here's an overview of the steps that will the [tickets for Roxy migration](https://github.com/marklogic-community/ml-gradle/issues?utf8=%E2%9C%93&q=is%3Aissue%20label%3Aroxy%20) will cover:
-
-1. Resources (e.g. databases, app servers, users) will be migrated by exporting them via the Manage API from an already-deployed Roxy application. This avoids trying to map the Roxy config file to Manage API payloads.
-1. Roxy properties will be mapped to Gradle properties and copied into gradle.properties
-1. ML module files will be copied from the Roxy project into the appropriate directories in the Gradle project
-1. Custom Roxy tasks in app_specific.rb will be copied into build.gradle as custom Gradle tasks
-1. Any manual steps that must be performed will be documented (e.g. when a user is exported, its password is not included, so the password will need to be added manually)
-
-In addition, support is planned for running Roxy tests from Gradle, though this is a separate effort from migrating a Roxy project and may not be supported in the same release. 
+1. Something wasn't exported from your Roxy application that's required for deployment - i.e. a role requires a privilege, and the role was exported but not the privilege.
+1. Two or more roles have circular dependencies. This is difficult to resolve with the Manage API, as each role is created in a separate transaction. You'll need to define two files for one of the roles - one that doesn't depend on any roles, and one that includes the role dependencies.
+1. Some build steps weren't migrated that are needed. You'll need to manually recreate these as Gradle tasks - file an issue if you need help with this.
