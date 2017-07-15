@@ -10,7 +10,9 @@ To migrate a Roxy project into an ml-gradle project, you need two things - you n
 
 So let's assume you make a new directory for your ml-gradle project - then just create a file named "build.gradle" with the following in it:
 
-    plugins { id "com.marklogic.ml-gradle" version "2.9.0" }
+    plugins { 
+      id "com.marklogic.ml-gradle" version "2.9.0" 
+    }
 
 # Running the migration tasks
 
@@ -67,11 +69,21 @@ The "mlRoxyMigrateBuildSteps" task attempts to migrate custom Roxy build steps i
 
 # Exporting the current Roxy application
 
-TODO
+Instead of trying to convert the contents of the Roxy ml-config.xml into Manage API files, the recommended approach is to first deploy your Roxy application, and then use the ml-gradle export task for exporting the resources in your Roxy application as Manage API files. 
 
-Instead of trying to convert the contents of the Roxy ml-config.xml into 
+The [Wiki page for exporting resources](https://github.com/marklogic-community/ml-gradle/wiki/Exporting-resources) provides instructions on how to select resources to export. 
 
-https://github.com/marklogic-community/ml-gradle/wiki/Exporting-resources
+Resources are by default exported to the location that ml-gradle expects to find them - src/main/ml-config. A few caveats about this:
+
+1. You can use a prefix or regex to specify the resources to export, but you may need to use the properties file approach to get everything. It's common for applications to have resources like privileges that don't start with a common prefix, and thus you may need to specify them explicitly in a properties file.
+1. The export feature in ml-gradle doesn't yet support exporting every resource type. You can always manually export tasks via the Manage API on port 8002 of your MarkLogic server.
+1. The export feature prints out helpful messages about the resources it has exported. Pay attention to these, as you may need to make some manual edits. For example, MarkLogic does not allow for a user password to be exported for obvious reasons, so a default password is used that you'll most likely want to change.
+
+# Deploying the application
+
+Once you've migrated all the Roxy files and exported your application resources, try deploying the application:
+
+    gradle -i mlDeploy
 
 # Migration plan
 
