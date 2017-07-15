@@ -46,7 +46,7 @@ See [[How modules are loaded]] for information on where different modules go und
 
 No. This is a matter of using the Management API vs using the Admin API over XCC. The Management API is great at making it easy to automate any kind of configuration within MarkLogic, but it's currently very granular, and every operation is a separate HTTP request and transaction. Roxy uses the Admin API, which is a bit more complicated, but can get a lot more done in one request to MarkLogic. 
 
-ml-gradle will soon (2.7.0 or 2.8.0) have improvements for parallelizing certain requests to the Management API, but the real solution here is to file RFEs with MarkLogic for providing higher level operations that can get a lot done in one request - e.g. creating a database with N forests. 
+ml-gradle may soon have improvements for parallelizing certain requests to the Management API, but the real solution here is to file RFEs with MarkLogic for providing higher level operations that can get a lot done in one request - e.g. creating a database with N forests. 
 
 ## What about my data directory? What do I do now?
 
@@ -64,6 +64,6 @@ Testing is a good example of something that's within the scope of Gradle, but no
 
 ## What's the equivalent of the Roxy capture command?
 
-See [[Exporting resources]] for something similar to "capture". More support is planned for migrating Roxy properties and source files to a Gradle project too. 
+See [[Exporting resources]] for something similar to "capture". And see the guide for [[Migrating a Roxy project to ml gradle]]. 
 
 
