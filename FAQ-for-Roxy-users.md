@@ -2,6 +2,8 @@ If you've used Roxy on a number of projects (as the author of ml-gradle has), th
 
 First, read through the [Getting Started guide](https://github.com/marklogic-community/ml-gradle/wiki/Getting-started) to get an overview of Gradle and how ml-gradle works. Then, check out the items below.
 
+Also see the Wiki page on [migrating a Roxy project to ml-gradle](https://github.com/marklogic-community/ml-gradle/wiki/Migrating-a-Roxy-project-to-ml-gradle).
+
 ## What are Gradle and ml-gradle?
 
 The first thing to understand about ml-gradle is that it's a Gradle plugin. Gradle is a build tool, like Roxy. Thus, there are certain things that ml-gradle isn't going to address because they're already covered by other Gradle plugins - [support for environment properties](https://github.com/stevesaliman/gradle-properties-plugin) being a prime example. 
