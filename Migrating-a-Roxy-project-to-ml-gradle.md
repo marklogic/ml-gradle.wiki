@@ -14,6 +14,8 @@ So let's assume you make a new directory for your ml-gradle project - then just 
       id "com.marklogic.ml-gradle" version "2.9.0" 
     }
 
+TODO Mention the Gradle properties plugin
+
 # Running the migration tasks
 
 Running "gradle tasks" shows the following new group of tasks in 2.9.0:
