@@ -74,6 +74,8 @@ These properties specify how modules and schemas should be loaded.
 | --- | --- |
 | mlAdditionalBinaryExtensions | Comma-delimited string of extensions for modules that should be loaded as binaries. The [ml-javaclient-util](https://github.com/marklogic-community/ml-javaclient-util) library defines a number of extensions, and this can be used to add more. No default value. |
 | mlBulkLoadAssets | Specifies whether or not to load asset modules in bulk - i.e. in one request, which is normally more performant than one request per module. Defaults to true. |
+| mlDeleteTestModules | New in 2.9.0 - specifies whether test modules should be deleted or not after modules are loaded. Defaults to false. |
+| mlDeleteTestModulesPattern | New in 2.9.0 - specifies the wildcard pattern (used with cts:uri-match) for deleting test modules. Defaults to /test/** |
 | mlModulePaths | Comma-separated list of paths for loading modules. Defaults to src/main/ml-modules. |
 | mlModulePermissions | Comma-delimited string of role/capability/role/capability/etc that defines permissions for deployed modules. No default value. |
 | mlModuleTimestampsPath | Specifies the path to the timestamps file that tasks like mlLoadModules and mlWatch use for knowing whether a module file is new or modified so that modules aren't loaded over and over without any changes. Defaults to build/ml-last-configured-timestamps.properties. |
