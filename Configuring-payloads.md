@@ -6,7 +6,7 @@ If you prefer to see a real example, you can ask MarkLogic to return the format 
 
 ## Using tokens in payload files
 
-The contents of resource payloads often need to be altered based on the deployment environment. By default, ml-gradle registers several tokens that can be used in any payload - [those tokens are defined within ml-app-deployer](https://github.com/marklogic-community/ml-app-deployer/blob/master/src/main/java/com/marklogic/appdeployer/command/DefaultTokenReplacer.java#L14). 
+The contents of resource payloads often need to be altered based on the deployment environment. By default, ml-gradle registers several tokens that can be used in any payload - [those tokens are defined within ml-app-deployer](https://github.com/marklogic-community/ml-app-deployer/blob/master/src/main/java/com/marklogic/appdeployer/command/DefaultTokenReplacer.java#L14). You don't need to use these tokens - they're primarily set to facilitate creating a new REST API application whose resources are named dynamically based on the mlAppName property.
 
 You can also add your own tokens via the "customTokens" Map<String, String> that's available on the [mlAppConfig object](https://github.com/marklogic-community/ml-app-deployer/blob/master/src/main/java/com/marklogic/appdeployer/AppConfig.java). Example:
 
@@ -17,12 +17,8 @@ You can also add your own tokens via the "customTokens" Map<String, String> that
 
 Note that you don't need to use the "%%" prefix and suffix - tokens can be any string. ml-gradle just uses "%%" to make it more obvious that tokens are in fact tokens.
 
-## Default tokens
-
-The ml-app-deployer library that ml-gradle depends on registers [several default tokens]((https://github.com/marklogic-community/ml-app-deployer/blob/master/src/main/java/com/marklogic/appdeployer/command/DefaultTokenReplacer.java)) - you can inspect that class to see which ones are set. Generally, the tokens are used when creating a REST API application, where the values are built dynamically based on the mlAppName property. You don't need to use any of these tokens if you don't want to.
+Also see [this Wiki page in ml-app-deployer about tokens](https://github.com/marklogic-community/ml-app-deployer/wiki/Commands-and-tokens).
 
 ## Tokens and gradle.properties
 
-Note also that ml-gradle doesn't copy Gradle properties (from gradle.properties) into the tokens map by default. The reason for this is because Gradle has dozens of default properties that have nothing to do with ml-gradle, and one or more of those may accidentally match text in your payload file and mistakenly replace it. However, there is consideration being given for mapping every property that starts with a particular prefix or pattern - if this is of interest to you, please file an issue for it
-
-Also see [this Wiki page in ml-app-deployer](https://github.com/marklogic-community/ml-app-deployer/wiki/Commands-and-tokens).
+ml-gradle doesn't copy Gradle properties (from gradle.properties) into the tokens map by default. The reason for this is because Gradle has dozens of default properties that have nothing to do with ml-gradle, and one or more of those may accidentally match text in your payload file and mistakenly replace it. However, there is consideration being given for mapping every property that starts with a particular prefix or pattern - if this is of interest to you, please file an issue for it
