@@ -17,4 +17,6 @@ You can also add your own tokens via the "customTokens" Map<String, String> that
 
 Note that you don't need to use the "%%" prefix and suffix - tokens can be any string. ml-gradle just uses "%%" to make it more obvious that tokens are in fact tokens.
 
+Note also that ml-gradle doesn't Gradle properties into the tokens map by default. The reason for this is because Gradle has dozens of default properties that have nothing to do with ml-gradle, and one or more of those may accidentally match text in your payload file and mistakenly replace it. However, there is consideration being given for mapping every property that starts with a particular prefix or pattern - if this is of interest to you, please file an issue for it
+
 Also see [this Wiki page in ml-app-deployer](https://github.com/marklogic-community/ml-app-deployer/wiki/Commands-and-tokens).
