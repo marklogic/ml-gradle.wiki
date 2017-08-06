@@ -14,7 +14,14 @@ So let's assume you make a new directory for your ml-gradle project - then just 
       id "com.marklogic.ml-gradle" version "2.9.0" 
     }
 
-TODO Mention the Gradle properties plugin
+In addition, you'll most likely want to use the [Gradle properties plugin](https://github.com/stevesaliman/gradle-properties-plugin) to support property values for different environments: 
+
+    plugins {
+      id "net.saliman.properties" version "1.4.6"
+      id "com.marklogic.ml-gradle" version "2.9.0" 
+    }
+
+You can find more information about properties in a Gradle project in the [Configuring ml-gradle page](https://github.com/marklogic-community/ml-gradle/wiki/Configuring-ml-gradle).
 
 # Running the migration tasks
 
@@ -52,6 +59,8 @@ The "mlRoxyMigrateFiles" task copies files from the Roxy "src" and "rest-api" di
 - rest-api/ext -> /services
 - rest-api/transforms -> transforms
 
+Version 2.9.0 of ml-gradle also includes support for deleting test modules. See [the property reference](https://github.com/marklogic-community/ml-gradle/wiki/Property-reference) for more information - specifically, the mlDeleteTestModules and mlDeleteTestModulesPattern properties. Assuming you're using the Gradle properties plugin, you can simply e.g. set mlDeleteTestModules=true in gradle-(environmentName).properties. 
+
 ## Migrating properties
 
 The "mlRoxyMigrateProperties" task copies Roxy properties from deploy/default.properties and deploy/build.properties into the standard Gradle properties file, which is gradle.properties. 
@@ -64,6 +73,8 @@ This task will map known Roxy properties into their associated Gradle properties
 - password -> mlPassword
 - group -> mlGroupName
 - content-forests-per-host -> mlContentForestsPerHost
+
+Please see [Configuring ml-gradle](https://github.com/marklogic-community/ml-gradle/wiki/Configuring-ml-gradle) for more information on Gradle properties. 
 
 ## Migrating build steps
 
