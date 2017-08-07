@@ -76,6 +76,9 @@ This task will map known Roxy properties into their associated Gradle properties
 
 Please see [Configuring ml-gradle](https://github.com/marklogic-community/ml-gradle/wiki/Configuring-ml-gradle) for more information on Gradle properties. 
 
+**NOTE** - ml-gradle will create a REST API server by default the property "mlNoRestServer" is set to "true". A version after 2.9.0 - most likely 2.9.1, maybe 3.0.0 - will automatically add this property to gradle.properties. But with 2.9.0, you'll most likely want to manually add this property, as your exported application (see below) will likely have all the app servers it wants already.
+
+
 ## Migrating build steps
 
 The "mlRoxyMigrateBuildSteps" task attempts to migrate custom Roxy build steps in the ./deploy/app_specific.rb file into custom Gradle tasks. This support is limited - it relies on parsing text, and it only works for build steps that executes queries. For each such build step, this task will add to the build.gradle file a new task that makes a call to /v1/eval with the same XQuery as the associated Roxy build step. 
