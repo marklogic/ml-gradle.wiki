@@ -1,8 +1,8 @@
 If you've used Roxy on a number of projects (as the author of ml-gradle has), this should be a useful FAQ for understanding how certain things work in ml-gradle as compared to Roxy.
 
-First, read through the [Getting Started guide](https://github.com/marklogic-community/ml-gradle/wiki/Getting-started) to get an overview of Gradle and how ml-gradle works. Then, check out the items below.
+**First**, read through the [Getting Started guide](https://github.com/marklogic-community/ml-gradle/wiki/Getting-started) to get an overview of Gradle and how ml-gradle works. Then, check out the items below.
 
-Also see the Wiki page on [migrating a Roxy project to ml-gradle](https://github.com/marklogic-community/ml-gradle/wiki/Migrating-a-Roxy-project-to-ml-gradle).
+**Next**, please see the Wiki page on [migrating a Roxy project to ml-gradle](https://github.com/marklogic-community/ml-gradle/wiki/Migrating-a-Roxy-project-to-ml-gradle). That page goes into more detail about how Roxy features are supported by ml-gradle.
 
 ## What are Gradle and ml-gradle?
 
@@ -34,7 +34,7 @@ The way ml-gradle handles defining resources (databases, app servers, etc) to de
 1. The Management API table of contents is broken up into many resource types - this implies a directory structure
 1. Each Management API endpoint accepts an XML or JSON payload - this suggests a file per payload, particularly so that the user can choose the best fit (JSON is more concise, but XML is nice when inline comments are helpful)
 
-Having a lot of small files is often helpful from a version control perspective too, though that's a more subjective topic. And being able to quickly scan a directory structure to understand an application's resource profile is also helpful - but again, that's a bit subjective. Generally, in software development, lots of small things are preferable to a few big things - but again, subjective. 
+Having a lot of small files is often helpful from a version control perspective too, though that's a more subjective topic. And being able to quickly scan a directory structure to understand an application's resource profile is also helpful - but again, that's a bit subjective.
 
 It certainly would be possible to support one large XML or JSON file for ml-gradle. It would restrict the user to only using JSON or XML, which may not be desirable. And it would require a new schema in addition to the schemas used by the Management API. And it would need to be kept in sync as support for new resources are added. For those reasons, the priority of supporting this isn't high, but it's doable if anyone wants to pursue it.
 
@@ -44,7 +44,7 @@ See [[How modules are loaded]] for information on where different modules go und
 
 ## Will deploying and undeploying be as fast as Roxy?
 
-No. This is a matter of using the Management API vs using the Admin API over XCC. The Management API is great at making it easy to automate any kind of configuration within MarkLogic, but it's currently very granular, and every operation is a separate HTTP request and transaction. Roxy uses the Admin API, which is a bit more complicated, but can get a lot more done in one request to MarkLogic. 
+No. This is a matter of using the Management API vs using the Admin API over XCC. The Management API is great at making it easy to automate any kind of configuration within MarkLogic, but it's currently very granular, and every operation is a separate HTTP request and transaction. Roxy uses the Admin API, which is for a typical MarkLogic user is a bit more complex to use than the Management API, but it can get a lot more done in one request to MarkLogic. 
 
 ml-gradle may soon have improvements for parallelizing certain requests to the Management API, but the real solution here is to file RFEs with MarkLogic for providing higher level operations that can get a lot done in one request - e.g. creating a database with N forests. 
 
