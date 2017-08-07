@@ -10,7 +10,7 @@ In version 2.7.0, support is provided for exporting the following resources:
 1. Scheduled tasks
 1. Users, roles, and privileges
 
-More resources will be supported in future versions - the goal in 2.7.0 is to get something basic in place and get feedback on it and how it's used.
+Version 2.9.0 adds the ability to deploy amps as well. 
 
 **Important!** Don't expect to be able to export files and then deploy them to another cluster. As noted in the Notes section below, some resources will need manual editing in order for them to be deployable.
 
@@ -58,5 +58,5 @@ And to see what ml-gradle is up to while exporting, just include the Gradle "-i"
 
 1. Generally, prefer the regex selector over the prefix selector.
 1. The prefix selector above may not work on the command line with Gradle, as if a task path begins with "/", Gradle thinks it's something else and prepends other text to it. It's better to use a regex for selecting tasks.
-1. When an export finishes, it will print all the files that were written, along with a set of messages. These messages often provide warnings about the exported resources, such as how exported users are missing their passwords (as passwords cannot be retrieved via the Manage API, for good reason). Pay attention to these, as you'll most likely need to make some changes to the exported files in order for them to be deployable.
+1. When an export finishes, it will print all the files that were written, along with a set of messages. These messages often provide warnings about the exported resources, such as how exported users are missing their passwords (as passwords cannot be retrieved via the Manage API, for good reason - though in version 2.9.0, a default password is now set). Pay attention to these, as you'll most likely need to make some changes to the exported files in order for them to be deployable.
 
