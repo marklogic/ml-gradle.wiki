@@ -2,7 +2,7 @@ Version 3.0.0 features several new tasks for leveraging the new [Data Movement S
 
 ## The problem 
 
-The goal of these new tasks is to solve a common problem - you need to perform some kind of update operation on tens of thousands (perhaps even just thousands) of documents or more, and the operation times out in qconsole. So you then either break the operation up and run it multiple times in qconsole, or you create a couple new modules and write a new [CoRB](https://github.com/marklogic-community/corb2) job for an ad hoc operation that you may never perform again. It'd be much simpler if you could simply run a single command without having to create/deploy new modules or run the same thing over and over again in qconsole.
+The goal of these new tasks is to solve a common problem - you need to perform some kind of update operation on tens of thousands (perhaps even just thousands) of documents or more, and the operation times out in qconsole. So you then either break the operation up and run it multiple times in qconsole, or you create a new [CoRB](https://github.com/marklogic-community/corb2) job for an ad hoc operation that you may never perform again. CoRB is an important tool on MarkLogic projects for running transforms, particularly as part of a deployment (like migrating your data as part of a new release). But for an ad hoc task like removing one million documents from a particular collection, it'd be much simpler if you could run a single command without having to create/deploy new modules that you may never use again, and of course if you don't have to run the same thing over and over again in qconsole.
 
 ## The solution
 
