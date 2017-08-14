@@ -22,7 +22,7 @@ You can export resources whose name starts with a prefix:
 
     gradle -Pprefix=myapp mlExportResources
 
-You can export resources whose name matches a prefix:
+You can export resources whose name matches a regular expression:
 
     gradle -Pregex=.*myapp.* mlExportResources
 
