@@ -30,7 +30,7 @@ And then remove collections to get back to our original state:
 
     gradle mlRemoveCollections -Pcollections=blue,green -PsourceCollections=red
 
-We can also select documents via a URI pattern (which is processed under the hood by [cts:uri-match](https://docs.marklogic.com/cts:uri-match):
+We can also select documents via a URI pattern (which is processed under the hood by [cts:uri-match](https://docs.marklogic.com/cts:uri-match)):
 
     gradle mlAddCollections -Pcollections=xmlDocuments -PuriPattern=**.xml
 
