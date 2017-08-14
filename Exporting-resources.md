@@ -12,7 +12,7 @@ In version 2.7.0, support is provided for exporting the following resources:
 
 Version 2.9.0 adds the ability to deploy amps as well. 
 
-**Important!** Don't expect to be able to export files and then deploy them to another cluster. As noted in the Notes section below, some resources will need manual editing in order for them to be deployable.
+**Important!** As discussed in the Notes section below, some resources will need manual editing in order for them to be deployable.
 
 ## Usage
 
