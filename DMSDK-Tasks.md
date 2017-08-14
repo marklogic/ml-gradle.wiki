@@ -4,9 +4,9 @@ Until version 3.0.0 is available, you can try this out on 3.0-alpha1, which is a
 
 ## The problem 
 
-The goal of these new tasks is to solve a common problem - you need to perform some kind of update operation on tens of thousands (perhaps even just thousands) of documents or more, and the operation times out in qconsole. 
+The goal of these new tasks is to solve a common problem - you need to perform some kind of update operation on tens of thousands (perhaps even just thousands) of documents or more, and the operation times out in [Query Console](https://docs.marklogic.com/guide/qconsole) or a simple main module. 
 
-So you then either break the operation up and run it multiple times in qconsole, or you create a new [CoRB](https://github.com/marklogic-community/corb2) job for an ad hoc operation. CoRB is an important tool on MarkLogic projects for running transforms, particularly as part of a deployment (like migrating your data as part of a new release). But ideally you can get the job done with just the MarkLogic Java Client API and with as little hassle as possible, while leveraging the benefits of the Java Client API. 
+So you then either break the operation up and run it multiple times in Query Console, or you create a new [CoRB](https://github.com/marklogic-community/corb2) job for an ad hoc operation. CoRB is an important tool on MarkLogic projects for running transforms, particularly as part of a deployment (like migrating your data as part of a new release). But ideally you can get the job done with just the [Java Client API](https://github.com/marklogic/java-client-api) and with as little hassle as possible, while leveraging the benefits of the Java Client API. 
 
 ## The solution
 
@@ -49,4 +49,3 @@ And as you probably expect now, you can use mlRemovePermissions and mlSetPermiss
 And of course, sometimes you just need to delete entire collections that contain tens of millions of documents - no problem now:
 
     gradle mlDeleteCollections -Pcollections=red,blue
-
