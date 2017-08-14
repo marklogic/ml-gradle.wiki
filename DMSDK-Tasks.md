@@ -1,5 +1,7 @@
 Version 3.0.0 features several new tasks for leveraging the new [Data Movement SDK](http://docs.marklogic.com/guide/java/data-movement) in version 4 of the [MarkLogic Java Client API](http://docs.marklogic.com/guide/java).
 
+Until version 3.0.0 is available, you can try this out on 3.0-alpha1, which is an alpha release that has all of the new DMSDK tasks in it. 
+
 ## The problem 
 
 The goal of these new tasks is to solve a common problem - you need to perform some kind of update operation on tens of thousands (perhaps even just thousands) of documents or more, and the operation times out in qconsole. 
