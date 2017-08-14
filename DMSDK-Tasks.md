@@ -22,7 +22,7 @@ And look for the new "Data Movement Tasks" group.
 
 Here are a few examples to give you an idea of how the tasks work.
 
-Let's say we have 1 million documents in a collection named "red". We can easily add those to another collection - note how "sourceCollections" defines the comma-separated set of collections of documents we want to modify, and "collections" defines the comma-separated collections we want to add to each selected document:
+Let's say we have 1 million documents in a collection named "red". We can easily add those to another collection - note how "sourceCollections" defines the comma-separated set of collections of documents we want to modify (a document only needs to belong to one of the collections), and "collections" defines the comma-separated collections we want to add to each selected document:
 
     gradle mlAddCollections -Pcollections=blue -PsourceCollections=red
 
