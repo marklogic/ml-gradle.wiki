@@ -48,7 +48,7 @@ These properties are used for connecting to the App-Services server that by defa
 | mlAppServicesExternalName | New in 3.0.0 - defines the external name to use when mlAppServicesAuthentication is set to KERBEROS. |
 | mlAppServicesPassword | Password for the user specified by mlAppServicesUsername. Defaults to the value of mlPassword. |
 | mlAppServicesPort | Specifies the port for the App-Services server in MarkLogic. Used for loading modules via XCC. Defaults to 8000. |
-| mlAppServicesSimpleSsl | New in 3.0.0 - Uses a simple SSL connection (a simple SSL context and the "ANY" hostname verifier) when connecting to the App-Services server. See [Loading modules via SSL](https://github.com/marklogic-community/ml-gradle/wiki/Loading-modules-via-SSL) for more information on configuring an SSL connection. No default value. |
+| mlAppServicesSimpleSsl | New in 3.0.0 - Set to "true" to use a simple SSL connection (a simple SSL context and the "ANY" hostname verifier) when connecting to the App-Services server. See [Loading modules via SSL](https://github.com/marklogic-community/ml-gradle/wiki/Loading-modules-via-SSL) for more information on configuring an SSL connection. No default value. |
 | mlAppServicesUsername | MarkLogic user for connecting to the App-Services server. Defaults to the value of mlUsername. |
 
 # REST API server connection properties
@@ -63,7 +63,7 @@ If your application has a REST API server, these properties are used to connect 
 | mlRestCertFile | New in 3.0.0 - defines the certificate file to use when mlRestAuthentication is set to CERTIFICATE. |
 | mlRestCertPassword | New in 3.0.0 - defines the certificate file password to use when mlRestAuthentication is set to CERTIFICATE. |
 | mlRestExternalName | New in 3.0.0 - defines the external name to use when mlRestAuthentication is set to KERBEROS. |
-| mlSimpleSsl | When modules are loaded via the Client REST API, if the app server requires an SSL connection, then setting this property to true will force the simplest SSL connection to be created (a simple SSL context and 'ANY' hostname verifier). No default value. |
+| mlSimpleSsl | When modules are loaded via the Client REST API, if the app server requires an SSL connection, then setting this property to "true" will force a simple SSL connection to be created (a simple SSL context and 'ANY' hostname verifier). No default value. |
 
 # Resource properties
 
