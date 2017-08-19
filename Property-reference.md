@@ -9,37 +9,59 @@ These properties are used by a variety of tasks and commands.
 | --- | --- |
 | mlAppName | Application name that is used as a prefix for creating a variety of resources, such as a REST API server and a content database. No default value. |
 | mlHost | The MarkLogic host that requests should be sent to. Defaults to localhost. |
-| mlPassword | The password for the user defined by mlUsername. Defaults to admin. |
-| mlUsername | The default MarkLogic username for any call to MarkLogic. Defaults to admin. Depending on the task, can be overridden by mlRestAdminUsername, mlManageUsername, or mlAdminUsername. |
+| mlPassword | The password for the user defined by mlUsername. Defaults to admin. Depending on the task, can be overridden by mlRestAdminPassword, mlManagePassword, mlAppServicesPassword, or mlAdminPassword. |
+| mlUsername | The default MarkLogic username for any call to MarkLogic. Defaults to admin. Depending on the task, can be overridden by mlRestAdminUsername, mlManageUsername, mlAppServicesUsername, or mlAdminUsername. |
 
-# Additional connection properties
+# Manage server connection properties
 
-It is rare that you'll need to modify these, but just in case:
+These properties are used for connecting to the Manage app server that by default is on port 8002.
 
 | Property  | Description |
 | --- | --- |
-| mlAdminHost | Specifies the host to connect to for admin-required operations. If not specified, mlHost is used. No default value. |
-| mlAdminPort | Specifies the port for the Admin server in MarkLogic. Defaults to 8001. |
-| mlAdminScheme | New in 2.7.0 - specifies the scheme - http or https - to use when connecting to the Admin server. Defaults to http. |
-| mlAppServicesPort | Specifies the port for the AppServices server in MarkLogic. Used for loading modules via XCC. Defaults to 8000. |
 | mlManageHost | Specifies the host to connect to for Manage API operations. If not specified, mlHost is used. No default value. |
+| mlManagePassword | Password for the user specified by mlManageUsername. Defaults to the value of mlUsername if not specified. |
 | mlManagePort | Specifies the port for the Manage server in MarkLogic. Defaults to 8002. |
 | mlManageScheme | New in 2.7.0 - specifies the scheme - http or https - to use when connecting to the Manage server. Defaults to http. |
+| mlManageUsername | MarkLogic user for operations that require the MarkLogic "manage-admin" role. Used for all Management API operations except those that require the admin role; mlAdminUsername is used for those. Defaults to the value of mlUsername if not specified. |
 
-# Additional user properties
+# Admin server connection properties
 
-These properties are used for specifying different MarkLogic users for different operations. ml-gradle defaults to using mlUsername/mlPassword when any of the below properties are not specified.
+These properties are used for connecting to the Admin server that by default is on port 8001.
 
 | Property  | Description |
 | --- | --- |
-| mlAdminUsername | MarkLogic user for operations that require the MarkLogic "admin" role. Primarily involves creating additional users and roles via the Management API; once those users are created, they can be used for operations that don't require admin access. No default value. |
-| mlAdminPassword | Password for the user specified by mlAdminUsername. No default value. |
-| mlManageUsername | MarkLogic user for operations that require the MarkLogic "manage-admin" role. Used for all Management API operations except those that require the admin role; mlAdminUsername is used for those. No default value. |
-| mlManagePassword | Password for the user specified by mlManageUsername. No default value. |
-| mlRestAdminUsername | MarkLogic user for operations involving a client REST API, such as loading modules. No default value. |
-| mlRestAdminPassword | Password for the user specified by mlRestAdminUsername. No default value. |
-| mlRestAuthentication | New in 2.7.0 - set this to choose a different authentication, as defined in the Java Client API's Authentication class. Defaults to DIGEST. |
+| mlAdminHost | Specifies the host to connect to for admin-required operations. Defaults to the value of mlHost. |
+| mlAdminPassword | Password for the user specified by mlAdminUsername. Defaults to the value of mlPassword. |
+| mlAdminPort | Specifies the port for the Admin server in MarkLogic. Defaults to 8001. |
+| mlAdminScheme | New in 2.7.0 - specifies the scheme - http or https - to use when connecting to the Admin server. Defaults to http. |
+| mlAdminUsername | MarkLogic user for operations that require the MarkLogic "admin" role. Primarily involves creating additional users and roles via the Management API; once those users are created, they can be used for operations that don't require admin access. Defaults to the value of mlUsername. |
 
+# App-Services server connection properties
+
+These properties are used for connecting to the App-Services server that by default is on port 8001. The App-Services server is used for loading modules into an application's modules database.
+
+| Property  | Description |
+| --- | --- |
+| mlAppServicesAuthentication | New in 3.0.0 - define which authentication strategy to use when connecting to the App-Services server. Defaults to DIGEST. Can be BASIC, CERTIFICATE, DIGEST, KERBEROS, or NONE. |
+| mlAppServicesCertFile | New in 3.0.0 - defines the certificate file to use when mlAppServicesAuthentication is set to CERTIFICATE. |
+| mlAppServicesCertPassword | New in 3.0.0 - defines the certificate file password to use when mlAppServicesAuthentication is set to CERTIFICATE. |
+| mlAppServicesExternalName | New in 3.0.0 - defines the external name to use when mlAppServicesAuthentication is set to KERBEROS. |
+| mlAppServicesPassword | Password for the user specified by mlAppServicesUsername. Defaults to the value of mlPassword. |
+| mlAppServicesPort | Specifies the port for the App-Services server in MarkLogic. Used for loading modules via XCC. Defaults to 8000. |
+| mlAppServicesUsername | MarkLogic user for connecting to the App-Services server. Defaults to the value of mlUsername. |
+
+# REST API server connection properties
+
+If your application has a REST API server, these properties are used to connect to it, most often for loading REST API modules such as options, services, and transforms.
+
+| Property  | Description |
+| --- | --- |
+| mlRestAdminUsername | MarkLogic user for operations involving a client REST API, such as loading modules. Defaults to the value of mlUsername. |
+| mlRestAdminPassword | Password for the user specified by mlRestAdminUsername. Defaults to the value of mlPassword. |
+| mlRestAuthentication | Introduced in 2.7.0, but altered slightly in 3.0.0. Prior to 3.0.0, this is used to choose an authentication as defined by the Java Client API's Authentication class. In version 4.x of marklogic-client-api, the Authentication class is deprecated. This property can still be used the same way it's used in 2.7.0, but it will map to the SecurityContextType enum defined in the ml-javaclient-util module. The purpose is the same - define which authentication strategy you want to use. Defaults to DIGEST. Can be BASIC, CERTIFICATE, DIGEST, KERBEROS, or NONE. |
+| mlRestCertFile | New in 3.0.0 - defines the certificate file to use when mlRestAuthentication is set to CERTIFICATE. |
+| mlRestCertPassword | New in 3.0.0 - defines the certificate file password to use when mlRestAuthentication is set to CERTIFICATE. |
+| mlRestExternalName | New in 3.0.0 - defines the external name to use when mlRestAuthentication is set to KERBEROS. |
 
 # Resource properties
 
