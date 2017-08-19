@@ -17,3 +17,10 @@ Instead of using mlSimpleSsl, you can always configure your own SSLContext and S
     }
 
 Note that SSLHostnameVerifier is a [MarkLogic Java Client class](http://docs.marklogic.com/javadoc/client/com/marklogic/client/DatabaseClientFactory.SSLHostnameVerifier.html). It includes a few built-in implementations that may suffice for you. 
+
+As of version 3.0.0, you can also manually configure the SSL components for a connection to the App-Services server:
+
+    ext {
+      mlAppConfig.appServicesSslContext = mySSLContext
+      mlAppConfig.appServicesSslHostnameVerifier = mlSSLHostnameVerifier
+    }
