@@ -48,6 +48,7 @@ These properties are used for connecting to the App-Services server that by defa
 | mlAppServicesExternalName | New in 3.0.0 - defines the external name to use when mlAppServicesAuthentication is set to KERBEROS. |
 | mlAppServicesPassword | Password for the user specified by mlAppServicesUsername. Defaults to the value of mlPassword. |
 | mlAppServicesPort | Specifies the port for the App-Services server in MarkLogic. Used for loading modules via XCC. Defaults to 8000. |
+| mlAppServicesSimpleSsl | Uses a simple SSL connection (a simple SSL context and the "ANY" hostname verifier) when connecting to the App-Services server. See [Loading modules via SSL](https://github.com/marklogic-community/ml-gradle/wiki/Loading-modules-via-SSL) for more information on configuring an SSL connection. No default value. |
 | mlAppServicesUsername | MarkLogic user for connecting to the App-Services server. Defaults to the value of mlUsername. |
 
 # REST API server connection properties
@@ -62,6 +63,7 @@ If your application has a REST API server, these properties are used to connect 
 | mlRestCertFile | New in 3.0.0 - defines the certificate file to use when mlRestAuthentication is set to CERTIFICATE. |
 | mlRestCertPassword | New in 3.0.0 - defines the certificate file password to use when mlRestAuthentication is set to CERTIFICATE. |
 | mlRestExternalName | New in 3.0.0 - defines the external name to use when mlRestAuthentication is set to KERBEROS. |
+| mlSimpleSsl | When modules are loaded via the Client REST API, if the app server requires an SSL connection, then setting this property to true will force the simplest SSL connection to be created (a simple SSL context and 'ANY' hostname verifier). No default value. |
 
 # Resource properties
 
@@ -103,7 +105,6 @@ These properties specify how modules and schemas should be loaded.
 | mlModuleTimestampsPath | Specifies the path to the timestamps file that tasks like mlLoadModules and mlWatch use for knowing whether a module file is new or modified so that modules aren't loaded over and over without any changes. Defaults to build/ml-last-configured-timestamps.properties. |
 | mlReplaceTokensInModules | Enables or disables whether tokens will be replaced in module files. This is used to support Roxy-like token substitutions in modules. Also see mlUseRoxyTokenPrefix. Defaults to true. |
 | mlSchemasPath | Path to files that should be loaded into the application's schemas database. Defaults to src/main/ml-schemas. |
-| mlSimpleSsl | When modules are loaded via the Client REST API, if the app server requires an SSL connection, then setting this property to true will force the simplest SSL connection to be created (a simple SSL context and 'ANY' hostname verifier). No default value. |
 | mlStaticCheckAssets | Specifies whether or not to statically check asset modules after they're loaded. Defaults to false. |
 | mlStaticCheckLibraryAssets | Specifies whether or not to attempt to statically check asset library modules after they're loaded. If mlStaticCheckAssets is true and this is false, then no errors will be thrown for library modules. Defaults to false. |
 | mlUseRoxyTokenPrefix | When mlReplaceTokensInModules is set to true, then if this is true as well, tokens in modules are expected to start with "@ml.". If you do not want this behavior, set this property to false. Defaults to true. |
