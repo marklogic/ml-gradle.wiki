@@ -6,13 +6,13 @@ Until version 3.0.0 is available, you can try this out on 3.0-beta1, which has a
 
 The goal of these new tasks is to solve a common problem - you need to perform some kind of update operation on tens of thousands (perhaps even just thousands) of documents or more, and the operation times out in [Query Console](https://docs.marklogic.com/guide/qconsole) or a simple main module. 
 
-So you then either break the operation up and run it multiple times in Query Console, or you create a new [CoRB](https://github.com/marklogic-community/corb2) job for an ad hoc operation. CoRB is an important tool on MarkLogic projects for running transforms, particularly as part of a deployment (like migrating your data as part of a new release). But ideally you can get the job done with just the [Java Client API](https://github.com/marklogic/java-client-api) and with as little hassle as possible, while leveraging the benefits of the Java Client API. 
+So you then either break the operation up and run it multiple times in Query Console, or you create a new [CoRB](https://github.com/marklogic-community/corb2) job for an ad hoc operation. CoRB is an important tool on MarkLogic projects for running transforms, particularly as part of a deployment (like migrating your data as part of a new release). But ideally you can get the job done with just the [Java Client API](https://github.com/marklogic/java-client-api), which you already have access to in your build.gradle file via ml-gradle, and by leveraging the new features and benefits of DMSDK. 
 
 ## The solution
 
 ml-gradle now provides a solution to this common problem by using DMSDK to perform all the updates, thus scaling to any number of documents, and with a simple command line interface. The tasks in 3.0.0 are focused on common update operations on document collections and permissions, along with using collections and URI patterns to select the documents to update. But there's also support for easily creating your own tasks that use DMSDK to perform any kind of update based on any set of documents.
 
-So while you'll almost certainly keep using [CoRB and Gradle together](https://github.com/marklogic-community/ml-gradle/wiki/Corb-and-Gradle) for large transforms that either need to be repeated often and/or benefit from being able to write custom code, you can use these new DMSDK-based Gradle tasks for simple operations that don't need custom code and can be knocked out quickly via the command line and a few parameters. 
+So while you'll almost certainly keep using [CoRB and Gradle together](https://github.com/marklogic-community/ml-gradle/wiki/Corb-and-Gradle) for transforms that either need to be repeated often and/or benefit from being able to write custom code that goes beyond simple queries and update operations, you can use these new DMSDK-based Gradle tasks for simple operations that don't need custom code and can be knocked out quickly via the command line and a few parameters. 
 
 ## Trying it out
 
