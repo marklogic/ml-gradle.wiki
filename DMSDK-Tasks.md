@@ -52,7 +52,7 @@ And of course, sometimes you just need to delete entire collections that contain
 
     gradle mlDeleteCollections -Pcollections=red,blue
 
-## Configure properties for any task
+## Configurable properties for any DMSDK task
 
 Each of these tasks has several properties that affect how DMSDK operates. 
 
