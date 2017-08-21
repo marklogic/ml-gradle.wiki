@@ -1,6 +1,6 @@
 Version 3.0.0 features several new tasks for leveraging the new [Data Movement SDK](http://docs.marklogic.com/guide/java/data-movement) in version 4 of the [MarkLogic Java Client API](http://docs.marklogic.com/guide/java).
 
-Until version 3.0.0 is available, you can try this out on 3.0-alpha1, which is an alpha release that has all of the new DMSDK tasks in it. 
+Until version 3.0.0 is available, you can try this out on 3.0-beta1, which has all of the new DMSDK tasks in it. 
 
 ## The problem 
 
@@ -24,28 +24,42 @@ And look for the new "Data Movement Tasks" group.
 
 Here are a few examples to give you an idea of how the tasks work.
 
-Let's say we have 1 million documents in a collection named "red". We can easily add those to another collection - note how "sourceCollections" defines the comma-separated set of collections of documents we want to modify (a document only needs to belong to one of the collections), and "collections" defines the comma-separated collections we want to add to each selected document:
+Let's say we have 1 million documents in a collection named "red". We can easily add those to another collection - note how "whereCollections" defines the comma-separated set of collections of documents we want to modify (a document only needs to belong to one of the collections), and "collections" defines the comma-separated collections we want to add to each selected document:
 
-    gradle mlAddCollections -Pcollections=blue -PsourceCollections=red
+    gradle mlAddCollections -Pcollections=blue -PwhereCollections=red
+
+Generally, properties that let you select documents to modify will be prefixed with "where".
 
 We can also explicitly set all the collections too:
 
-    gradle mlSetCollections -Pcollections=red,blue,green -PsourceCollections=red
+    gradle mlSetCollections -Pcollections=red,blue,green -PwhereCollections=red
 
 And then remove collections to get back to our original state:
 
-    gradle mlRemoveCollections -Pcollections=blue,green -PsourceCollections=red
+    gradle mlRemoveCollections -Pcollections=blue,green -PwhereCollections=red
 
 We can also select documents via a URI pattern (which is processed under the hood by [cts:uri-match](https://docs.marklogic.com/cts:uri-match)):
 
-    gradle mlAddCollections -Pcollections=xmlDocuments -PuriPattern=**.xml
+    gradle mlAddCollections -Pcollections=xmlDocuments -PwhereUriPattern=**.xml
 
 And just like collections, we can set permissions too, using the common "role,capability,role,capability" syntax for specifying permissions:
 
-    gradle mlAddPermissions -Ppermissions=rest-reader,rest,rest-writer,update -PuriPattern=**.json
+    gradle mlAddPermissions -Ppermissions=rest-reader,rest,rest-writer,update -PwhereUriPattern=**.json
 
 And as you probably expect now, you can use mlRemovePermissions and mlSetPermissions to remove and set document permissions too.
 
 And of course, sometimes you just need to delete entire collections that contain tens of millions of documents - no problem now:
 
     gradle mlDeleteCollections -Pcollections=red,blue
+
+## Writing your own tasks that use DMSDK
+
+Version 3.0.0 includes tasks for manipulating collections and permissions on documents selected via a URI pattern or collections, but these of course won't address every use case. You can easily reuse the plumbing that these tasks are using by creating a new task like this:
+
+    task myTask(type: com.marklogic.gradle.task.datamovement.DataMovementTask) {
+      doLast {
+        applyOnCollections(new com.example.MyListener(), "some-collection")
+      }
+    }
+
+For more information, please see [DataMovementTask](https://github.com/marklogic-community/ml-gradle/blob/dev/src/main/groovy/com/marklogic/gradle/task/datamovement/DataMovementTask.groovy) in the ml-gradle project and [QueryBatcherTemplate](https://github.com/marklogic-community/ml-javaclient-util/blob/dev/src/main/java/com/marklogic/client/ext/datamovement/QueryBatcherTemplate.java) in the ml-javaclient-util project, which is a Spring-style template class that simplifies using a QueryBatcher. 
