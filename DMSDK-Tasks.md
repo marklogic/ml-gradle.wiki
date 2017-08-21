@@ -1,6 +1,6 @@
 Version 3.0.0 features several new tasks for leveraging the new [Data Movement SDK](http://docs.marklogic.com/guide/java/data-movement) in version 4 of the [MarkLogic Java Client API](http://docs.marklogic.com/guide/java).
 
-Until version 3.0.0 is available, you can try this out on 3.0-beta1, which has all of the new DMSDK tasks in it. 
+Until version 3.0.0 is available, you can try this out on 3.0-beta1, which has all of the new DMSDK tasks in it. And you can easily create your own tasks that use DMSDK - see below for more information. 
 
 ## The problem 
 
@@ -52,6 +52,30 @@ And of course, sometimes you just need to delete entire collections that contain
 
     gradle mlDeleteCollections -Pcollections=red,blue
 
+## Configure properties for any task
+
+Each of these tasks has several properties that affect how DMSDK operates. 
+
+You can configure the thread count (defaults to 8):
+
+    gradle -PthreadCount=32 ...
+
+Or the batch size (default to 100):
+
+    gradle -PbatchSize=50 ...
+
+Or the job name:
+
+    gradle -PjobName=my-job ...
+
+Or whether a consistent snapshot is used (defaults to true):
+
+    gradle -PapplyConsistentSnapshot=false ...
+
+In addition, if you'd like some basic logging generated for each batch of URIs that's processed, just do the following:
+
+    gradle -PlogBatches=true ...
+
 ## Writing your own tasks that use DMSDK
 
 Version 3.0.0 includes tasks for manipulating collections and permissions on documents selected via a URI pattern or collections, but these of course won't address every use case. You can easily reuse the plumbing that these tasks are using by creating a new task like this:
@@ -63,3 +87,5 @@ Version 3.0.0 includes tasks for manipulating collections and permissions on doc
     }
 
 For more information, please see [DataMovementTask](https://github.com/marklogic-community/ml-gradle/blob/dev/src/main/groovy/com/marklogic/gradle/task/datamovement/DataMovementTask.groovy) in the ml-gradle project and [QueryBatcherTemplate](https://github.com/marklogic-community/ml-javaclient-util/blob/dev/src/main/java/com/marklogic/client/ext/datamovement/QueryBatcherTemplate.java) in the ml-javaclient-util project, which is a Spring-style template class that simplifies using a QueryBatcher. 
+
+Note that by overriding the newQueryBatcherTemplate method, you have complete control over how the QueryBatcherTemplate is configured - for instance, you can add as many URIs and failure listeners as you want.
