@@ -16,6 +16,12 @@ So while you'll almost certainly keep using [CoRB and Gradle together](https://g
 
 ## Trying it out
 
+First, make sure your build.gradle file is using the latest ml-gradle 3.x version:
+
+    plugins {
+      id "com.marklogic:ml-gradle" version "3.0-beta1"
+    }
+
 To see all the new tasks, just run the following:
 
     gradle tasks
