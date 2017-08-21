@@ -38,7 +38,7 @@ And then remove collections to get back to our original state:
 
     gradle mlRemoveCollections -Pcollections=blue,green -PwhereCollections=red
 
-We can also select documents via a URI pattern (which is processed under the hood by [cts:uri-match](https://docs.marklogic.com/cts:uri-match)):
+We can also select documents via a URI pattern (which is processed under the hood by [cts:uri-match](https://docs.marklogic.com/cts:uri-match) - and 3.1.0 will have support for specifying a full query on the command line as well, though you can achieve that in 3.0.0 by writing your own task as described below):
 
     gradle mlAddCollections -Pcollections=xmlDocuments -PwhereUriPattern=**.xml
 
@@ -83,6 +83,19 @@ Version 3.0.0 includes tasks for manipulating collections and permissions on doc
     task myTask(type: com.marklogic.gradle.task.datamovement.DataMovementTask) {
       doLast {
         applyOnCollections(new com.example.MyListener(), "some-collection")
+      }
+    }
+
+With a little more code, you can access any method on the QueryBatcherTemplate class that's used under the hood - such as using a method that lets you run any query that returns URIs:
+
+    task myTask(type: com.marklogic.gradle.task.datamovement.DataMovementTask) {
+      doLast {
+        def client = newClient()
+        try {
+          newQueryBatcherTemplate(client).applyOnUrisQuery(new com.example.MyListener(), "cts:uris((), (), some query...)")
+        } finally {
+          client.release()
+        }
       }
     }
 
