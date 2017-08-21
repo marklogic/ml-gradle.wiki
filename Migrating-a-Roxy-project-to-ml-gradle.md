@@ -76,7 +76,7 @@ This task will map known Roxy properties into their associated Gradle properties
 
 Please see [Configuring ml-gradle](https://github.com/marklogic-community/ml-gradle/wiki/Configuring-ml-gradle) for more information on Gradle properties. 
 
-**NOTE** - ml-gradle will create a REST API server by default the property "mlNoRestServer" is set to "true". A version after 2.9.0 - most likely 2.9.1, maybe 3.0.0 - will automatically add this property to gradle.properties. But with 2.9.0, you'll most likely want to manually add this property, as your exported application (see below) will likely have all the app servers it wants already.
+**NOTE** - ml-gradle will create a REST API server by default unless the property "mlNoRestServer" is set to "true". Version 3.0.0 will automatically add this property to gradle.properties. But with 2.9.0, you'll most likely want to manually add this property, as your exported application (see below) will likely have all the app servers it wants already.
 
 
 ## Migrating build steps
