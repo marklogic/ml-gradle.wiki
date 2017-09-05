@@ -17,7 +17,7 @@ Next, if you've never used Gradle, consider at least skimming through some of th
 - [The Gradle build environment and how properties are used](https://docs.gradle.org/3.4.1/userguide/build_environment.html)
 - [How to write custom Gradle tasks](https://guides.gradle.org/writing-gradle-tasks/)
 
-Finally, you'll need MarkLogic installed somewhere. You should have at least MarkLogic 8.0-4 installed, as the Manage API that ml-gradle depends on reached a fairly stable state in that version. Ideally, you can install the latest version of 8.0.x (which as of this writing is 8.0.6.3) or 9.0.x. MarkLogic doesn't have to be on the same computer that you installed Gradle on, but that's of course easier for getting started. Below, you'll see how to point at a different host. Unless otherwise stated, this tutorial assumes you have installed MarkLogic on localhost.
+Finally, you'll need MarkLogic installed somewhere. You should have at least MarkLogic 8.0-4 installed, as the Manage API that ml-gradle depends on reached a fairly stable state in that version. Ideally, you can install the latest version of 9.x or 8.x. MarkLogic doesn't have to be on the same computer that you installed Gradle on, but that's of course easier for getting started. Below, you'll see how to point at a different host. Unless otherwise stated, this tutorial assumes you have installed MarkLogic on localhost.
 
 ## Starting a new Gradle project with ml-gradle
 
@@ -33,7 +33,7 @@ Next, use your favorite text editor to create a file named build.gradle with the
 **build.gradle**
 
     plugins { 
-      id "com.marklogic.ml-gradle" version "2.9.0"
+      id "com.marklogic.ml-gradle" version "3.0.0"
     }
 
 ### Running a default deploy
@@ -95,7 +95,7 @@ This does what you'd expect - the app server, database, and forests are all remo
 
 ## Using the new project wizard
 
-In ml-gradle 2.7.0, you'll still need to stub out a build.gradle file that applies the ml-gradle plugin, but once you've done that, you can run "mlNewProject" or simply "mlNew" to use a wizard approach for setting up a new project:
+Starting in ml-gradle 2.7.0, you'll still need to stub out a build.gradle file that applies the ml-gradle plugin, but once you've done that, you can run "mlNewProject" or simply "mlNew" to use a wizard approach for setting up a new project:
 
     gradle mlNew
 
