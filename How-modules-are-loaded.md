@@ -8,6 +8,7 @@ To accommodate storing both REST API specific modules (such as options, services
 1. /services - Resource extensions are stored here. The name of the file (minus the extension) is used to name the resource extension. 
 1. /transforms - Transforms are stored here. The name of the file (minus the extension) is used to name the transform.
 1. /namespaces - A namespace file contains the namespace URI, and the name of the file (minus the extension, which can be anything) is used for the namespace prefix. 
+1. In addition, any "unrecognize" directory under ml-modules - i.e. a directory that isn't one of the above - will have its contents loaded into the modules database. Prior to ml-gradle 3.0.0, the URI of each such document would include the name of the unrecognized directory. But with version 3.0.0 and greater, the URI does not have the unrecognized directory name. Best practice is to stick with "ext" and "root" for modules and not use this feature!
 
 Modules are loaded when you run "mlDeploy". They can also be loaded by themselves:
 
