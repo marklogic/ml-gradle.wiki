@@ -8,6 +8,15 @@ The [sample-project Gradle file](https://github.com/marklogic-community/ml-gradl
         }
     }
 
+If you need to talk to the REST API port associated with your application, you can extend MarkLogicTask and get an instance of a MarkLogic DatabaseClient:
+
+    task example(type: com.marklogic.gradle.task.MarkLogicTask) {
+      doLast {
+        def client = newClient()
+        // Do something with the client - see http://docs.marklogic.com/javadoc/client/index.html
+      }
+    }
+
 You can also write a task with custom XQuery code (and perhaps SJS code - it's sent over XCC, I haven't tried SJS yet) by extending XccTask:
 
     task myTask(type: com.marklogic.gradle.task.XccTask) {
