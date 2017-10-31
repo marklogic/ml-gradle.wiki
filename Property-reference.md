@@ -18,6 +18,7 @@ These properties are used for connecting to the Manage app server that by defaul
 
 | Property  | Description |
 | --- | --- |
+| mlManageCleanJsonPayloads | New in 3.1.0 - when set to true, ml-gradle will "clean" every JSON payload it sends to the Management API, thus removing any comments which are allowed by the underlying [Jackson](https://github.com/FasterXML/jackson-docs) library, but not allowed by the Management API. Defaults to false, as there's some overhead with doing this, and many projects may not wish to allow comments in their JSON payload files. |
 | mlManageHost | Specifies the host to connect to for Manage API operations. If not specified, mlHost is used. No default value. |
 | mlManagePassword | Password for the user specified by mlManageUsername. Defaults to the value of mlUsername if not specified. |
 | mlManagePort | Specifies the port for the Manage server in MarkLogic. Defaults to 8002. |
@@ -108,6 +109,7 @@ These properties specify how modules and schemas should be loaded.
 | mlDeleteTestModulesPattern | New in 2.9.0 - specifies the wildcard pattern (used with cts:uri-match) for deleting test modules. Defaults to /test/** |
 | mlModulePaths | Comma-separated list of paths for loading modules. Defaults to src/main/ml-modules. |
 | mlModulePermissions | Comma-delimited string of role/capability/role/capability/etc that defines permissions for deployed modules. No default value. |
+| mlModuleLoaderThreadCount | New in 3.1.0 - number of threads to use when loading modules. Defaults to 8. Setting this 1 makes the modules loading process single threaded - i.e. ml-gradle won't try to load REST API services, transforms, and options in parallel. |
 | mlModuleTimestampsPath | Specifies the path to the timestamps file that tasks like mlLoadModules and mlWatch use for knowing whether a module file is new or modified so that modules aren't loaded over and over without any changes. Defaults to build/ml-last-configured-timestamps.properties. |
 | mlReplaceTokensInModules | Enables or disables whether tokens will be replaced in module files. This is used to support Roxy-like token substitutions in modules. Also see mlUseRoxyTokenPrefix. Defaults to true. |
 | mlSchemasPath | Path to files that should be loaded into the application's schemas database. Defaults to src/main/ml-schemas. |
