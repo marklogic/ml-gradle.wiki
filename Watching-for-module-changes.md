@@ -11,4 +11,8 @@ mlWatch will also tell you what it's loading when you use the Gradle "-i" or "--
 
     gradle -i mlWatch
 
+In version 3.1.0 of ml-gradle, you can also tell mlWatch to ignore any files that are "dirty" - i.e. ones that have been created/modified since modules were last loaded. mlWatch will then only load modules that are created/modified after mlWatch starts watching:
+
+    gradle -i mlWatch -PignoreDirty=true
+
 Also see [Loading modules with static checking](https://github.com/marklogic-community/ml-gradle/wiki/Loading-modules-with-static-checking) for support for statically checking modules as they're loaded. 
