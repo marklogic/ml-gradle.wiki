@@ -27,6 +27,12 @@ If you need to talk to the REST API port associated with your application, you c
       }
     }
 
+As of version 3.0.0, the underlying "mlAppConfig" (an instanceof AppConfig in ml-app-deployer) object that ml-gradle creates also has some methods for creating a DatabaseClient for specific databases, e.g.
+
+    def modulesClient = mlAppConfig.newModulesDatabaseClient()
+    def schemasClient = mlAppConfig.newSchemasDatabaseClient()
+    def anyDbClient = mlAppConfig.newAppServicesDatabaseClient("any-database-name")
+
 If you need to talk to a different port, or you'd prefer a different API for sending HTTP requests, then give [HTTPBuilder](https://github.com/jgritman/httpbuilder) a try. You'll need to include it in your buildscript dependencies:
 
     buildscript {
