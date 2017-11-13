@@ -23,6 +23,15 @@ You can also reload modules - i.e. clear the modules database first, and then lo
     gradle mlReloadModules
 
 
+Replacing tokens in modules
+------------------
+As described in the [[Configuring payloads]] page, a "custom tokens" map can be populated to specify tokens in resource payloads that will be replaced. These tokens will also be replaced in module files. 
+
+[[Two properties]] control this behavior that are worth noting:
+1. mlReplaceTokensInModules - controls whether tokens are replaced or not, defaults to true
+1. mlUseRoxyTokenPrefix - expects tokens to start with "@ml.", mirroring Roxy's behavior. This defaults to true; if you don't need these prefixes in place, be sure to set this property to false.
+
+
 Only loading modules that need loading
 ------------------
 See [[Watching for module changes]] for more information on this topic. 
