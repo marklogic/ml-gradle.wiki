@@ -41,7 +41,7 @@ These properties are used for connecting to the Admin server that by default is 
 
 # App-Services server connection properties
 
-These properties are used for connecting to the App-Services server that by default is on port 8001. The App-Services server is used for loading modules into an application's modules database.
+These properties are used for connecting to the App-Services server that by default is on port 8000. The App-Services server is used for loading modules into an application's modules database.
 
 | Property  | Description |
 | --- | --- |
