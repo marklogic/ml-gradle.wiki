@@ -15,4 +15,6 @@ Then, you'll need to modify the ml-gradle configuration so that the DatabaseClie
       }
     }
 
-An [issue in ml-app-deployer](https://github.com/marklogic-community/ml-app-deployer/issues/141) has been created to simplify the 2nd part so it can be done via a property. 
+Or if you're using version 2.7.0 or higher, just set a property:
+
+    mlRestAuthentication=BASIC
