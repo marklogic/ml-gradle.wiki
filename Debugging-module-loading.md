@@ -22,3 +22,4 @@ Here's a task that you can customize and run for loading modules via port 8000 (
 	    }
     }
 
+You can use this as a starting point for any sort of debugging test, such as for loading a service or transform. Just check out the [MarkLogic Client API docs](https://docs.marklogic.com/javadoc/client/index.html) to see what calls need to be made. 
