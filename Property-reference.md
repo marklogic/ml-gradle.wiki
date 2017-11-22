@@ -8,6 +8,8 @@ These properties are used by a variety of tasks and commands.
 | Property  | Description |
 | --- | --- |
 | mlAppName | Application name that is used as a prefix for creating a variety of resources, such as a REST API server and a content database. No default value. |
+| mlCatchDeployExceptions | New in 3.2.0 - set to true so that any command that fails when the mlDeploy task is run catches and logs an exception instead of failing the task. Defaults to false. |
+| mlCatchUndeployExceptions | New in 3.2.0 - set to true so that any command that fails when the mlUndeploy task is run catches and logs an exception instead of failing the task. Defaults to false. |
 | mlHost | The MarkLogic host that requests should be sent to. Defaults to localhost. |
 | mlPassword | The password for the user defined by mlUsername. Defaults to admin. Depending on the task, can be overridden by mlRestAdminPassword, mlManagePassword, mlAppServicesPassword, or mlAdminPassword. |
 | mlUsername | The default MarkLogic username for any call to MarkLogic. Defaults to admin. Depending on the task, can be overridden by mlRestAdminUsername, mlManageUsername, mlAppServicesUsername, or mlAdminUsername. |
