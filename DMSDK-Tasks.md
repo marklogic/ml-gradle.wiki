@@ -58,6 +58,12 @@ And of course, sometimes you just need to delete entire collections that contain
 
     gradle mlDeleteCollections -Pcollections=red,blue
 
+And new in 3.2.0 - for deleting collections, you can make a custom task and set the collections as a task property:
+
+    task deleteStuff (type: com.marklogic.gradle.task.datamovement.DeleteCollectionsTask) {
+      collections = ["red", "blue"]
+    }
+
 ## Configurable properties for any DMSDK task
 
 Each of these tasks has several properties that affect how DMSDK operates. 
