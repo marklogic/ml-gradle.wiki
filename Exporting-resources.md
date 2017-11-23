@@ -9,8 +9,8 @@ In version 2.7.0, support is provided for exporting the following resources:
 1. Forests, though it's much more likely to just export the databases that forests are attached to.
 1. Scheduled tasks
 1. Users, roles, and privileges
-
-Version 2.9.0 adds the ability to deploy amps as well. 
+1. Version 2.9.0 adds the ability to export amps. 
+1. Version 3.2.0 adds the ability to export groups.
 
 **Important!** As discussed in the Notes section below, some resources will need manual editing in order for them to be deployable.
 
@@ -37,6 +37,7 @@ For the most control, but which requires the most work, you can use a properties
 And in that properties file, you specify the names using any of the following keys with comma-delimited values:
 
     databases=my-database1,my-database2
+    groups=my-group (new in 3.2.0)
     privilegesExecute=my-privilege-1
     privilegesUri=my-privilege-2
     roles=my-role-1,my-role-2
