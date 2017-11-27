@@ -8,17 +8,17 @@ Migrating a Roxy project into an ml-gradle project involves two high-level tasks
 
 To migrate a Roxy project into an ml-gradle project, you need two things - you need [Gradle installed](https://gradle.org/install/), and you need a Gradle build file that applies the ml-gradle plugin. You can create this file in your Roxy project directory, but it's recommended to try this out first in a new directory so that you can examine the results separate from your Roxy project, as there's some overlap with the "src" directory. 
 
-So let's assume you make a new directory for your ml-gradle project - then just create a file named "build.gradle" with the following in it:
+So let's assume you make a new directory for your ml-gradle project - then just create a file named "build.gradle" with the following in it (use the latest version of ml-gradle, which is currently 3.1.0):
 
     plugins { 
-      id "com.marklogic.ml-gradle" version "2.9.0" 
+      id "com.marklogic.ml-gradle" version "3.1.0" 
     }
 
 In addition, you'll most likely want to use the [Gradle properties plugin](https://github.com/stevesaliman/gradle-properties-plugin) to support property values for different environments: 
 
     plugins {
       id "net.saliman.properties" version "1.4.6"
-      id "com.marklogic.ml-gradle" version "2.9.0" 
+      id "com.marklogic.ml-gradle" version "3.1.0" 
     }
 
 You can find more information about properties in a Gradle project in the [Configuring ml-gradle page](https://github.com/marklogic-community/ml-gradle/wiki/Configuring-ml-gradle).
