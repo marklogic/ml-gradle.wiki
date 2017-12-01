@@ -30,7 +30,7 @@ These properties are used for connecting to the Manage app server that by defaul
 
 # Admin server connection properties
 
-These properties are used for connecting to the Admin server that by default is on port 8001.
+These properties are used for connecting to the Admin server that by default is on port 8001. [Some Manage API endpoints](http://docs.marklogic.com/REST/management/admin) are exposed on port 8001 instead of port 8002. 
 
 | Property  | Description |
 | --- | --- |
