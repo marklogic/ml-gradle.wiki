@@ -23,6 +23,8 @@ For users familiar with Roxy token replacement, you can achieve the same behavio
 
 There's nothing special about "%%" as the default prefix and suffix; they're just the default because it's not likely to have that character string appearing in your payloads or modules. 
 
+Also see [[How modules are loaded]] for more information on how token replacement works when loading modules. 
+
 ### Prior to version 3.2.0
 
 You can add your own tokens via the "customTokens" Map<String, String> that's available on the [mlAppConfig object](https://github.com/marklogic-community/ml-app-deployer/blob/master/src/main/java/com/marklogic/appdeployer/AppConfig.java). Example:
