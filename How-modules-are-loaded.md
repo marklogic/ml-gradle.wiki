@@ -25,11 +25,18 @@ You can also reload modules - i.e. clear the modules database first, and then lo
 
 Replacing tokens in modules
 ------------------
-As described in the [[Configuring payloads]] page, a "custom tokens" map can be populated to specify tokens in resource payloads that will be replaced. These tokens will also be replaced in module files. 
+As described in the [[Configuring payloads]] page, a "custom tokens" map can be populated to specify tokens in resource payloads that will be replaced. These tokens will also be replaced in module files - but as of version 3.2.0, this is only done in "asset" modules, not yet REST API modules (services, options, and transforms). 
 
 [Two properties](https://github.com/marklogic-community/ml-gradle/wiki/Property-reference) control this behavior that are worth noting:
 1. mlReplaceTokensInModules - controls whether tokens are replaced or not, defaults to true
-1. mlUseRoxyTokenPrefix - expects tokens to start with "@ml.", mirroring Roxy's behavior. This defaults to true; if you don't need these prefixes in place, be sure to set this property to false.
+1. mlUseRoxyTokenPrefix - (see the note below about how this property changes in 3.2.0) expects tokens to start with "@ml.", mirroring Roxy's behavior. This defaults to true; if you don't need these prefixes in place, be sure to set this property to false.
+
+NEW in version 3.2.0 - as described on the [[Configuring payloads]] page, all Gradle properties will be added to the tokens map by default. And, mlUseRoxyTokenPrefix now defaults to false, effectively deprecating that feature. You can emulate that behavior by setting the following properties to mirror Roxy's behavior:
+
+    mlTokenPrefix=@ml.
+    mlTokenSuffix=
+
+Thus, in 3.2.0, with mlPropsAsTokens and mlReplaceTokensInModules both defaulting to true, the default behavior is that all Gradle properties are used as tokens (with "%%" as the default prefix and suffix), and these tokens will be replaced in modules if they exist. 
 
 
 Only loading modules that need loading
