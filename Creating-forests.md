@@ -16,6 +16,8 @@ This is the preferred approach - the payload-driven approach exists only when th
 The [Database and forest section](https://github.com/marklogic-community/ml-gradle/wiki/Property-reference#database-and-forest-properties) of the Property Reference page covers all of the properties, with version 3.2.0 adding a number of them. The bullets below provide a little more detail about which properties you'll want to use and when:
 
 1. To set how many forests are created on each host, use mlForestsPerHost. 
+1. To specify that forests should only be created on one host for certain databases, use mlDatabaseNamesWithForestsOnOneHost. 
+1. To specify which hosts forests should be created on for certain databases, use mlForestHosts. 
 1. To set default data/fast/large directories for all forests, regardless of the database, use mlForestDataDirectory, mlForestFastDataDirectory, and mlForestLargeDataDirectory.
 1. To set data/fast/large directories for specific databases (thus overriding the above properties), use mlDatabaseDataDirectories, mlDatabaseFastDataDirectories, and mlDatabaseLargeDataDirectories.
 1. To create forest replicas for specific databases, use mlDatabaseNamesAndReplicaCounts. 
