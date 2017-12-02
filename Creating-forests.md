@@ -1,0 +1,23 @@
+ml-gradle provides two primary ways for creating forests and replicas:
+
+1. A "payload-driven" way, where you create the exact payloads you want for a particular database.
+1. A "property-driven" way, where a number of properties are available to configure the number and properties of forests and replicas.
+
+The payload-driven way means any forest configuration is possible, but it's also much more tedious than simply setting a handful of properties. The two approaches are described below.
+
+## Payload-driven
+
+This approach is simple and is shown in this [sample project](https://github.com/marklogic-community/ml-gradle/tree/master/examples/custom-forests-and-replicas-project). For each database that you want to create forests for by defining all of the forest payloads, you create an ml-config/forests/(name of database)/(any-filename-you-want).json file. As shown in the sample project, you can put many forest payloads into one file. 
+
+## Properties-driven
+
+This is the preferred approach - the payload-driven approach exists only when the set of available properties can't be used to meet your use case (and if you run into this problem, please file an issue to identify it). 
+
+The [Database and forest section](https://github.com/marklogic-community/ml-gradle/wiki/Property-reference#database-and-forest-properties) of the Property Reference page covers all of the properties, with version 3.2.0 adding a number of them. The bullets below provide a little more detail about which properties you'll want to use and when:
+
+1. To set how many forests are created on each host, use mlForestsPerHost. 
+1. To set default data/fast/large directories for all forests, regardless of the database, use mlForestDataDirectory, mlForestFastDataDirectory, and mlForestLargeDataDirectory.
+1. To set data/fast/large directories for specific databases (thus overriding the above properties), use mlDatabaseDataDirectories, mlDatabaseFastDataDirectories, and mlDatabaseLargeDataDirectories.
+1. To create forest replicas for specific databases, use mlDatabaseNamesAndReplicaCounts. 
+1. To set default data/fast/large directories for all replica forests, regardless of the database, use mlReplicaForestDataDirectory, mlReplicaForestFastDataDirectory, and mlReplicaForestLargeDataDirectory. 
+1. To set data/fast/large directories for replicas for specific databases (thus overriding the above properties), use mlDatabaseReplicaDataDirectories, mlDatabaseReplicaFastDataDirectories, and mlDatabaseReplicaLargeDataDirectories. 
