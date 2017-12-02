@@ -75,7 +75,7 @@ If your application has a REST API server, these properties are used to connect 
 
 # Database and forest properties
 
-These properties specify how databases and forests (including replicas) are created.
+These properties specify how databases and forests (including replicas) are created. See [[Creating forests]] for more information. 
 
 | Property  | Description |
 | --- | --- |
