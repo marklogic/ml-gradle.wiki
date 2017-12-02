@@ -8,7 +8,24 @@ If you prefer to see a real example, you can ask MarkLogic to return the format 
 
 The contents of resource payloads often need to be altered based on the deployment environment. By default, ml-gradle registers several tokens that can be used in any payload - [those tokens are defined within ml-app-deployer](https://github.com/marklogic-community/ml-app-deployer/blob/master/src/main/java/com/marklogic/appdeployer/command/DefaultTokenReplacer.java#L14). You don't need to use these tokens - they're primarily set to facilitate creating a new REST API application whose resources are named dynamically based on the mlAppName property.
 
-You can also add your own tokens via the "customTokens" Map<String, String> that's available on the [mlAppConfig object](https://github.com/marklogic-community/ml-app-deployer/blob/master/src/main/java/com/marklogic/appdeployer/AppConfig.java). Example:
+### NEW in version 3.2.0
+
+Instead of having to register tokens as described below, all Gradle properties will automatically be added to the tokens map, with each property being given a default prefix and suffix of "%%". So for example, the ml-gradle property "mlHost" will be added to the token map as "%%mlHost%%". A custom Gradle property named "myProperty" will be added to the token map as "%%mlHost%%". 
+
+This behavior is turned on by default in version 3.2.0. To turn it off, set mlPropsAsTokens to "false". 
+
+To customize the prefix and suffix, set the mlTokenPrefix and mlTokenSuffix properties. 
+
+For users familiar with Roxy token replacement, you can achieve the same behavior via these properties:
+
+    mlTokenPrefix=@ml.
+    mlTokenSuffix=
+
+There's nothing special about "%%" as the default prefix and suffix; they're just the default because it's not likely to have that character string appearing in your payloads or modules. 
+
+### Prior to version 3.2.0
+
+You can add your own tokens via the "customTokens" Map<String, String> that's available on the [mlAppConfig object](https://github.com/marklogic-community/ml-app-deployer/blob/master/src/main/java/com/marklogic/appdeployer/AppConfig.java). Example:
 
     ext {
       customTokens.put("%%MY_TOKEN%%", "someValue")
@@ -18,7 +35,3 @@ You can also add your own tokens via the "customTokens" Map<String, String> that
 Note that you don't need to use the "%%" prefix and suffix - tokens can be any string. ml-gradle just uses "%%" to make it more obvious that tokens are in fact tokens.
 
 Also see [this Wiki page in ml-app-deployer about tokens](https://github.com/marklogic-community/ml-app-deployer/wiki/Commands-and-tokens).
-
-## Tokens and gradle.properties
-
-ml-gradle doesn't copy Gradle properties (from gradle.properties) into the tokens map by default. The reason for this is because Gradle has dozens of default properties that have nothing to do with ml-gradle, and one or more of those may accidentally match text in your payload file and mistakenly replace it. However, there is consideration being given for mapping every property that starts with a particular prefix or pattern - if this is of interest to you, please file an issue for it
