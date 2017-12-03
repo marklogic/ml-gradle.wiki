@@ -23,6 +23,10 @@ For users familiar with Roxy token replacement, you can achieve the same behavio
 
 There's nothing special about "%%" as the default prefix and suffix; they're just the default because it's not likely to have that character string appearing in your payloads or modules. 
 
+To see all of the tokens that will be used for replacement, just run this task:
+
+    gradle mlPrintTokens
+
 Also see [[How modules are loaded]] for more information on how token replacement works when loading modules. 
 
 ### Prior to version 3.2.0
