@@ -1,6 +1,6 @@
 ml-gradle provides two primary ways for creating forests and replicas:
 
-1. A "payload-driven" way, where you create the exact payloads you want for a particular database.
+1. A "payload-driven" way, where you create the exact payloads for all of the primary forests and replica forests you want for a particular database. Tedious, but effective. 
 1. A "property-driven" way, where a number of properties are available to configure the number and properties of forests and replicas.
 
 The payload-driven way means any forest configuration is possible, but it's also much more tedious than simply setting a handful of properties. The two approaches are described below.
