@@ -163,6 +163,8 @@ As for what to put in a resource file, see the [[Configuring payloads]] for more
 
 See [[How modules are loaded]] for information on the different child directories of "src/main/ml-modules", which is the default location for application module files. 
 
+And be sure to read about [[Watching for module changes]], which should greatly ease development by automatically loading modules as you create and modify them. 
+
 ### Scaffolding
 
 To quickly generate a set of configuration files for a new project, run the scaffolding task:
