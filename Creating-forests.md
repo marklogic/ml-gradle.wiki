@@ -18,6 +18,7 @@ The [Database and forest section](https://github.com/marklogic-community/ml-grad
 1. To set how many forests are created on each host, use mlForestsPerHost. 
 1. To specify that forests should only be created on one host for certain databases, use mlDatabaseNamesWithForestsOnOneHost. 
 1. To specify which hosts forests should be created on for certain databases, use mlDatabaseHosts. 
+1. New in 3.3.0 - to specify which groups' hosts forests should be created on for certain databases, use mlDatabaseGroups. This takes precedence over mlDatabaseHosts, in the event that a database has an entry in both properties. 
 1. To set default data/fast/large directories for all forests, regardless of the database, use mlForestDataDirectory, mlForestFastDataDirectory, and mlForestLargeDataDirectory.
 1. To set data/fast/large directories for specific databases (thus overriding the above properties), use mlDatabaseDataDirectories, mlDatabaseFastDataDirectories, and mlDatabaseLargeDataDirectories.
 1. To create forest replicas for specific databases, use mlDatabaseNamesAndReplicaCounts. 
