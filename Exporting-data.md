@@ -1,4 +1,4 @@
-# Exporting data to a file
+## Exporting data to a file
 
 New in 3.3.0, ml-gradle provides a task named "mlExportToFile" for exporting data from MarkLogic to a single file:
 
@@ -21,7 +21,7 @@ Similar to recordPrefix and recordSuffix, you can also specify content to be wri
 
     gradle mlExportToFile -PwhereCollections=example -PfilePrefix="<results>" -PfileSuffix="</results>"
 
-## Exporting data to CSV
+### Exporting data to CSV
 
 And you can reference a [REST API transform](http://docs.marklogic.com/guide/rest-dev/transforms), which enables exporting data to CSV - i.e. write a transform that converts a document to the exact CSV that you want (and of course you can [load that transform with ml-gradle](https://github.com/marklogic-community/ml-gradle/wiki/How-modules-are-loaded)):
 
