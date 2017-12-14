@@ -4,7 +4,7 @@ New in 3.3.0, ml-gradle provides a task named "mlExportToFile" for exporting dat
 
     gradle mlExportToFile -PwhereCollections=example
 
-This tasks requires that a "where" property, as documented on the [[DMSDK Tasks]] page, specify which documents to export. "whereCollections", "whereUriPattern", and "whereUrisQuery" are the current supported properties, e.g.:
+This task is similar to the other [[DMSDK Tasks]] in that a "where" property is required to specify the documents to export. "whereCollections", "whereUriPattern", and "whereUrisQuery" are the current supported properties, e.g.:
 
     gradle mlExportToFile -PwhereUriPattern=*.xml
     gradle mlExportToFile -PwhereUrisQuery="cts:element-value-query(xs:QName('hello'), 'world')"
