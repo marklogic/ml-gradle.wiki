@@ -13,17 +13,17 @@ By default, this will write to a file "build/export.xml". You can easily change 
 
     gradle mlExportToFile -PexportPath=path/to/file.xml -PwhereCollections=example
 
-This export capability is simply wrapping existing DMSDK functionality, particularly the [ExportToWriterListener](https://docs.marklogic.com/javadoc/client/com/marklogic/client/datamovement/ExportToWriterListener.html) class. So you can utilize some of the properties on that class, e.g.:
+This export capability is simply wrapping existing DMSDK functionality, specifically the [ExportToWriterListener](https://docs.marklogic.com/javadoc/client/com/marklogic/client/datamovement/ExportToWriterListener.html) class. So you can utilize some of the properties on that class, e.g.:
 
     gradle mlExportToFile -PrecordPrefix="<wrapper>" -PrecordSuffix="</wrapper>" -PwhereCollections=example
 
-Similar to recordPrefix and recordSuffix, you can also specify content to be written to the beginning and end of the file:
+Similar to recordPrefix and recordSuffix, you can also specify content to be written to the beginning and end of the file via filePrefix and fileSuffix:
 
     gradle mlExportToFile -PwhereCollections=example -PfilePrefix="<results>" -PfileSuffix="</results>"
 
 ### Exporting data to CSV
 
-And you can reference a [REST API transform](http://docs.marklogic.com/guide/rest-dev/transforms), which enables exporting data to CSV - i.e. write a transform that converts a document to the exact CSV that you want (and of course you can [load that transform with ml-gradle](https://github.com/marklogic-community/ml-gradle/wiki/How-modules-are-loaded)):
+With mlExportToFile, you can reference a [REST API transform](http://docs.marklogic.com/guide/rest-dev/transforms), which enables exporting data to CSV - i.e. write a transform that converts a document to the exact CSV that you want (and of course you can [load that transform with ml-gradle](https://github.com/marklogic-community/ml-gradle/wiki/How-modules-are-loaded)):
 
     gradle mlExportToFile -Ptransform=my-csv-transform -PwhereCollections=example
 
@@ -31,3 +31,4 @@ You can use ml-gradle to stub out that transform first:
 
     gradle mlCreateTransform -PtransformName=my-csv-transform -PtransformType=sjs|xqy|xsl
 
+Of course, the REST API transform can produce any content that you want. 
