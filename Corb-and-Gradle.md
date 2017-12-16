@@ -11,12 +11,12 @@ And then we'll add a "corb" configuration and a couple dependencies for it:
 
     configurations { corb }
     dependencies {
-      corb "com.marklogic:marklogic-corb:2.3.0"
+      corb "com.marklogic:marklogic-corb:2.4.0"
       // optional
       //corb 'org.jasypt:jasypt:1.9.2' // would be necessary to leverage JasyptDecrypter
     }
 
-You may not need a separate configuration - for example, if you're using the Gradle java plugin, and you already have XCC on your compile/runtime classpath, you could skip the "corb" configuration and just add a `runtime "'com.marklogic:marklogic-corb:2.3.0'`" dependency. 
+You may not need a separate configuration - for example, if you're using the Gradle java plugin, and you already have XCC on your compile/runtime classpath, you could skip the "corb" configuration and just add a `runtime 'com.marklogic:marklogic-corb:2.4.0'` dependency. 
 
 Next, we need a "uris" module and a "transform" module for Corb to invoke. In my experience, it's common to name these files with the same prefix + "-uris.xqy" and "-transform.xqy". For this reason, CorbTask has a "modulePrefix" property that you can use. If you set this, CorbTask will assume you're following this convention. If you're not following that convention, you can instead set the "urisModule" and "transformModule" properties. 
 
