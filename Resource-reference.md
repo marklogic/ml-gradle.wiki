@@ -2,7 +2,7 @@ The sections below (ordered in the same fashion as the [Manage API docs](http://
 
 Each section defines where resource payload files should be replaced, relative to a configuration directory. ml-gradle defaults to a single configuration directory of "src/main/ml-config".
 
-Each resource is deployed via the Manage server on port 8002, unless otherwise noted. 
+Each resource is deployed via the Manage server on port 8002, unless otherwise noted. And the connection to port 8002 is made using the user specified by mlManageUsername, or mlUsername if mlManageUsername is not set, unless otherwise noted. 
 
 ## Alerting
 
