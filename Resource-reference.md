@@ -1,5 +1,9 @@
 The sections below (ordered in the same fashion as the [Manage API docs](http://docs.marklogic.com/REST/management) provide information about each resource type that ml-gradle supports. 
 
+Each section defines where resource payload files should be replaced, relative to a configuration directory. ml-gradle defaults to a single configuration directory of "src/main/ml-config".
+
+Each resource is deployed via the Manage server on port 8002, unless otherwise noted. 
+
 ## Alerting
 
 TODO
@@ -18,7 +22,10 @@ TODO
 
 ## Databases
 
-TODO
+| Manage endpoints | http://docs.marklogic.com/REST/management/databases |
+| Path | ./databases |
+| Tasks | mlDeploy, mlDeployDatabases |
+| Examples | [sample project](https://github.com/marklogic-community/ml-gradle/tree/master/examples/sample-project/src/main/ml-config/databases)|
 
 ## Flexible Replication
 
@@ -33,6 +40,10 @@ TODO
 TODO
 
 ## Mimetypes
+
+TODO
+
+## REST APIs
 
 TODO
 
