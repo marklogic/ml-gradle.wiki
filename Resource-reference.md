@@ -22,10 +22,13 @@ TODO
 
 ## Databases
 
-| Manage endpoints | http://docs.marklogic.com/REST/management/databases |
-| Path | ./databases |
-| Tasks | mlDeploy, mlDeployDatabases |
-| Examples | [sample project](https://github.com/marklogic-community/ml-gradle/tree/master/examples/sample-project/src/main/ml-config/databases)|
+- [Manage endpoints](http://docs.marklogic.com/REST/management/databases)
+- Path = ./databases
+- Tasks = mlDeploy, mlDeployDatabases (by default, these also create forests for each database)
+- [Examples](https://github.com/marklogic-community/ml-gradle/tree/master/examples/sample-project/src/main/ml-config/databases)
+- [Properties](https://github.com/marklogic-community/ml-gradle/wiki/Property-reference#database-and-forest-properties)
+
+If your application deploys a REST API server, ml-gradle will look for "./databases/content-database.json" as the content database to use for this REST API server. This allows for the database to be created with a certain number of forests before the call to /v1/rest-apis. 
 
 ## Flexible Replication
 
