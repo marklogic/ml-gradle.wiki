@@ -29,7 +29,7 @@ These properties are used for connecting to the Manage app server that by defaul
 | mlManagePort | Specifies the port for the Manage server in MarkLogic. Defaults to 8002. |
 | mlManageScheme | New in 2.7.0 - specifies the scheme - http or https - to use when connecting to the Manage server. Defaults to http. |
 | mlManageSimpleSsl | New in 3.0.0 - use a simple SSL context when connecting to the Manage server. Defaults to false. |
-| mlManageUsername | MarkLogic user for operations that require the MarkLogic "manage-admin" role. Used for all Management API operations except those that require the admin role; mlAdminUsername is used for those. Defaults to the value of mlUsername if not specified. |
+| mlManageUsername | MarkLogic user for operations that require the MarkLogic "manage-admin" role. Used for all Management API operations except those that require the security role; mlAdminUsername is used for those (see that property for more information). Defaults to the value of mlUsername if not specified. |
 
 # Admin server connection properties
 
@@ -42,7 +42,7 @@ These properties are used for connecting to the Admin server that by default is 
 | mlAdminPort | Specifies the port for the Admin server in MarkLogic. Defaults to 8001. |
 | mlAdminScheme | New in 2.7.0 - specifies the scheme - http or https - to use when connecting to the Admin server. Defaults to http. |
 | mlAdminSimpleSsl | New in 3.0.0 - use a simple SSL context when connecting to the Admin server. Defaults to false. |
-| mlAdminUsername | MarkLogic user for operations that require the MarkLogic "admin" role. Primarily involves creating additional users and roles via the Management API; once those users are created, they can be used for operations that don't require admin access. Defaults to the value of mlUsername. |
+| mlAdminUsername | MarkLogic user for connecting to the Admin server on port 8001. In addition, as of version 3.2.1, some commands in ml-gradle use this user - specifically, those for creating security resources. This is because those commands require that the MarkLogic user have the "security" role. If the user identified by mlManageUsername has the "security" role, then mlAdminUsername does not need to be set. Defaults to the value of mlUsername. |
 
 # App-Services server connection properties
 
