@@ -1,25 +1,34 @@
+New in 3.3.0, ml-gradle provides several tasks for easily exporting any set of documents in MarkLogic to either a single file/zip or many files/zips. These tasks make use of the [DMSDK Jobs](https://github.com/marklogic-community/ml-javaclient-util/wiki/DMSDK-Jobs) provided by the [ml-javaclient-util](https://github.com/marklogic-community/ml-javaclient-util) library. 
+
+The tasks provided by 3.3.0 are:
+
+- mlExportToFile
+- mlExportToZip
+- mlExportBatchesToDirectory
+- mlExportBatchesToZips
+
+Each of the tasks for exporting data can be configured via several properties. To see the available properties for any task, just run the task with "-PjobProperties" (no value needed) - for example:
+
+    gradle mlExportToFile -PjobProperties
+
 ## Exporting data to a file
 
-New in 3.3.0, ml-gradle provides a task named "mlExportToFile" for exporting data from MarkLogic to a single file:
+All documents selected by a query can be exported to a single file via mlExportToFile:
 
-    gradle mlExportToFile -PwhereCollections=example
+    gradle mlExportToFile -PexportPath=export.xml -PwhereCollections=example
 
 This task is similar to the other [[DMSDK Tasks]] in that a "where" property is required to specify the documents to export. "whereCollections", "whereUriPattern", and "whereUrisQuery" are the current supported properties, e.g.:
 
     gradle mlExportToFile -PwhereUriPattern=*.xml
     gradle mlExportToFile -PwhereUrisQuery="cts:element-value-query(xs:QName('hello'), 'world')"
 
-By default, this will write to a file "build/export.xml". You can easily change this:
-
-    gradle mlExportToFile -PexportPath=path/to/file.xml -PwhereCollections=example
-
 This export capability is simply wrapping existing DMSDK functionality, specifically the [ExportToWriterListener](https://docs.marklogic.com/javadoc/client/com/marklogic/client/datamovement/ExportToWriterListener.html) class. So you can utilize some of the properties on that class, e.g.:
 
     gradle mlExportToFile -PrecordPrefix="<wrapper>" -PrecordSuffix="</wrapper>" -PwhereCollections=example
 
-Similar to recordPrefix and recordSuffix, you can also specify content to be written to the beginning and end of the file via filePrefix and fileSuffix:
+You can also specify content to be written to the beginning and end of the file:
 
-    gradle mlExportToFile -PwhereCollections=example -PfilePrefix="<results>" -PfileSuffix="</results>"
+    gradle mlExportToFile -PwhereCollections=example -PfileHeader="<results>" -PfileFooter="</results>"
 
 ### Exporting data to CSV
 
@@ -32,3 +41,22 @@ You can use ml-gradle to stub out that transform first:
     gradle mlCreateTransform -PtransformName=my-csv-transform -PtransformType=sjs|xqy|xsl
 
 Of course, the REST API transform can produce any content that you want. 
+
+## Exporting data to a zip
+
+All documents selected by a query can be exported to a single zip via mlExportToZip:
+
+    gradle mlExportToZip -PexportPath=export.xml -PwhereCollections=example
+
+Like exporting to a file, you can also apply a transform on each document:
+
+    gradle mlExportToZip -PexportPath=export.xml -PwhereCollections=example -Ptransform=my-transform
+
+Each URI as is used for creating a zip entry for each document. The URI can be "flattened" - i.e. everything up to and including the last "/" will be dropped:
+
+    gradle mlExportToZip -PexportPath=export.xml -PwhereCollections=example -PflattenUri=true
+
+You can also provide a prefix on each zip entry:
+
+    gradle mlExportToZip -PexportPath=export.xml -PwhereCollections=example -PuriPrefix=/my-prefix
+
