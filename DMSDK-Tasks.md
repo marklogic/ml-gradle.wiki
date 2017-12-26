@@ -1,10 +1,10 @@
 Version 3.0.0 features several new tasks for leveraging the new [Data Movement SDK](http://docs.marklogic.com/guide/java/data-movement) in version 4 of the [MarkLogic Java Client API](http://docs.marklogic.com/guide/java).
 
-Until version 3.0.0 is available, you can try this out on 3.0-beta1, which has all of the new DMSDK tasks in it. And you can easily create your own tasks that use DMSDK - see below for more information. 
+New in version 3.3.0 - see all the tasks for [[Exporting data]]. 
 
 ## The problem 
 
-The goal of these new tasks is to solve a common problem - you need to perform some kind of update operation on tens of thousands (perhaps even just thousands) of documents or more, and the operation times out in [Query Console](https://docs.marklogic.com/guide/qconsole) or a simple main module. 
+The goal of these tasks is to solve a common problem - you need to perform some kind of update operation on tens of thousands (perhaps even just thousands) of documents or more, and the operation times out in [Query Console](https://docs.marklogic.com/guide/qconsole) or a simple main module. 
 
 So you then either break the operation up and run it multiple times in Query Console, or you create a new [CoRB](https://github.com/marklogic-community/corb2) job for an ad hoc operation. CoRB is an important tool on MarkLogic projects for running transforms, particularly as part of a deployment (like migrating your data as part of a new release). But ideally you can get the job done with just the [Java Client API](https://github.com/marklogic/java-client-api), which you already have access to in your build.gradle file via ml-gradle, and by leveraging the new features and benefits of DMSDK. 
 
