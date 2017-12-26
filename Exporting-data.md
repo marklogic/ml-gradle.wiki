@@ -46,17 +46,53 @@ Of course, the REST API transform can produce any content that you want.
 
 All documents selected by a query can be exported to a single zip via mlExportToZip:
 
-    gradle mlExportToZip -PexportPath=export.xml -PwhereCollections=example
+    gradle mlExportToZip -PexportPath=export.zip -PwhereCollections=example
 
 Like exporting to a file, you can also apply a transform on each document:
 
-    gradle mlExportToZip -PexportPath=export.xml -PwhereCollections=example -Ptransform=my-transform
+    gradle mlExportToZip -PexportPath=export.zip -PwhereCollections=example -Ptransform=my-transform
 
 Each URI as is used for creating a zip entry for each document. The URI can be "flattened" - i.e. everything up to and including the last "/" will be dropped:
 
-    gradle mlExportToZip -PexportPath=export.xml -PwhereCollections=example -PflattenUri=true
+    gradle mlExportToZip -PexportPath=export.zip -PwhereCollections=example -PflattenUri=true
 
 You can also provide a prefix on each zip entry:
 
-    gradle mlExportToZip -PexportPath=export.xml -PwhereCollections=example -PuriPrefix=/my-prefix
+    gradle mlExportToZip -PexportPath=export.zip -PwhereCollections=example -PuriPrefix=/my-prefix
+
+## Exporting batches to a directory
+
+Instead of writing all documents to a single file or zip, you can export each batch as a separate file to a given directory:
+
+    gradle mlExportBatchesToDirectory -PexportPath=/path/to/batches -PwhereCollections=example
+
+The "batchSize" property controls the number of documents processed at one time by the task, and thus controls the number of documents written to each file. 
+
+The following properties supported by mlExportToFile are also supported by mlExportBatchesToDirectory:
+
+- fileHeader
+- fileFooter
+- recordPrefix
+- recordSuffix
+- transform
+
+In addition, you can customize the name of each file that's written per batch - "filenamePrefix" defaults to "batch-" and "filenameExtension" defaults to ".xml":
+
+    gradle mlExportBatchesToDirectory -PfilenamePrefix=my-batch -PfilenameExtension=.json -PexportPath=/path/to/batches -PwhereCollections=example
+
+## Exporting batches to zips
+
+Another option for exporting batches is to write each one to a zip:
+
+    gradle mlExportBatchesToZips -PexportPath=/path/to/zips -PwhereCollections=example
+
+The following properties supported by mlExportToZip are also supported by mlExportBatchesToZips:
+
+- flattenUri
+- transform
+- uriPrefix
+
+And you can set "filenamePrefix" (defaults to "batch-") and "filenameExtension" (defaults to ".zip") just like you can for mlExportBatchesToDirectory:
+
+    gradle mlExportBatchesToZips -PfilenamePrefix=my-zip- -PfilenameExtension=.jar -PexportPath=/path/to/zips -PwhereCollections=example
 
