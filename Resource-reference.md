@@ -111,28 +111,45 @@ This resource type is supported on ML8 but not yet ML9.
 
 ## Security - Protected Collections
 
-TODO 
+- [API Docs](http://docs.marklogic.com/REST/management/security)
+- Path = ./security/protected-collections
+- [Example file](https://github.com/marklogic-community/ml-gradle/tree/master/examples/sample-project/src/main/ml-config/security/protected-collections)
 
 ## Security - Protected Paths
 
-TODO 
+- [API Docs](http://docs.marklogic.com/REST/management/security)
+- Path = ./security/protected-paths
+- [Example file](https://github.com/marklogic-community/ml-app-deployer/tree/master/src/test/resources/sample-app/src/main/ml-config/security/protected-paths)
 
 ## Security - Query Rolesets
 
-TODO
+- [API Docs](http://docs.marklogic.com/REST/management/security)
+- Path = ./security/query-rolesets
+- [Example file](https://github.com/marklogic-community/ml-app-deployer/tree/master/src/test/resources/sample-app/src/main/ml-config/security/query-rolesets)
 
 ## Security - Roles
 
-TODO
+- [API Docs](http://docs.marklogic.com/REST/management/security)
+- Path = ./security/roles
+- [Example project](https://github.com/marklogic-community/ml-gradle/tree/master/examples/role-project)
 
 ## Security - Users
 
-TODO
+- [API Docs](http://docs.marklogic.com/REST/management/security)
+- Path = ./security/users
+- [Example files](https://github.com/marklogic-community/ml-gradle/tree/master/examples/sample-project/src/main/ml-config/security/users)
 
 ## SQL Schemas and Views
 
-TODO
+Note that [TDE](https://docs.marklogic.com/guide/app-dev/TDE) in ML9 is an alternative to SQL view schemas.
+
+- [API Docs](http://docs.marklogic.com/REST/management/sql-schemas-and-views)
+- Path = ./view-schemas
+- [Example files](https://github.com/marklogic-community/ml-gradle/tree/master/examples/sample-project/src/main/ml-config/view-schemas)
 
 ## Temporal
 
-TODO
+- [API Docs](http://docs.marklogic.com/REST/management/temporal)
+- Path = ./temporal
+- [Example project](https://github.com/marklogic-community/ml-gradle/tree/master/examples/temporal-project)
+- [Example project with LSQT](https://github.com/marklogic-community/ml-gradle/tree/master/examples/temporal-lsqt-project)
