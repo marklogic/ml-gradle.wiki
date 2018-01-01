@@ -1,8 +1,10 @@
-Welcome to the ml-gradle Wiki! 
+For understanding and using ml-gradle, you'll most likely want to visit the following pages:
 
-The page you're most likely to start with here is the [[Getting Started guide|Getting-started]]. You may also be interested in [[the Property Reference|Property-reference]].
+- [[Getting started]]
+- [[Property reference]] - list of all properties supported by ml-gradle
+- [[Resource reference]] - list of all resources supported by ml-gradle
 
-Otherwise, checkout the FAQ below and all the other pages in the index on the right.
+In addition, please see the FAQ below and all the other pages in the index on the right.
 
 ## Frequently Asked Questions
 
