@@ -155,3 +155,9 @@ Note that [TDE](https://docs.marklogic.com/guide/app-dev/TDE) in ML9 is an alter
 - Path = ./temporal, and ./databases/(name of database)/temporal
 - [Example project](https://github.com/marklogic-community/ml-gradle/tree/master/examples/temporal-project)
 - [Example project with LSQT](https://github.com/marklogic-community/ml-gradle/tree/master/examples/temporal-lsqt-project)
+
+## Triggers
+
+- [API Docs](http://docs.marklogic.com/REST/management/alerting)
+- Path = ./triggers
+- [Example project](https://github.com/marklogic-community/ml-gradle/tree/master/examples/triggers-project)
