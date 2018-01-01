@@ -47,7 +47,7 @@ Note that some resources can be defined in directories under "./databases/(name 
 
 ## Forests
 
-ml-gradle creates forests when it deploys a database. See [[Creating forests]] for the different ways that forests can be created.
+ml-gradle creates forests when it deploys a database. See [[Creating forests]] for the different ways that forests can be created, which also includes how replicas are created. 
 
 - [API Docs](http://docs.marklogic.com/REST/management/forests)
 - Path (for custom forests) = ./forests/(name of database)
