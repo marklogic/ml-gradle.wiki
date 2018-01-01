@@ -6,25 +6,31 @@ Each resource is deployed via the Manage server on port 8002, unless otherwise n
 
 ## Alerting
 
-TODO
+- [Endpoints](http://docs.marklogic.com/REST/management/alerting)
+- Paths = ./alert, and ./databases/(name of database)/alert
+- [Example project](https://github.com/marklogic-community/ml-gradle/tree/master/examples/alert-project), and an example of [database-specific alerting](https://github.com/marklogic-community/ml-app-deployer/tree/master/src/test/resources/sample-app/alert-config/databases)
 
 ## App servers
 
-TODO 
+- [Endpoints](http://docs.marklogic.com/REST/management/app-servers)
+- Paths = ./servers
+- [Example files](https://github.com/marklogic-community/ml-gradle/tree/master/examples/sample-project/src/main/ml-config/servers)
 
 ## Clusters
 
-TODO 
+- [Endpoints](http://docs.marklogic.com/REST/management/clusters)
+- Paths = ./clusters
+- [Example file](https://github.com/marklogic-community/ml-app-deployer/tree/master/src/test/resources/sample-app/cluster-test/clusters)
 
 ## CPF
 
-TODO
+- Path = ./cpf
+- [Example project](https://github.com/marklogic-community/ml-gradle/tree/master/examples/cpf-project)
 
 ## Databases
 
 - [Manage endpoints](http://docs.marklogic.com/REST/management/databases)
 - Path = ./databases
-- Tasks = mlDeploy, mlDeployDatabases (by default, these also create forests for each database)
 - [Examples](https://github.com/marklogic-community/ml-gradle/tree/master/examples/sample-project/src/main/ml-config/databases)
 - [Properties](https://github.com/marklogic-community/ml-gradle/wiki/Property-reference#database-and-forest-properties)
 
