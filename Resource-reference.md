@@ -65,6 +65,10 @@ ml-gradle creates forests when it deploys a database. See [[Creating forests]] f
 - Path = ./mimetypes
 - [Example file](https://github.com/marklogic-community/ml-app-deployer/tree/master/src/test/resources/sample-app/src/main/ml-config/mimetypes)
 
+## Modules
+
+Modules are not a Manage API resource, but rather documents loaded via a MarkLogic REST server. See [[How modules are loaded]] for more information.
+
 ## REST APIs
 
 MarkLogic provides an endpoint for creating a REST server, a content database, and a modules database in a single call. The endpoints for these are listed under the "Client API" in the REST API docs, but they are invoked on port 8002 as part of the Manage API. Thus, they're treated as another resource type that ml-gradle can deploy and undeploy.
@@ -79,6 +83,10 @@ MarkLogic provides an endpoint for creating a REST server, a content database, a
 - Path = ./tasks
 - [Example files](https://github.com/marklogic-community/ml-gradle/tree/master/examples/sample-project/src/main/ml-config/tasks)
 
+## Schemas
+
+Schemas are not a Manage API resource, but rather documents loaded via a MarkLogic REST server. See [[Loading schemas]] for more information. 
+ 
 ## Security - Amps
 
 - [API Docs](http://docs.marklogic.com/REST/management/security)
