@@ -37,10 +37,12 @@ Each resource is deployed via the Manage server on port 8002, unless otherwise n
 
 If your application deploys a REST API server, ml-gradle will look for "./databases/content-database.json" as the content database to use for this REST API server. This allows for the database to be created with a certain number of forests before the call to /v1/rest-apis. 
 
+Note that some resources can be defined in directories under "./databases/(name of database)" - see this [ml-app-deployer Wiki page](https://github.com/marklogic-community/ml-app-deployer/wiki/Deploying-resources-to-databases) for more information. 
+
 ## Flexible Replication
 
 - [API Docs](http://docs.marklogic.com/REST/management/flexible-replication)
-- Path = ./flexrep
+- Path = ./flexrep, and ./database/(name of database)/flexrep
 - [Example project](https://github.com/marklogic-community/ml-gradle/tree/master/examples/flexrep-project)
 
 ## Forests
@@ -144,12 +146,12 @@ This resource type is supported on ML8 but not yet ML9.
 Note that [TDE](https://docs.marklogic.com/guide/app-dev/TDE) in ML9 is an alternative to SQL view schemas.
 
 - [API Docs](http://docs.marklogic.com/REST/management/sql-schemas-and-views)
-- Path = ./view-schemas
+- Path = ./view-schemas, and ./databases/(name of database)/view-schemas
 - [Example files](https://github.com/marklogic-community/ml-gradle/tree/master/examples/sample-project/src/main/ml-config/view-schemas)
 
 ## Temporal
 
 - [API Docs](http://docs.marklogic.com/REST/management/temporal)
-- Path = ./temporal
+- Path = ./temporal, and ./databases/(name of database)/temporal
 - [Example project](https://github.com/marklogic-community/ml-gradle/tree/master/examples/temporal-project)
 - [Example project with LSQT](https://github.com/marklogic-community/ml-gradle/tree/master/examples/temporal-lsqt-project)
