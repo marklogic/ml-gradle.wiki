@@ -18,6 +18,10 @@ It's often helpful to use info-level logging so you can see which modules are lo
 
     gradle -i mlLoadModules
 
+And debug-level logging will show all the directories that ml-gradle looks in for modules:
+
+    gradle -d mlLoadModules
+
 You can also reload modules - i.e. clear the modules database first, and then load modules:
 
     gradle mlReloadModules
