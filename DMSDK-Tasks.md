@@ -50,7 +50,7 @@ We can also select documents via a URI pattern (which is processed under the hoo
 
 And just like collections, we can set permissions too, using the common "role,capability,role,capability" syntax for specifying permissions:
 
-    gradle mlAddPermissions -Ppermissions=rest-reader,rest,rest-writer,update -PwhereUriPattern=**.json
+    gradle mlAddPermissions -Ppermissions=rest-reader,read,rest-writer,update -PwhereUriPattern=**.json
 
 And as you probably expect now, you can use mlRemovePermissions and mlSetPermissions to remove and set document permissions too.
 
