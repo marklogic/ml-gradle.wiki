@@ -7,7 +7,9 @@ ml-gradle supports different MarkLogic user accounts for the various jobs perfor
 
 ## Understanding mlAdminUsername
 
-As of version 3.2.1, there is some overloading in how "mlAdminUsername" is used. ml-gradle uses this MarkLogic user whenever the Manage API requires connecting to the Admin server on port 8001. 
+The below is true of version 3.3.1 and prior; version 3.4.0 is clearing this all up. 
+
+As of version 3.3.1, there is some overloading in how "mlAdminUsername" is used. ml-gradle uses this MarkLogic user whenever the Manage API requires connecting to the Admin server on port 8001. 
 
 But some Manage API operations - specifically, those for managing security resources - require that the MarkLogic user have the "security" role, in addition to "manage-admin". Those commands in ml-gradle (mistakenly, really) use mlAdminUsername as well, with the assumption being that that user is likely to have the "security" role, whereas the user with "manage-admin" may not. For those commands, ml-gradle will connect to port 8002 as mlAdminUsername instead of as mlManageUsername. 
 
