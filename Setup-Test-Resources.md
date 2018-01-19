@@ -1,7 +1,7 @@
 If the _mlTestRestPort_ property is specified in your gradle.properties file and given a port number value, then the next time you deploy your MarkLogic application, the following additional resources are created.
 
 * Test Database labelled _mlAppName_-test-content
-  * The database properties are a replica of _mlAppName-content
+  * The database properties are a replica of _mlAppName_-content
 * Test Application Server labelled _mlAppName_-test
   * The application server properties are a replica of _mlAppName_
   * The database points to _mlAppName_-test-content
