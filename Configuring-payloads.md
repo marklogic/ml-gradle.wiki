@@ -6,7 +6,7 @@ If you prefer to see a real example, you can ask MarkLogic to return the format 
 
 ## Using tokens in payload files
 
-The contents of resource payloads often need to be altered based on the deployment environment. By default, ml-gradle [registers several tokens](https://github.com/marklogic-community/ml-app-deployer/blob/b15b751d4acf19736a6f317c5ab9db888d107262/src/main/java/com/marklogic/appdeployer/command/DefaultPayloadTokenReplacer.java#L14) that can be used in any payload, most of which are based on the value of the "mlAppName" property:
+The contents of resource payloads often need to be altered based on the deployment environment. By default, ml-gradle [registers several tokens](https://github.com/marklogic-community/ml-app-deployer/blob/b15b751d4acf19736a6f317c5ab9db888d107262/src/main/java/com/marklogic/appdeployer/command/DefaultPayloadTokenReplacer.java#L14) that can be used in any payload, most of which have a default value based on the value of the "mlAppName" property:
 
 1. %%NAME%% - typically used for a REST API server name
 1. %%GROUP%% - typically used for a REST API server group
@@ -16,7 +16,17 @@ The contents of resource payloads often need to be altered based on the deployme
 1. %%TRIGGERS_DATABASE%% - the name of the triggers database
 1. %%SCHEMAS_DATABASE%% - the name of the schemas database
 
-You don't need to use any of the above tokens - they're primarily set to facilitate creating a new REST API application whose resources are named dynamically based on the mlAppName property. In addition, the value of %%NAME%%, %%PORT%%, and %%DATABASE%% vary when creating a [test REST API server](https://github.com/marklogic-community/ml-gradle/wiki/Setup-Test-Resources).
+You don't need to use any of the above tokens - they're primarily set to facilitate creating a new REST API application whose resources are named dynamically based on the mlAppName property - i.e. by simply setting mlAppName to "petstore", the names of common resources have an expected name:
+
+- The REST server (if one is created) has a name of "petstore". In 3.4.0, this can be overridden via the mlRestServerName property.
+- The test REST server (created if mlTestRestPort is set) has a name of "petstore-test". In 3.4.0, this can be overridden via the mlTestRestServerName property.
+- The content database has a name of "petstore-content".
+- The test content database (created if mlTestRestPort is set) has a name of "petstore-test-content".
+- The modules database (if a REST server is created) has a name of "petstore-modules".
+- The triggers database (if one is created) has a name of "petstore-triggers".
+- The schemas database (if one is created) has a name of "petstore-schemas".
+
+As noted above, the value of %%NAME%%, %%PORT%%, and %%DATABASE%% vary when creating a [test REST API server](https://github.com/marklogic-community/ml-gradle/wiki/Setup-Test-Resources).
 
 ### NEW in version 3.2.0
 
