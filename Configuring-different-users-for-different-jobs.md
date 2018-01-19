@@ -2,8 +2,8 @@ ml-gradle supports different MarkLogic user accounts for the various jobs perfor
 
 1. mlUsername/mlPassword = default user that is used when any of the below are not specified
 1. mlRestAdminUsername/mlRestAdminPassword = for loading modules
-1. mlManageUsername/mlManagePassword = for talking to the Manage server on port 8002 (with some exceptions, see below)
-1. mlAdminUsername/mlAdminPassword = for talking to the Admin server on port 8001 (again, some exceptions, see below)
+1. mlManageUsername/mlManagePassword = for talking to the Manage server on port 8002
+1. mlAdminUsername/mlAdminPassword = for talking to the Admin server on port 8001 (some exceptions, see below)
 
 ## Understanding mlAdminUsername
 
