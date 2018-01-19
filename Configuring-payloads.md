@@ -26,7 +26,14 @@ You don't need to use any of the above tokens - they're primarily set to facilit
 - The triggers database (if one is created) has a name of "petstore-triggers".
 - The schemas database (if one is created) has a name of "petstore-schemas".
 
-As noted above, the value of %%NAME%%, %%PORT%%, and %%DATABASE%% vary when creating a [test REST API server](https://github.com/marklogic-community/ml-gradle/wiki/Setup-Test-Resources).
+If you define a servers/rest-api-server.json file, it's best to keep the value of "server-name" set to "%%NAME%%" so that it can be modified either via the mlRestServerName and mlTestRestServerName properties in 3.4.0, or via the below mechanism in build.gradle in versions prior to 3.4.0:
+
+    ext {
+      mlAppConfig.restServerName = "my-custom-name"
+      mlAppConfig.testRestServerName = "my-custom-name-test"
+    }
+
+Also, as noted above, the value of %%NAME%%, %%PORT%%, and %%DATABASE%% vary when creating a [test REST API server](https://github.com/marklogic-community/ml-gradle/wiki/Setup-Test-Resources).
 
 ### NEW in version 3.2.0
 
