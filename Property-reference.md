@@ -138,6 +138,7 @@ These properties specify how modules and schemas should be loaded.
 | mlDeleteTestModulesPattern | New in 2.9.0 - specifies the wildcard pattern (used with cts:uri-match) for deleting test modules. Defaults to /test/** |
 | mlModulePaths | Comma-separated list of paths for loading modules. Defaults to src/main/ml-modules. |
 | mlModulePermissions | Comma-delimited string of role/capability/role/capability/etc that defines permissions for deployed modules. No default value. |
+| mlModulesLoaderBatchSize | New in 3.4.0 - controls the number of asset modules loaded in each call to /v1/documents on the app services port. No default value, which means that all asset modules are loaded in a single call. |
 | mlModulesLoaderThreadCount | New in 3.1.0 - number of threads to use when loading modules. Defaults to 8. Setting this 1 makes the modules loading process single threaded - i.e. ml-gradle won't try to load REST API services, transforms, and options in parallel. |
 | mlModulesRegex | New in 3.3.0 - when running mlLoadModules or mlReloadModules, only load modules with a file path matching the given regex pattern. No default value. |
 | mlModuleTimestampsPath | Specifies the path to the timestamps file that tasks like mlLoadModules and mlWatch use for knowing whether a module file is new or modified so that modules aren't loaded over and over without any changes. Defaults to build/ml-last-configured-timestamps.properties. |
