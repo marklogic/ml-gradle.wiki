@@ -21,6 +21,8 @@ These properties are used by a variety of tasks and commands.
 
 These properties are used for connecting to the Manage app server that by default is on port 8002.
 
+See [this page on configuring users](https://github.com/marklogic-community/ml-gradle/wiki/Configuring-different-users-for-different-jobs) for more information on how mlManageUsername and mlSecurityUsername are utilized. 
+
 | Property  | Description |
 | --- | --- |
 | mlManageCleanJsonPayloads | New in 3.1.0 - when set to true, ml-gradle will "clean" every JSON payload it sends to the Management API, thus removing any comments which are allowed by the underlying [Jackson](https://github.com/FasterXML/jackson-docs) library, but not allowed by the Management API. Defaults to false, as there's some overhead with doing this, and many projects may not wish to allow comments in their JSON payload files. |
@@ -30,6 +32,8 @@ These properties are used for connecting to the Manage app server that by defaul
 | mlManageScheme | New in 2.7.0 - specifies the scheme - http or https - to use when connecting to the Manage server. Defaults to http. |
 | mlManageSimpleSsl | New in 3.0.0 - use a simple SSL context when connecting to the Manage server. Defaults to false. |
 | mlManageUsername | MarkLogic user for operations that require the MarkLogic "manage-admin" role. Used for all Management API operations except those that require the security role; mlAdminUsername is used for those (see that property for more information). Defaults to the value of mlUsername if not specified. |
+| mlSecurityPassword | New in 3.4.0, replacing the user of mlAdminPassword for the same purpose - password for the user identified by mlSecurityUsername. Defaults to the value of mlManagePassword if not specified. |
+| mlSecurityUsername | New in 3.4.0, replacing the use of mlAdminUsername for the same purpose - MarkLogic user that has both the "manage-admin" and "security" roles. Defaults to the value of mlManageUsername if not specified. |
 
 # Admin server connection properties
 
@@ -38,11 +42,11 @@ These properties are used for connecting to the Admin server that by default is 
 | Property  | Description |
 | --- | --- |
 | mlAdminHost | Specifies the host to connect to for admin-required operations. Defaults to the value of mlHost. |
-| mlAdminPassword | Password for the user specified by mlAdminUsername. Defaults to the value of mlPassword. |
+| mlAdminPassword | DEPRECATED in 3.4.0 - Password for the user specified by mlAdminUsername. Defaults to the value of mlPassword. In 3.4.0 and later, mlManagePassword is used, since the user identified by mlManageUsername should suffice for invoking every Manage endpoint on 8001. |
 | mlAdminPort | Specifies the port for the Admin server in MarkLogic. Defaults to 8001. |
 | mlAdminScheme | New in 2.7.0 - specifies the scheme - http or https - to use when connecting to the Admin server. Defaults to http. |
 | mlAdminSimpleSsl | New in 3.0.0 - use a simple SSL context when connecting to the Admin server. Defaults to false. |
-| mlAdminUsername | MarkLogic user for connecting to the Admin server on port 8001. In addition, as of version 3.2.1, some commands in ml-gradle use this user - specifically, those for creating security resources. This is because those commands require that the MarkLogic user have the "security" role. If the user identified by mlManageUsername has the "security" role, then mlAdminUsername does not need to be set. Defaults to the value of mlUsername. |
+| mlAdminUsername | DEPRECATED in 3.4.0 - MarkLogic user for connecting to the Admin server on port 8001. In 3.4.0 and later, mlManageUsername is used, since that user should suffice for invoking every Manage endpoint on 8001. |
 
 # App-Services server connection properties
 
