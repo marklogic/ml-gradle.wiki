@@ -18,8 +18,8 @@ The class sun.jdbc.odbc.JdbcOdbcDriver has been removed. Work arounds on the Win
 JDBC Driver
 With a JDBC driver for MarkLogic you can write applications in JAVA or use applications that support JDBC for connecting to databases. The PostgreSQL JDBC driver front end on the client connects with an ML ODBC server by means of the PostgreSQL network message protocol. The server returns the relational-style data needed by the clieent such as BI applications to build reports. This JDBC solution elminates the need for a client side ODBC manager and driver since the JDBC driver speaks directly to the native ODBC server protocol.
 
-Architecture
-==========
+Architecture:
+
 User Application
 JDBC Driver: PostgreSQL JDBC
 <TCP/IP with PostgreSQL message protocol>
