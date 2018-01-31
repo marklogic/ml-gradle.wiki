@@ -60,4 +60,5 @@ And to see what ml-gradle is up to while exporting, just include the Gradle "-i"
 1. Generally, prefer the regex selector over the prefix selector.
 1. The prefix selector above may not work on the command line with Gradle, as if a task path begins with "/", Gradle thinks it's something else and prepends other text to it. It's better to use a regex for selecting tasks.
 1. When an export finishes, it will print all the files that were written, along with a set of messages. These messages often provide warnings about the exported resources, such as how exported users are missing their passwords (as passwords cannot be retrieved via the Manage API, for good reason - though in version 2.9.0, a default password is now set). Pay attention to these, as you'll most likely need to make some changes to the exported files in order for them to be deployable.
+1. After an export, consider whether you should set mlNoRestServer to true. If your application does not have a need a REST API server, then you should set this property so that ml-gradle doesn't try to create one (along with a content and modules database) by default. 
 
