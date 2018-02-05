@@ -22,4 +22,4 @@ ml-gradle easily integrates with other Java-based MarkLogic tools, as described 
 
 - [[Content Pump and Gradle]] (Content Pump = MLCP)
 - [[Corb and Gradle]]
-- [Data Movement API|DMSDK Tasks]
+- [[Data Movement API|DMSDK Tasks]]
