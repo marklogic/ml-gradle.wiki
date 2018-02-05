@@ -4,6 +4,8 @@ Each section defines where resource payload files should be replaced, relative t
 
 Each resource is deployed via the Manage server on port 8002, unless otherwise noted. And the connection to port 8002 is made using the user specified by mlManageUsername, or mlUsername if mlManageUsername is not set, unless otherwise noted. 
 
+For the tasks specific to each resource, please see the [[Task reference]] and the section with the same name as the resource type you're interested in. 
+
 ## Alerting
 
 - [API Docs](http://docs.marklogic.com/REST/management/alerting)
