@@ -8,13 +8,24 @@ To learn more about ml-gradle, choose from one of the links below, or browse the
 
 Looking to migrate a Roxy project to ml-gradle? Please see [the migration guide](https://github.com/marklogic-community/ml-gradle/wiki/Migrating-a-Roxy-project-to-ml-gradle). 
 
-## Configuration guide
+## ml-gradle Configuration
 
 "Configuration" can refer to several aspects of ml-gradle; the following links describe the different ways that ml-gradle can be configured:
 
-- [[Configuring ml-gradle]] describes how the ml-gradle plugin can be configured via Gradle properties and scripting in the Gradle build file
+- [[Configuring ml-gradle]] describes how the ml-gradle plugin can be configured via Gradle properties and scripting in the Gradle build file. 
 - [[Configuring resources]] describes how to create files that define the different MarkLogic resources for an application, such as databases, app servers, scheduled tasks, etc. 
 - [[Configuring security]] describes the different MarkLogic users that can be used for each of the jobs performed by ml-gradle during a deployment
+
+## Loading modules
+
+ml-gradle provides a number of features for loading modules, and there are a number of things to be aware of as well, as described by these pages:
+
+- [[How modules are loaded]] goes over the basics of how ml-gradle loads modules
+- [[Debugging module loading]]
+- [[Loading modules through a load balancer]]
+- [[Loading modules via SSL]]
+- [[Loading modules with static checking]]
+- [[Watching for module changes]]
 
 ## Integration guide
 
@@ -23,3 +34,11 @@ ml-gradle easily integrates with other Java-based MarkLogic tools, as described 
 - [[Content Pump and Gradle]] (Content Pump = MLCP)
 - [[Corb and Gradle]]
 - [[Data Movement API|DMSDK Tasks]]
+
+## Extending ml-gradle
+
+A common way to extend ml-gradle is by creating your own Gradle tasks, but it can be extended and overridden at lower levels as well:
+
+- [[Writing your own management task]] describes the support ml-gradle provides for custom tasks for your project
+- [[Writing your own command]] describes how to extend and customize the behavior of mlDeploy and mlUndeploy
+- [[Writing a task that talks to a different port]] describes how to write tasks that talk to a variety of ports in MarkLogic
