@@ -1,4 +1,6 @@
-Making [JDBC](https://en.wikipedia.org/wiki/Java_Database_Connectivity)connections to MarkLogic SQL Server
+This page is being used to capture rough notes for accesing MarkLogic via JDBC
+
+Making [JDBC](https://en.wikipedia.org/wiki/Java_Database_Connectivity) connections to MarkLogic
 
 B.L.U.F.
 The [PostgreSQL JDBC](https://jdbc.postgresql.org/documentation/head/index.html) type 4 driver can be used to connect to the MarkLogic ODBC server. 
