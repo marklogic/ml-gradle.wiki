@@ -77,3 +77,107 @@ The purpose of this page then is to list every task in the latest version of ml-
 - mlNewProject
 - mlScaffold
 
+## [Entity Services](https://docs.marklogic.com/guide/entity-services)
+
+- mlGenerateModelArtifacts
+
+## Flexible Replication
+
+- mlDeleteAllFlexrepConfigs
+- mlDeployFlexrep
+- mlDeployFlexrepAtPath
+- mlDisableAllFlexrepTargets
+- mlEnableAllFlexrepTargets
+
+## Forest
+
+- mlConfigureForestReplicas
+- mlDeleteForestReplicas
+- mlDeployCustomForests
+- mlDeployForestReplicas
+
+## General
+
+- mlPrintCommands = Prints information about each command used by mlDeploy and mlUndeploy; this is just for debugging purposes
+
+## Group
+
+- mlDeployGroups
+- mlSetTraceEvents
+
+# Mimetypes
+
+- mlDeployMimetypes
+
+# Modules
+
+See [[How modules are loaded]] for more details. Also, "mlClearModulesDatabase" is relevant to modules, but it's listed in the "Database" group instead.
+
+- mlDeleteModuleTimestampsFile = Deletes the file that ml-gradle uses for keeping track of when modules were last loaded
+- mlExportModules
+- mlLoadModules = Loads new and modified modules; modules not created/modified since the last time modules were loaded will not be loaded
+- mlReloadModules = Generally preferred to mlLoadModules, as it clears the modules database first, ensuring that modules e.g. removed from a project's version control system are removed from the modules database as well
+- mlWatch
+
+## qconsole
+
+These work on MarkLogic 8, but a bug is still open to fix them on MarkLogic 9.
+
+- mlExportWorkspaces
+- mlImportWorkspaces
+
+## Schemas
+
+See [[Loading schemas]] for more details. Also, "mlClearSchemasDatabase" is relevant to schemas, but it's listed in the "Database" group instead.
+
+- mlLoadSchemas
+- mlReloadSchemas
+
+## Servers
+
+- mlDeployServers
+- mlUndeployOtherServers = "other" refers to any server that isn't the default REST server that ml-gradle creates
+
+## Security
+
+- mlDeployAmps
+- mlDeployCertificateAuthorities
+- mlDeployCertificateTemplates
+- mlDeployExternalSecurity
+- mlDeployPrivileges
+- mlDeployProtectedCollections
+- mlDeployProtectedPaths
+- mlDeployQueryRolesets
+- mlDeployRoles
+- mlDeployUsers
+- mlUndeployAmps
+- mlUndeployCertificateAuthorities
+- mlUndeployCertificateTemplates
+- mlUndeployExternalSecurity
+- mlUndeployPrivileges
+- mlUndeployProtectedCollections
+- mlUndeployProtectedPaths
+- mlUndeployQueryRolesets
+- mlUndeployRoles
+- mlUndeployUsers
+
+## SQL
+
+- mlDeployViewSchemas
+
+## Task (scheduled tasks)
+
+- mlDeleteAllTasks
+- mlDeployTasks
+- mlDisableAllTasks
+- mlEnableAllTasks
+- mlUndeployTasks
+- mlWaitForTaskServer
+
+## Temporal
+
+- mlDeployTemporal
+
+## Triggers
+
+- mlDeployTriggers
