@@ -11,6 +11,8 @@ Of course, all of the files under `src/main/ml-config` can be considered configu
 
 Gradle projects can be configured [in a number of ways](https://docs.gradle.org/current/userguide/build_environment.html), most commonly via the gradle.properties file in the root directory of a project. Like many Gradle plugins, ml-gradle can be configured via a number of different properties in that file. Please see the [[Property Reference]] for a complete list of properties. 
 
+See [[Encrypting passwords]] for how Gradle can help with encrypting passwords that are stored in a Gradle properties file. 
+
 ## Environment-based properties 
 
 Gradle projects typically use the [Gradle properties plugin](https://github.com/stevesaliman/gradle-properties-plugin) to define different properties for different environments. See [this sample project](https://github.com/marklogic-community/ml-gradle/tree/master/examples/properties-project) for an example of a basic dev/qa/prod setup using this plugin and ml-gradle together.
