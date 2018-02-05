@@ -133,20 +133,20 @@ First, we'll see some useful logging near the start of the task:
     Manage host: localhost
     Manage username: admin
 
-Any properties in gradle.properties that ml-gradle reads in, except for passwords, will be logged at the info-level so you can quickly confirm them. One thing to note from the logging above is that ml-gradle supports multiple MarkLogic user accounts for different tasks - you can find out more about this in [this sample project's gradle.properties file](https://github.com/marklogic-community/ml-gradle/blob/master/examples/sample-project/gradle.properties). 
+Any properties in gradle.properties that ml-gradle reads in, except for passwords, will be logged at the info-level so you can quickly confirm them. One thing to note from the logging above is that ml-gradle supports multiple MarkLogic user accounts for different tasks - see [[Configuring security]] for more information.  
 
 And next, we'll see that we now have the following resources:
 
 1. An app-server named "petstore" on port 8010
 2. And databases of petstore-content, petstore-modules, and petstore-triggers, with associated forests
 
-For more information on all the configuration properties that are available, [see the Wiki page on the topic](https://github.com/rjrudin/ml-gradle/wiki/Configuring-ml-gradle). 
+See the [[Property reference]] for a complete list of properties that ml-gradle supports. A goal of ml-gradle is to allow for as much configuration/customization as possible via properties. If you have an idea for a new property to simplify configuration, please create a new issue for it. 
 
 ### Configuring the application for multiple environments
 
 One of the benefits of using Gradle is there's [a whole ecosystem of Gradle plugins](https://plugins.gradle.org/), and thus ml-gradle doesn't provide specific support for multiple environments, because there's already another Gradle plugin for this - the aptly named [Gradle properties plugin](https://github.com/stevesaliman/gradle-properties-plugin). It supports property files for each environment that you need to deploy to, and it's definitely the way to go for this requirement.
 
-For more information, see [this sample project](https://github.com/marklogic-community/ml-gradle/tree/master/examples/properties-project). 
+See [[Configuring ml-gradle]] for more information on environment-based properties. 
 
 ## Adding resources to the application
 
@@ -157,7 +157,7 @@ Generally, a resource is created and added to an ml-gradle application in one of
 
 ml-gradle uses a directory structure for storing resource files, so your first question will be - in which directory do I store a particular resource file? The example projects generally should answer that, and the breakout of the [Manage API docs](http://docs.marklogic.com/REST/management) also indicates what directory to use, as ml-gradle generally follows the same hierarchy established by those docs. 
 
-As for what to put in a resource file, see the [[Configuring resources]] for more information, including how to define your own tokens for substituting values in a file.
+As for what to put in a resource file, see the [[Resource reference]] and [[Configuring resources]] for more information, including how to define your own tokens for substituting values in a file.
 
 ### Adding modules
 
@@ -187,4 +187,5 @@ Gradle will group all the tasks together, and you can see many such groups speci
 
     gradle help --task mlCreateResource
 
+And see the [[Task reference]] for a complete list of tasks provided by ml-gradle. 
 
