@@ -55,6 +55,8 @@ Note too that the [[Common tasks]] page is intended to provide a summary of the 
 - mlReindexDatabase
 - mlSetContentUpdatesAllowed (a task for setting this on any database doesn't exist yet)
 
+See [[Creating forests]] for more information too.
+
 ## Data Movement
 
 See [[DMSDK Tasks]] for more information.
@@ -102,6 +104,8 @@ See the [MarkLogic docs]((https://docs.marklogic.com/guide/entity-services) for 
 - mlDeployCustomForests
 - mlDeployForestReplicas
 
+See [[Creating forests]] for more information too.
+
 ## General
 
 - mlPrintCommands = Prints information about each command used by mlDeploy and mlUndeploy; this is just for debugging purposes
@@ -117,13 +121,19 @@ See the [MarkLogic docs]((https://docs.marklogic.com/guide/entity-services) for 
 
 # Modules
 
-See [[How modules are loaded]] for more details. Also, "mlClearModulesDatabase" is relevant to modules, but it's listed in the "Database" group instead.
+Tasks: 
 
+- mlClearModulesDatabase = this is listed in the Database group, but relevant to Modules too
 - mlDeleteModuleTimestampsFile = Deletes the file that ml-gradle uses for keeping track of when modules were last loaded
 - mlExportModules
 - mlLoadModules = Loads new and modified modules; modules not created/modified since the last time modules were loaded will not be loaded
 - mlReloadModules = Generally preferred to mlLoadModules, as it clears the modules database first, ensuring that modules e.g. removed from a project's version control system are removed from the modules database as well
 - mlWatch
+
+More information:
+
+-- [[How modules are loaded]]
+-- [[Debugging module loading]]
 
 ## qconsole
 
@@ -134,10 +144,13 @@ These work on MarkLogic 8, but a bug is still open to fix them on MarkLogic 9.
 
 ## Schemas
 
-See [[Loading schemas]] for more details. Also, "mlClearSchemasDatabase" is relevant to schemas, but it's listed in the "Database" group instead.
+Tasks: 
 
+- mlClearSchemasDatabase = list in the Database group above, but relevant to Schemas too
 - mlLoadSchemas
 - mlReloadSchemas
+
+See [[Loading schemas]] for more information as well.
 
 ## Servers
 
