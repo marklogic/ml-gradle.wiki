@@ -1,4 +1,4 @@
-You can run "gradle tasks" to see all the tasks that ml-gradle offers. Below are some of the more commonly used tasks with a description of how each one works. 
+You can run "gradle tasks" to see all the tasks that ml-gradle offers. Below are some of the more commonly used tasks with a description of how each one works. See the [[Task reference]] for a complete list. 
 
 ## Deploying an application
 
