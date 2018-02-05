@@ -32,7 +32,7 @@ Combines mlClearModules and mlLoadModules together. This is useful to run when y
 
 ## Clearing the content database
 
-    gradle mlClearContentDatabase -PdeleteAll=true
+    gradle mlClearContentDatabase -Pconfirm=true
 
 Deletes all documents in your content database. You must include the property -PdeleteAll=true, which is required to decrease the chance that you run this task accidentally. 
 
