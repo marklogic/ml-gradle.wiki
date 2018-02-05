@@ -1,4 +1,4 @@
-This page deals with how the ml-gradle plugin is configured. For information on how resource payloads are configured, please see [[Configuring payloads]].
+This page deals with how the ml-gradle plugin is configured. For information on how resource payloads are configured, please see [[Configuring resources]].
 
 ml-gradle is configured via two ways:
 
