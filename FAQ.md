@@ -10,6 +10,10 @@ See [[How ml-gradle works|How-ml-gradle-works]].
 
 See [[Migrating a Roxy project to ml gradle|Migrating a Roxy project to ml gradle]]
 
+**I'm using Ant or Maven; should I start using Gradle and ml-gradle?**
+
+If you're currently using Ant or Maven and are wondering about Gradle, there are many comparisons of these tools on the Internet; certainly consider making thes shift. If you are using Ant, it's easy to invoke Ant tasks from Gradle. And if you can't move away from Maven, you can still [invoke Gradle tasks from Maven](https://github.com/if6was9/gradle-maven-plugin).
+
 **What are all the different ways to configure ml-gradle?**
 
 See [[Configuring ml-gradle|Configuring-ml-gradle]].
@@ -24,15 +28,11 @@ See [this project](../tree/master/examples/properties-project) for an example of
 
 **How are the tokens set in configuration files?**
 
-The mlAppConfig.customTokens property in a build.gradle file translates to the customTokens Map on an instance of [AppConfig](../../../ml-app-deployer/blob/master/src/main/java/com/marklogic/appdeployer/AppConfig.java) in ml-app-deployer. For more information, see the [ml-app-deployer Wiki page](../../../ml-app-deployer/wiki/Commands-and-tokens).
+See [[Configuring payloads|Configuring-payloads]].
 
 **How do I add a new resource or transform?**
 
 See [[Creating a new resource|Common-tasks#create-a-new-resource]] and [[Creating a new transform|Common-tasks#create-a-new-transform]].
-
-**How do I add a new set of search options?**
-
-You can put a search options file at `src/main/ml-modules/options`, and when you run "mlLoadModules", ml-gradle will automatically load each XML/JSON file in that directory. Each options file will then be available at /v1/config/query/(name of options file minus extension), as defined in [the Client REST API docs](http://docs.marklogic.com/REST/GET/v1/config/query/['default'-or-name]). See the [Search API docs](http://docs.marklogic.com/guide/search-dev/query-options) for instructions on how to create a search options file. 
 
 **How do I perform a deployment in an environment that doesn't have access to my dependency repositories?**
 
