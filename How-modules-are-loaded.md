@@ -26,6 +26,7 @@ You can also reload modules - i.e. clear the modules database first, and then lo
 
     gradle mlReloadModules
 
+If you run into any problems, please see [[Debugging module loading]].
 
 Replacing tokens in modules
 ------------------
