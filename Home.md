@@ -6,6 +6,8 @@ To learn more about ml-gradle, choose from one of the links below, or browse the
 - [[Resource reference]] - list of all resources supported by ml-gradle
 - [[Task reference]] - list of all tasks supported by ml-gradle
 
+Looking to migrate a Roxy project to ml-gradle? Please see [the migration guide](https://github.com/marklogic-community/ml-gradle/wiki/Migrating-a-Roxy-project-to-ml-gradle). 
+
 ## Configuration guide
 
 "Configuration" can refer to several aspects of ml-gradle; the following links describe the different ways that ml-gradle can be configured:
@@ -14,3 +16,10 @@ To learn more about ml-gradle, choose from one of the links below, or browse the
 - [[Configuring resources]] describes how to create files that define the different MarkLogic resources for an application, such as databases, app servers, scheduled tasks, etc. 
 - [[Configuring security]] describes the different MarkLogic users that can be used for each of the jobs performed by ml-gradle during a deployment
 
+## Integration guide
+
+ml-gradle easily integrates with other Java-based MarkLogic tools, as described by the following pages:
+
+- [[Content Pump and Gradle]] (Content Pump = MLCP)
+- [[Corb and Gradle]]
+- [Data Movement API|DMSDK Tasks]
