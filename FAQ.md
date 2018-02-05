@@ -1,8 +1,6 @@
-## Frequently Asked Questions
-
 **Where should I start to learn ml-gradle?**
 
-Start with the [[Getting Started guide|Getting-started]] mentioned above. 
+Start with the [[Getting Started guide|Getting-started]]. 
 
 **But how does ml-gradle really work?**
 
