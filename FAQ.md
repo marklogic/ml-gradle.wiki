@@ -28,7 +28,7 @@ See [this project](../tree/master/examples/properties-project) for an example of
 
 **How are the tokens set in configuration files?**
 
-See [[Configuring payloads|Configuring-payloads]].
+See [[Configuring resources]].
 
 **How do I add a new resource or transform?**
 
