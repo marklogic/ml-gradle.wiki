@@ -6,6 +6,8 @@ This will list all the tasks in your Gradle project, which includes tasks contri
 
 The purpose of this page then is to list every task in the latest version of ml-gradle, and, when appropriate, provide additional documentation beyond what's displayed via "gradle tasks". When a new task is added by an ml-gradle release, it will be listed here as well, similar to how the [[Property reference]] is updated with each new release.
 
+Note too that the [[Common tasks]] page is intended to provide a summary of the most commonly used tasks, while this page provides a complete list. 
+
 ## Deploy
 
 - mlDeploy = Deploys the application [[defined by the project|Project layout]]. 
