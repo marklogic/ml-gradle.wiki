@@ -53,7 +53,9 @@ The purpose of this page then is to list every task in the latest version of ml-
 - mlReindexDatabase
 - mlSetContentUpdatesAllowed (a task for setting this on any database doesn't exist yet)
 
-## [[Data Movement|DMSDK-Tasks]]
+## Data Movement
+
+See [[DMSDK Tasks]] for more information.
 
 - mlAddCollections
 - mlAddPermissions
@@ -77,7 +79,9 @@ The purpose of this page then is to list every task in the latest version of ml-
 - mlNewProject
 - mlScaffold
 
-## [Entity Services](https://docs.marklogic.com/guide/entity-services)
+## Entity Services
+
+See the [MarkLogic docs]((https://docs.marklogic.com/guide/entity-services) for more information on Entity Services.
 
 - mlGenerateModelArtifacts
 
@@ -162,6 +166,8 @@ See [[Loading schemas]] for more details. Also, "mlClearSchemasDatabase" is rele
 - mlUndeployUsers
 
 ## SQL
+
+If you're using MarkLogic 9, consider using [TDE](https://docs.marklogic.com/guide/app-dev/TDE) instead. TDE templates are loaded into a schemas database and generally require less setup than SQL view schemas. 
 
 - mlDeployViewSchemas
 
