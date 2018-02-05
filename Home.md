@@ -4,6 +4,6 @@ To learn more about ml-gradle, choose from one of the links below, or browse the
 - [[Project layout]] - see examples of what a typical ml-gradle project looks like
 - [[Property reference]] - list of all properties supported by ml-gradle
 - [[Resource reference]] - list of all resources supported by ml-gradle
-- Task reference - coming soon! (a complete list of tasks)
+- [[Task reference]] - list of all tasks supported by ml-gradle
 
 
