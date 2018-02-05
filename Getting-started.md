@@ -157,7 +157,7 @@ Generally, a resource is created and added to an ml-gradle application in one of
 
 ml-gradle uses a directory structure for storing resource files, so your first question will be - in which directory do I store a particular resource file? The example projects generally should answer that, and the breakout of the [Manage API docs](http://docs.marklogic.com/REST/management) also indicates what directory to use, as ml-gradle generally follows the same hierarchy established by those docs. 
 
-As for what to put in a resource file, see the [[Configuring payloads]] for more information, including how to define your own tokens for substituting values in a file.
+As for what to put in a resource file, see the [[Configuring resources]] for more information, including how to define your own tokens for substituting values in a file.
 
 ### Adding modules
 
