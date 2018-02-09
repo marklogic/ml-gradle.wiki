@@ -164,5 +164,6 @@ These properties specify how Entity Services models should be processed.
 | mlGenerateSchema | Whether or not to generate a schema. Defaults to true. |
 | mlGenerateSearchOptions | Whether or not to generate search options. Defaults to true. |
 | mlInstanceConverterPath | Directory path for instance converters, relative to mlModulePaths. Defaults to ext/entity-services. |
+| mlModelsDatabase | New in 3.4.1 - defines the database that Entity Services models are loaded into. If not specified, defaults to the content database. |
 | mlModelsPath | Directory path for Entity Services models. Defaults to data/entity-services. |
 
