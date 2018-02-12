@@ -2,7 +2,10 @@ Version 3.0.0 features several new tasks for leveraging the new [Data Movement S
 
 New in version 3.3.0 - see all the tasks for [[Exporting data]]. 
 
-**Important** - in 3.4.1 and prior versions, tasks that perform updates, such as deleting a collection, do not default to [using a consistent snapshot](http://docs.marklogic.com/guide/java/data-movement#id_93271). Be sure to use -PconsistentSnapshot=true when using these tasks until ml-gradle defaults to using a consistent snapshot for such tasks. 
+**Important** - in 3.4.1 and prior versions, tasks that perform updates, such as deleting a collection, do not default to [using a consistent snapshot](http://docs.marklogic.com/guide/java/data-movement#id_93271). Be sure to use -PconsistentSnapshot=true when using these tasks until ml-gradle defaults to using a consistent snapshot for such tasks. You may just want to add that to gradle.properties so that every job defaults to using a consistent snapshot:
+
+    // in gradle.properties
+    consistentSnapshot=true
 
 ## The problem 
 
