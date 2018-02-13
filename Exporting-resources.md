@@ -11,6 +11,7 @@ In version 2.7.0, support is provided for exporting the following resources:
 1. Users, roles, and privileges
 1. Version 2.9.0 adds the ability to export amps. 
 1. Version 3.2.0 adds the ability to export groups.
+1. Version 3.5.0 adds the ability to export CPF resources - domains, pipelines, and CPF configs - and triggers. 
 
 **Important!** As discussed in the Notes section below, some resources will need manual editing in order for them to be deployable.
 
