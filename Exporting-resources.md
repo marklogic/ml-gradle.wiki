@@ -37,8 +37,11 @@ For the most control, but which requires the most work, you can use a properties
 
 And in that properties file, you specify the names using any of the following keys with comma-delimited values:
 
+    cpfConfigs=my-domain-1 (new in 3.5.0, and CPF configs are identified by a domain name)
     databases=my-database1,my-database2
+    domains=my-domain-1,my-domain-2 (new in 3.5.)
     groups=my-group (new in 3.2.0)
+    pipelines=my-pipeline-1 (new in 3.5.0)
     privilegesExecute=my-privilege-1
     privilegesUri=my-privilege-2
     roles=my-role-1,my-role-2
