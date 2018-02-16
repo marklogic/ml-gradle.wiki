@@ -39,7 +39,7 @@ And in that properties file, you specify the names using any of the following ke
 
     cpfConfigs=my-domain-1 (new in 3.5.0, and CPF configs are identified by a domain name)
     databases=my-database1,my-database2
-    domains=my-domain-1,my-domain-2 (new in 3.5.)
+    domains=my-domain-1,my-domain-2 (new in 3.5.0)
     groups=my-group (new in 3.2.0)
     pipelines=my-pipeline-1 (new in 3.5.0)
     privilegesExecute=my-privilege-1
@@ -47,6 +47,7 @@ And in that properties file, you specify the names using any of the following ke
     roles=my-role-1,my-role-2
     servers=my-server-1,my-server-2
     tasks=/path/to/task.xqy,/path/to/other/task.xqy
+    triggers=my-trigger-1,my-trigger-2 (new in 3.5.0)
     users=user1,user2
 
 Note that privileges are separated into "privilegesExecute" and "privilegesUri", as the Manage API requires specifying the kind of privilege when exporting it. 
