@@ -33,7 +33,7 @@ Next, use your favorite text editor to create a file named build.gradle with the
 **build.gradle**
 
     plugins { 
-      id "com.marklogic.ml-gradle" version "3.3.0"
+      id "com.marklogic.ml-gradle" version "3.5.0"
     }
 
 ### Running a default deploy
@@ -55,8 +55,8 @@ You should see some logging like this:
 So what did that actually do? To find out, go to the Admin app on your MarkLogic instance, and you'll see the following resources:
 
 1. An app server named "my-app" on port 8003
-1. Databases named "my-app-content", "my-app-modules", and "my-app-triggers"
-1. 3 forests for my-app-content, 1 for my-app-modules, and 1 for my-app-triggers
+1. Databases named "my-app-content" and "my-app-modules"
+1. 3 forests for my-app-content and 1 for my-app-modules
 
 You can check out your new REST API server by going to http://localhost:8003 .
 
@@ -138,7 +138,7 @@ Any properties in gradle.properties that ml-gradle reads in, except for password
 And next, we'll see that we now have the following resources:
 
 1. An app-server named "petstore" on port 8010
-2. And databases of petstore-content, petstore-modules, and petstore-triggers, with associated forests
+2. And databases of petstore-content and petstore-modules, with associated forests
 
 See the [[Property reference]] for a complete list of properties that ml-gradle supports. A goal of ml-gradle is to allow for as much configuration/customization as possible via properties. If you have an idea for a new property to simplify configuration, please create a new issue for it. 
 
