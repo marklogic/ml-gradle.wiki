@@ -24,7 +24,7 @@ You can run mlNewDatabase with no arguments:
 
     gradle mlNewDatabase
 
-This will generate a new file named "Database-(system timestamp).json". The "system timestmap" bit is included to minimize the chance of overwriting an existing file. You'll most likely want to name this to something more meaningful (though you don't have to). The file is created in the "databases" directory within the first directory defined by the "mlConfigPaths" property (which allows multiple configuration directories). This defaults to src/main/ml-config, so the file will be written to src/main/ml-config/databases. 
+This will generate a new file named "Database-(system timestamp).json". The "system timestamp" bit is included to minimize the chance of overwriting an existing file. You'll most likely want to name this to something more meaningful (though you don't have to). The file is created in the "databases" directory within the first directory defined by the "mlConfigPaths" property (which allows multiple configuration directories). This defaults to src/main/ml-config, so the file will be written to src/main/ml-config/databases. 
 
 The new database file will have the following contents:
 
