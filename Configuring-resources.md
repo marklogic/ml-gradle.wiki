@@ -4,6 +4,10 @@ Each of the sub-folders of `src/main/ml-config` maps to a configurable item in t
 
 If you prefer to see a real example, you can ask MarkLogic to return the format to you by accessing the Management API directly from your browser. Simply navigate to [http://localhost:8002/manage/v2](http://localhost:8002/manage/v2) and start browsing down to the item in question. Then click on the link that says related-view : properties. Next click on the alternative formats : json link to view the json format.
 
+## Generating resources
+
+ml-gradle version 3.5.2 provides support for generating new resources from scratch - see [[Generating new resources]] for more information. 
+
 ## Using tokens in payload files
 
 The contents of resource payloads often need to be altered based on the deployment environment. By default, ml-gradle [registers several tokens](https://github.com/marklogic-community/ml-app-deployer/blob/b15b751d4acf19736a6f317c5ab9db888d107262/src/main/java/com/marklogic/appdeployer/command/DefaultPayloadTokenReplacer.java#L14) that can be used in any payload, most of which have a default value based on the value of the "mlAppName" property:
