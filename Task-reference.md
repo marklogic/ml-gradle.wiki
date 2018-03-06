@@ -75,12 +75,24 @@ See [[DMSDK Tasks]] for more information.
 
 ## Development
 
+The "mlNew*" tasks (except for mlNewProject, which was added in version 2.7.0) were added in version 3.6.0. See [[Generating new resources]] for more information on these tasks. 
+
 - mlCreateResource
 - mlCreateTransform
 - mlExportResources
 - mlPrepareRestApiDependencies
 - mlPrintTokens
 - mlNewProject
+- mlNewAmp
+- mlNewDatabase
+- mlNewExternalSecurity
+- mlNewGroup
+- mlNewPrivilege
+- mlNewProtectedCollection
+- mlNewRole
+- mlNewServer
+- mlNewTask
+- mlNewUser
 - mlScaffold
 
 ## Entity Services
@@ -202,3 +214,10 @@ If you're using MarkLogic 9, consider using [TDE](https://docs.marklogic.com/gui
 ## Triggers
 
 - mlDeployTriggers
+
+## Unit Test
+
+See [this sample project](https://github.com/marklogic-community/ml-gradle/tree/dev/examples/unit-test-project) for more information on using these tasks. 
+
+- mlGenerateUnitTestSuite
+- mlUnitTest
