@@ -21,7 +21,7 @@ These properties are used by a variety of tasks and commands.
 
 These properties are used for connecting to the Manage app server that by default is on port 8002.
 
-See [this page on configuring users](https://github.com/marklogic-community/ml-gradle/wiki/Configuring-different-users-for-different-jobs) for more information on how mlManageUsername and mlSecurityUsername are utilized. 
+See [[Configuring security]] for more information on how mlManageUsername and mlSecurityUsername are utilized. 
 
 | Property  | Description |
 | --- | --- |
