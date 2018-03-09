@@ -1,4 +1,4 @@
-The MlcpTask class allows you to invoke [mlcp](http://docs.marklogic.com/guide/ingestion/content-pump#chapter) via a Gradle task.
+The MlcpTask class allows you to invoke [MarkLogic's Content Pump tool (mlcp)](http://docs.marklogic.com/guide/ingestion/content-pump#chapter) via a Gradle task.
 
 The main benefit of using MlcpTask vs JavaExec is that MlcpTask will use the mlHost/(mlUsername or mlRestAdminUsername)/(mlPassword or mlRestAdminPassword) properties by default, which are defined in the mlAppConfig instance that ml-gradle instantiates in Gradle. Another benefit is you don't need to download mlcp and put the executable in your path - you can run this from anywhere, as all of mlcp's libraries are downloaded via Gradle. That's also handy for something like running mlcp on a Jenkins CI server. 
 
