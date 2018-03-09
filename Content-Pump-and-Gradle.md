@@ -1,23 +1,27 @@
 The MlcpTask class allows you to invoke [mlcp](http://docs.marklogic.com/guide/ingestion/content-pump#chapter) via a Gradle task.
 
-The main benefit of using MlcpTask vs JavaExec is that MlcpTask will use the mlHost/mlRestAdminUsername/mlRestAdminPassword properties by default, which are defined in the mlAppConfig instance that ml-gradle instantiates in Gradle. Another benefit is you don't need to download mlcp and put the executable in your path - you can run this from anywhere, as all of mlcp's libraries are downloaded via Gradle. That's also handy for something like running mlcp on a Jenkins CI server. 
+The main benefit of using MlcpTask vs JavaExec is that MlcpTask will use the mlHost/(mlUsername or mlRestAdminUsername)/(mlPassword or mlRestAdminPassword) properties by default, which are defined in the mlAppConfig instance that ml-gradle instantiates in Gradle. Another benefit is you don't need to download mlcp and put the executable in your path - you can run this from anywhere, as all of mlcp's libraries are downloaded via Gradle. That's also handy for something like running mlcp on a Jenkins CI server. 
 
-MlcpTask also provides task properties for a subset of mlcp's command-line arguments. These are just syntactic sugar - since MlcpTask extends JavaExec, you can always pass properties through JavaExec's "args" property.
+MlcpTask also provides task properties for most of mlcp's command-line arguments. These are just syntactic sugar - since MlcpTask extends JavaExec, you can always pass properties through JavaExec's "args" property.
 
 Below is an example of using MlcpTask and pulling in the mlcp dependencies (this omits the configuration needed for pulling in ml-gradle - see [the mlcp-project build file](https://github.com/marklogic-community/ml-gradle/blob/master/examples/mlcp-project/build.gradle) for a more complete example, which shows both import and export tasks):
+
+    repositories {
+      maven { url "https://developer.marklogic.com/maven2/" }
+    }
 
     configurations {
       mlcp
     }
 
     dependencies {
-      mlcp "com.marklogic:mlcp-Hadoop2:1.3-2"
-      mlcp "com.marklogic:marklogic-mapreduce2:2.1.2"
+      mlcp "com.marklogic:mlcp:9.0.4"
     }
 
     task sample(type: com.marklogic.gradle.task.MlcpTask) {
       classpath = configurations.mlcp
       command = "IMPORT"
+      database = "my-database"
       input_file_path = "my-input-file.txt"
       input_file_type = "delimited_text"
       output_collections = "my-collection"
@@ -26,8 +30,31 @@ Below is an example of using MlcpTask and pulling in the mlcp dependencies (this
       etc...
     }
 
-## Content Pump and Transform
-Be aware that MlcpTask will default to port 8000 but run against your database.  IF you specify a transform parameter in your MlcpTask, then you will need to override this port to your XDBC server or xdbc-enabled REST server in your build.gradle file. 
+## MLCP and logging
+
+MLCP uses Log4j for logging. When you depend on MLCP via a dependency, you don't get a default log4j.properties file. And thus, you won't get any logging from MLCP. 
+
+This is easy to fix though - one way is to make an e.g. ./lib/log4j.properties file (the name of the directory can be anything), and then add "lib" as an mlcp dependency:
+
+    dependencies {
+      mlcp "com.marklogic:mlcp:9.0.4"
+      mlcp files("lib")
+    }
+
+And here's a very simple log4j.properties file that you can use as a starting point:
+
+    # Root logger option
+    log4j.rootLogger=INFO, stdout
+
+    # Direct log messages to stdout
+    log4j.appender.stdout=org.apache.log4j.ConsoleAppender
+    log4j.appender.stdout.Target=System.out
+    log4j.appender.stdout.layout=org.apache.log4j.PatternLayout
+    log4j.appender.stdout.layout.ConversionPattern=%d{yyyy-MM-dd HH:mm:ss} %-5p %c{1}:%L - %m%n
+
+## Using an MLCP transform
+
+Be aware that MlcpTask defaults to using port 8000.  IF you specify a transform parameter in your MlcpTask, then you will need to set the "port" parameter to that of your XDBC server or REST server that supports XDBC requests. 
 
 ## Writing log output to MarkLogic
 New in ml-gradle 2.6.0 - you can set the logOutputUri parameter to define a URI for mlcp log output to be written to:
