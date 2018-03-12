@@ -120,12 +120,14 @@ See the [MarkLogic docs]((https://docs.marklogic.com/guide/entity-services) for 
 
 See [[Creating forests]] for more information too.
 
-## General
-
 ## Group
 
 - mlDeployGroups
 - mlSetTraceEvents
+
+## Host
+
+- mlAssignHostsToGroups = New in 3.6.0; assigns hosts to groups based on the value of mlHostGroups
 
 # Mimetypes
 
