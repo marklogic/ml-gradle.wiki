@@ -81,6 +81,8 @@ The "mlNew*" tasks (except for mlNewProject, which was added in version 2.7.0) w
 - mlCreateTransform
 - mlExportResources
 - mlPrepareRestApiDependencies
+- mlPrintCommands = Prints information about each command used by mlDeploy and mlUndeploy; this is just for debugging purposes (moved to this group in 3.6.0; was in "General" prior to 3.6.0)
+- mlPrintProperties = New in 3.6.0; run this to see a list of all of the properties supported by ml-gradle. Can be cross-referenced with the [[Property reference]]. 
 - mlPrintTokens
 - mlNewProject
 - mlNewAmp
@@ -119,8 +121,6 @@ See the [MarkLogic docs]((https://docs.marklogic.com/guide/entity-services) for 
 See [[Creating forests]] for more information too.
 
 ## General
-
-- mlPrintCommands = Prints information about each command used by mlDeploy and mlUndeploy; this is just for debugging purposes
 
 ## Group
 
