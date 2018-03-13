@@ -7,8 +7,13 @@ MlcpTask also provides task properties for most of mlcp's command-line arguments
 Note that you don't need to use MlcpTask either to use mlcp - just use JavaExec, and configure all of the command line arguments yourself. 
 
 Below is an example of using MlcpTask and pulling in the mlcp dependencies (this omits the configuration needed for pulling in ml-gradle - see [the mlcp-project build file](https://github.com/marklogic-community/ml-gradle/blob/master/examples/mlcp-project/build.gradle) for a more complete example, which shows both import and export tasks):
+    
+    plugins {
+      id "com.marklogic.ml-gradle" version "3.5.0"
+    }
 
     repositories {
+      jcenter()
       maven { url "https://developer.marklogic.com/maven2/" }
     }
 
