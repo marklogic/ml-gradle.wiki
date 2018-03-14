@@ -1,4 +1,4 @@
-Starting in release 3.5.2, ml-gradle provides several tasks for generating new resource files. These tasks have two goals:
+Starting in release 3.6.0, ml-gradle provides several tasks for generating new resource files. These tasks have two goals:
 
 1. Create a new resource file in the appropriate directory so that a user doesn't have to figure out the right directory to use
 1. Provide some sensible default properties in the resource file so that a user can more easily create the resource without having to read the Manage API docs and/or configure the resource via the Admin UI first
