@@ -95,7 +95,22 @@ In addition, if you'd like some basic logging generated for each batch of URIs t
 
 ## Writing your own tasks that use DMSDK
 
-Version 3.0.0 includes tasks for manipulating collections and permissions on documents selected via a URI pattern or collections, but these of course won't address every use case. You can easily reuse the plumbing that these tasks are using by creating a new task like this:
+Starting in version 3.3.0, the easiest way to write your own task is to extend DataMovementTask and reuse one of the [Job classes in marklogic-data-movement-components](https://github.com/marklogic-community/marklogic-data-movement-components/tree/master/src/main/java/com/marklogic/client/ext/datamovement/job) (note that project was created based off of code that used to exist in ml-javaclient-util - the code is the same, packages and class names didn't change). 
+
+Let's say you want to add your own [QueryFailureListener](http://docs.marklogic.com/javadoc/client/com/marklogic/client/datamovement/QueryFailureListener.html):
+
+    task myTask(type: com.marklogic.gradle.task.datamovement.DataMovementTask) {
+      doLast {
+        def client = newClient()
+        def job = new com.marklogic.client.ext.datamovement.job.SimpleQueryBatcherJob()
+        job.addQueryFailureListener(...) // add whatever implementation you want here
+        job.addUrisReadyListener(...) // add whatever implementation you want here
+        // configure anything else you want on the job
+        try {job.run(client)} finally {client.release()}
+      }
+    }
+
+Starting in version 3.0.0, you can use some of the "apply" methods in DataMovementTask, which reuse [QueryBatcherTemplate](https://github.com/marklogic-community/marklogic-data-movement-components/wiki/QueryBatcherTemplate), though these are deprecated now in favor of the Job API as shown above.
 
     task myTask(type: com.marklogic.gradle.task.datamovement.DataMovementTask) {
       doLast {
@@ -115,7 +130,3 @@ With a little more code, you can access any method on the QueryBatcherTemplate c
         }
       }
     }
-
-For more information, please see [DataMovementTask](https://github.com/marklogic-community/ml-gradle/blob/dev/src/main/groovy/com/marklogic/gradle/task/datamovement/DataMovementTask.groovy) in the ml-gradle project and [QueryBatcherTemplate](https://github.com/marklogic-community/ml-javaclient-util/blob/dev/src/main/java/com/marklogic/client/ext/datamovement/QueryBatcherTemplate.java) in the ml-javaclient-util project, which is a Spring-style template class that simplifies using a QueryBatcher. 
-
-Note that by overriding the newQueryBatcherTemplate method, you have complete control over how the QueryBatcherTemplate is configured - for instance, you can add as many URIs and failure listeners as you want.
