@@ -15,3 +15,5 @@ Here's a sample of an mlRestApi dependency:
     }
 
 The "prepared" depedencies will be unzipped under "build/mlRestApi" in your project directory. 
+
+For an example of how to publish a package containing MarkLogic modules, see the [build.gradle file in the ml-unit-test project](https://github.com/marklogic-community/ml-unit-test). 
