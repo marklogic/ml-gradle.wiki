@@ -60,4 +60,33 @@ project_root
 │       gradle-prod.properties
 ```
 
+## Database-specific resources
+
+Some resources are deployed into a specific database, such as alert configs, temporal axes, and triggers. As described in the [ml-app-deployer documentation for database-specific resources](https://github.com/marklogic-community/ml-app-deployer/wiki/Deploying-resources-to-databases), version 2.9.0 of ml-gradle added support for deploying these resources to any database and not just the default content database defined by "databases/content-database.json". The databases directory can then have additional directories below it, each named after a database, with resource-specific directories under each of those:
+
+```
+databases
+│       content-database.json
+│       other-database.json
+|       another-database.json
+└───other-database
+    └───alert
+        ├───configs
+        |       my-config.json
+└───another-database
+    └───view-schemas
+            my-schema.json
+```
+
+Version 3.7.0 of ml-gradle/ml-app-deployer adds support for deploying triggers to any triggers database, allowing for a setup like this:
+
+```
+databases
+│       content-database.json
+│       other-database.json
+│       other-triggers-database.json
+└───other-triggers-database
+    └───triggers
+            my-trigger.json
+```
 
