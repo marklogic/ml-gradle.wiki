@@ -36,7 +36,7 @@ As described in the [[Configuring resources]] page, a "custom tokens" map can be
 1. mlReplaceTokensInModules - controls whether tokens are replaced or not, defaults to true
 1. mlUseRoxyTokenPrefix - (see the note below about how this property changes in 3.2.0) expects tokens to start with "@ml.", mirroring Roxy's behavior. This defaults to true; if you don't need these prefixes in place, be sure to set this property to false.
 
-NEW in version 3.2.0 - as described on the [[Configuring payloads]] page, all Gradle properties will be added to the tokens map by default. And, mlUseRoxyTokenPrefix now defaults to false, effectively deprecating that feature. You can emulate that behavior by setting the following properties to mirror Roxy's behavior:
+NEW in version 3.2.0 - as described on the [[Configuring resources]] page, all Gradle properties will be added to the tokens map by default. And, mlUseRoxyTokenPrefix now defaults to false, effectively deprecating that feature. You can emulate that behavior by setting the following properties to mirror Roxy's behavior:
 
     mlTokenPrefix=@ml.
     mlTokenSuffix=
