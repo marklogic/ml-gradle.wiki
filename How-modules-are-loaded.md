@@ -30,7 +30,7 @@ If you run into any problems, please see [[Debugging module loading]].
 
 Replacing tokens in modules
 ------------------
-As described in the [[Configuring payloads]] page, a "custom tokens" map can be populated to specify tokens in resource payloads that will be replaced. These tokens will also be replaced in module files - but as of version 3.2.0, this is only done in "asset" modules, not yet REST API modules (services, options, and transforms). 
+As described in the [[Configuring resources]] page, a "custom tokens" map can be populated to specify tokens in resource payloads that will be replaced. These tokens will also be replaced in module files - but as of version 3.2.0, this is only done in "asset" modules, not yet REST API modules (services, options, and transforms). 
 
 [Two properties](https://github.com/marklogic-community/ml-gradle/wiki/Property-reference) control this behavior that are worth noting:
 1. mlReplaceTokensInModules - controls whether tokens are replaced or not, defaults to true
