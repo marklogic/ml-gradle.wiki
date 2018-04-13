@@ -54,6 +54,7 @@ Note too that the [[Common tasks]] page is intended to provide a summary of the 
 - mlReindexContentDatabase
 - mlReindexDatabase
 - mlSetContentUpdatesAllowed (a task for setting this on any database doesn't exist yet)
+- mlUpdateIndexes
 
 See [[Creating forests]] for more information too.
 
