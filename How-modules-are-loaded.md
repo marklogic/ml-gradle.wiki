@@ -28,6 +28,18 @@ You can also reload modules - i.e. clear the modules database first, and then lo
 
 If you run into any problems, please see [[Debugging module loading]].
 
+Ports used for loading modules
+------------------
+
+ml-gradle has to handle REST modules - options, transforms, services, and namespaces - differently from non-REST modules, as REST modules must be loaded via an app-specific REST server. However, not every MarkLogic app has a REST server. For this reason, ml-gradle takes the following approach by default:
+
+1. Non-REST modules are loaded via the port defined by mlAppServicesPort, which defaults to 8000. This port is nearly guaranteed to exist in every ML cluster, making it a safe choice. 
+1. REST modules are loaded via the port defined by mlRestPort, which does not have a default value. 
+
+See the [[Property reference]] for all of the properties that are used for connecting to these ports. 
+
+This is an important distinction for when you run into an error while loading modules, as your non-REST modules may be loading fine, but your REST modules are not. 
+
 Replacing tokens in modules
 ------------------
 As described in the [[Configuring resources]] page, a "custom tokens" map can be populated to specify tokens in resource payloads that will be replaced. These tokens will also be replaced in module files - but as of version 3.2.0, this is only done in "asset" modules, not yet REST API modules (services, options, and transforms). 
