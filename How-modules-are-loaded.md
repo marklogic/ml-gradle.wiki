@@ -4,10 +4,10 @@ To accommodate storing both REST API specific modules (such as options, services
 
 1. /root - You store any modules here that aren't REST API options, services, transforms, or namespaces. The module will be loaded with a URI relative to "/root" (it won't have "/root" in the URI). 
 1. /ext - You can also store any modules here too, just like "/root". What's the difference? "/ext" was actually supported first in an effort to mirror what the REST API suggests with its /v1/ext endpoint. But in practice, there's little value in storing modules under "/ext", so it's easier just to toss everything under "/root".
-1. /options - Search options are stored here. The name of the file (minus the extension) is used to name the search options loaded into ML.
-1. /services - Resource extensions are stored here. The name of the file (minus the extension) is used to name the resource extension. 
-1. /transforms - Transforms are stored here. The name of the file (minus the extension) is used to name the transform.
-1. /namespaces - A namespace file contains the namespace URI, and the name of the file (minus the extension, which can be anything) is used for the namespace prefix. 
+1. /options - [REST API search options](http://docs.marklogic.com/guide/rest-dev/search#id_48838) are stored here. The name of the file (minus the extension) is used to name the search options loaded into ML.
+1. /services - [REST API resource extensions](http://docs.marklogic.com/guide/rest-dev/extensions#id_59188) are stored here. The name of the file (minus the extension) is used to name the resource extension. 
+1. /transforms - [REST API transforms](http://docs.marklogic.com/guide/rest-dev/transforms) are stored here. The name of the file (minus the extension) is used to name the transform.
+1. /namespaces - A [REST API namespace](http://docs.marklogic.com/REST/PUT/v1/config/namespaces) namespace can be registered via a file containing the namespace URI, and the name of the file (minus the extension, which can be anything) is used for the namespace prefix. 
 1. In addition, any "unrecognized" directory under ml-modules - i.e. a directory that isn't one of the above - will have its contents loaded into the modules database. Prior to ml-gradle 3.0.0, the URI of each such document would include the name of the unrecognized directory. But with version 3.0.0 and greater, the URI does not have the unrecognized directory name. Best practice is to stick with "ext" and "root" for modules and not use this feature!
 
 Modules are loaded when you run "mlDeploy". They can also be loaded by themselves:
