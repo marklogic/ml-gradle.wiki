@@ -24,6 +24,9 @@ Here's a task that you can customize and run for loading modules via port 8000 (
 
 You can use this as a starting point for any sort of debugging test, such as for loading a service or transform. Just check out the [MarkLogic Client API docs](https://docs.marklogic.com/javadoc/client/index.html) to see what calls need to be made. 
 
+## Checking things are in the right place
+First, understand that your code is expected to be found in certain directories, laid out in [[How modules are loaded]].
+
 ## Configuring SSL
 
 The [Java Client SecurityContext javadocs](http://docs.marklogic.com/javadoc/client/com/marklogic/client/DatabaseClientFactory.SecurityContext.html) show the methods for configuring an SSL context and hostname verifier on the SecurityContext. You can call these methods to configure an SSL connection to your REST server:
