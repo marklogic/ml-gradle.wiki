@@ -95,9 +95,9 @@ This does what you'd expect - the app server, database, and forests are all remo
 
 ## Using the new project wizard
 
-Starting in ml-gradle 2.7.0, you'll still need to stub out a build.gradle file that applies the ml-gradle plugin, but once you've done that, you can run "mlNewProject" or simply "mlNew" to use a wizard approach for setting up a new project:
+Starting in ml-gradle 2.7.0, you'll still need to stub out a build.gradle file that applies the ml-gradle plugin, but once you've done that, you can run "mlNewProject" to use a wizard approach for setting up a new project:
 
-    gradle mlNew
+    gradle mlNewProject
 
 The wizard will ask you several questions to help stub out a new project, which optionally includes running the "mlScaffold" task to generate some basic resources like a database file and user/role files. 
 
