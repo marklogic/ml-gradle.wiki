@@ -17,11 +17,12 @@ If you need to talk to the REST API port associated with your application, you c
       }
     }
 
-You can also write a task with custom XQuery code (and perhaps SJS code - it's sent over XCC, I haven't tried SJS yet) by extending XccTask:
+You can also write a task with custom XQuery or JavaScript code by extending ServerEvalTask, which uses the DatabaseClient returned by newClient():
 
-    task myTask(type: com.marklogic.gradle.task.XccTask) {
-      xccUrl = "my XCC connection URL here"
+    task myXQueryTask(type: com.marklogic.gradle.task.ServerEvalTask) {
       xquery = "my XQuery code here"
     }
 
-You can use Gradle variables to populate xccUrl - e.g. "${mlUsername}:${mlPassword}@${mlHost}:8000/some-database". 
+    task myJavascriptTask(type: com.marklogic.gradle.task.ServerEvalTask) {
+      javascript = "my JS code here"
+    }
