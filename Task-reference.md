@@ -118,6 +118,7 @@ See the [MarkLogic docs]((https://docs.marklogic.com/guide/entity-services) for 
 - mlDeleteForestReplicas
 - mlDeployCustomForests
 - mlDeployForestReplicas
+- mlPrintForestPlan
 
 See [[Creating forests]] for more information too.
 
