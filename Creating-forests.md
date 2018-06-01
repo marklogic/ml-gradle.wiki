@@ -32,3 +32,54 @@ New in 3.7.0 - you can use the mlPrintForestPlan task to see what forests and re
     gradle -Pdatabase=my-database mlPrintForestPlan
 
 This task will use all of the above configuration properties to determine what forests and replicas will be created when you run "mlDeploy" (or via a combination of "mlDeployDatabases" and "mlConfigureForestReplicas"). 
+
+As an example, let's say you're connecting to a 3-host cluster (with host names of host1, host2, and host3), and you want to preview forests for a not-yet-created content database named "example-content". Since mlContentForestsPerHost defaults to 3, running the above task will print out 9 forests, each looking like this:
+
+    {
+      "forest-name" : "example-content-1",
+      "host" : "host1",
+      "database" : "example-content"
+    }
+
+Now let's add some replicas to the database - we'll add the following in gradle.properties:
+
+    mlDatabaseNamesAndReplicaCounts=example-content,2
+
+Running the task again will still print out 9 primary forests, and each will now have 2 replicas:
+
+    {
+      "forest-name" : "example-content-1",
+      "host" : "host1",
+      "database" : "example-content",
+      "forest-replica" : [ {
+        "host" : "host2",
+        "replica-name" : "example-content-1-replica-1"
+      }, {
+        "host" : "host3",
+        "replica-name" : "example-content-1-replica-2"
+      } ]
+    }
+
+Version 3.7.0 lets us specify multiple data directories per host - let's try that out by adding this to gradle.properties:
+
+    mlDatabaseDataDirectories=example-content,/path1|/path2
+
+Running mlPrintForestPlan now returns 18 forests, and ml-gradle will try to balance replicas across the different data directories as well:
+
+    {
+      "forest-name" : "example-content-1",
+      "host" : "host1",
+      "database" : "example-content",
+      "data-directory" : "/path1",
+      "forest-replica" : [ {
+        "host" : "host2",
+        "replica-name" : "example-content-1-replica-1",
+        "data-directory" : "/path2"
+      }, {
+        "host" : "host3",
+        "replica-name" : "example-content-1-replica-2",
+        "data-directory" : "/path1"
+      } ]
+    }
+
+If you're interested in reusing the code for calculating forests, just check out the source of the PrintForestPlanTask. 
