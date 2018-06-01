@@ -1,3 +1,9 @@
+This page covers the following topics:
+
+- The two approaches for creating forests - either via properties or via payloads
+- Previewing the forests that will be created
+- Customizing the naming of forests when using the property-driven approach
+
 ml-gradle provides two primary ways for creating forests and replicas:
 
 1. A "payload-driven" way, where you create the exact payloads for all of the primary forests and replica forests you want for a particular database. Tedious, but effective. 
@@ -83,3 +89,27 @@ Running mlPrintForestPlan now returns 18 forests, and ml-gradle will try to bala
     }
 
 If you're interested in reusing the code for calculating forests, just check out the source of the PrintForestPlanTask. 
+
+## Customizing forest names
+
+Starting in version 3.7.0, you can customize how forests are named when using the property-driven approach. Forests are created using the [ml-app-deployer library](https://github.com/marklogic-community/ml-app-deployer), and that library uses an instance of the [ForestNamingStrategy](https://github.com/marklogic-community/ml-app-deployer/blob/dev/src/main/java/com/marklogic/appdeployer/command/forests/ForestNamingStrategy.java) interface to name primary forests and replica forests. 
+
+To use your own instance of ForestNamingStrategy, you can do a little surgery in your build.gradle file:
+
+    import com.marklogic.appdeployer.AppConfig;
+    import com.marklogic.appdeployer.command.forests.ForestNamingStrategy;
+    
+    class MyNamingStrategy implements ForestNamingStrategy {
+    
+      String getForestName(String databaseName, int forestNumber, AppConfig appConfig) {
+          return "my-forest-" + databaseName + "-" + forestNumber
+      }
+
+      String getReplicaName(String databaseName, String forestName, int forestReplicaNumber, AppConfig appConfig) {
+        return "my-replica-" + forestName + "-" + forestReplicaNumber
+      }
+    }
+    
+    ext {
+      mlAppConfig.forestNamingStrategies.put("example-content", new MyNamingStrategy())
+    }
