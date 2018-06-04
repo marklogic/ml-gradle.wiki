@@ -7,7 +7,7 @@ To learn more about ml-gradle, choose from one of the links below, or browse the
 - [[Resource reference]] - list of all resources supported by ml-gradle
 - [[Task reference]] - list of all tasks supported by ml-gradle
 
-*Getting an error with ml-gradle?* Please see the new [[Debugging guide]]. 
+**Getting an error with ml-gradle?** Please see the new [[Debugging guide]]. 
 
 Looking to migrate a Roxy project to ml-gradle? Please see [the migration guide](https://github.com/marklogic-community/ml-gradle/wiki/Migrating-a-Roxy-project-to-ml-gradle). 
 
