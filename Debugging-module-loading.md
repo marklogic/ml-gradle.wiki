@@ -1,4 +1,6 @@
-Under the hood, ml-gradle uses the MarkLogic Client API to connect to a MarkLogic REST API server and load modules. So when you run into errors with loading modules, it's often helpful to run a quick test that uses the Client API to confirm that you can connect to your REST API server outside the scope of ml-gradle. 
+Under the hood, ml-gradle uses the [MarkLogic Java Client](https://developer.marklogic.com/products/java) to connect to a MarkLogic REST API server and load modules. So when you run into errors with loading modules, it's often helpful to run a quick test that uses the Java Client to confirm that you can connect to your REST API server outside the scope of ml-gradle. 
+
+## Debugging module loading without involving ml-gradle 
 
 Here's a task that you can customize and run for loading modules via port 8000 (this includes all "asset" modules - i.e. not REST API services, transforms, or options, which must be loaded via your application-specific REST API server):
 
@@ -22,10 +24,27 @@ Here's a task that you can customize and run for loading modules via port 8000 (
 	    }
     }
 
-You can use this as a starting point for any sort of debugging test, such as for loading a service or transform. Just check out the [MarkLogic Client API docs](https://docs.marklogic.com/javadoc/client/index.html) to see what calls need to be made. 
+You can use this as a starting point for any sort of debugging test, such as for loading a service or transform. Just check out the [Java Client javadocs](https://docs.marklogic.com/javadoc/client/index.html) to see what calls need to be made. 
 
-## Checking things are in the right place
-First, understand that your code is expected to be found in certain directories, laid out in [[How modules are loaded]].
+## Verifying that modules are in the right directories
+
+See [[How modules are loaded]] to ensure that you have your modules in the directories that ml-gradle expects. 
+
+## Understanding errors from the Java Client
+
+The Java Client can throw an error based on a variety of conditions. Below are some common error messages to see and what might be causing them.
+
+**Invalid username/password** - if the Java Client fails to connect to MarkLogic, you'll see an error like this:
+
+    Error occurred while loading REST modules: Local message: /config/query write failed: Unauthorized. Server Message: Unauthorized
+
+To debug this, see [[Configuring security]] to understand what username/password properties are used for loading modules. 
+
+**Resource not found** - sometimes, the Java Client may connect to a MarkLogic app server that isn't a valid REST app server (i.e. it's not using the REST API rewriter). And you'll get an error like this:
+
+    Caused by: com.marklogic.client.ResourceNotFoundException: Local message: /config/query not found for write. Server Message: Request failed. Error body not received from server
+
+To debug this, check the value of the "mlRestPort" property that's logged when using Gradle info-level logging (-i or --info on the command line). This tells you what application-specific REST server ml-gradle is trying to connect to. You can try using the script near the top of this page to debug the connection and loading of the REST module as well. 
 
 ## Configuring SSL
 
