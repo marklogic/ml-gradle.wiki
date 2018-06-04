@@ -13,13 +13,5 @@ With info-level logging enabled, ml-gradle will log a number of useful things:
 
 mlDeploy, along with resource-specific tasks such as mlDeployUsers or mlDeployDatabases, run a series of commands, with generally one command per resource type. The logging for each command shows what directory the command looks along with each file that it processes. In the case of a malformed resource file, info-level logging should allow you to easily identify which file was unable to be processed.
 
-Here's an example of the logging for a command - in this case, the command for deploying users:
+## Debugging module loading
 
-    Executing command [com.marklogic.appdeployer.command.security.DeployUsersCommand] with sort order [30]
-    Processing files in directory: /tmp/ml-config/security/users
-    Processing file: /tmp/ml-config/security/users/example-user.xml
-    Sending XML GET request as user with admin role 'admin' to path: /manage/v2/users
-    Found user with name of example-user, so updating at path /manage/v2/users/example-user/properties
-    Sending XML PUT request as user with admin role 'admin' to path: /manage/v2/users/example-user/properties
-    Updated user at /manage/v2/users/example-user/properties
-    Finished executing command [com.marklogic.appdeployer.command.security.DeployUsersCommand]
