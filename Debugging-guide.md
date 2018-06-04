@@ -57,3 +57,52 @@ If your deployment fails, you'll want to know if it's because of an error with d
     > Error occurred while loading REST modules: Local message: /config/query write failed: Bad Request. Server Message: RESTAPI-INVALIDCONTENT: (err:FOER0000) Invalid content: Unexpected Payload...
 
 For more information, please see [[Debugging module loading]]. 
+
+## Debugging connection issues
+
+If you get an error pertaining to a connection issue while loading modules, please see [[Debugging module loading]] instead, which provides some help on debugging the connection.
+
+Ignoring module loading, any connection issue would be to the Manage API port, which is 8002 by default. 
+
+To figure out what's going wrong, you'll of course want to start with info-level logging first. Then look at the list of properties that are printed when the task runs, e.g.
+
+    Initializing ml-gradle
+    Admin interface host: localhost
+    Admin interface username: admin
+    App name: example
+    App host: localhost
+    App REST port: 8123
+    REST admin username: admin
+    App Services username: admin
+    Manage host: localhost
+    Manage username: admin
+    Manage user with security role: admin
+
+The above properties are based on a gradle.properties file containing the following:
+
+    mlHost=localhost
+    mlAppName=example
+    mlRestPort=8123
+    mlUsername=admin
+    mlPassword=(some password)
+
+See [[Configuring security]] for more information about the different users that can be configured to talk to MarkLogic. 
+
+Info-level logging should also show you what the actual problem is. For example, if we're using the wrong password for the admin user, we'll get logging like this:
+
+    gradle -i mlDeploy
+    ... omitting some Gradle logging ...
+    Executing command [com.marklogic.appdeployer.command.databases.DeployContentDatabasesCommand] with sort order [120]
+    Merging JSON files at locations: [src/main/ml-config/databases/content-database.json]
+    Checking for existence of resource: example-content
+    Sending XML GET request as user 'admin' to path: /manage/v2/databases
+    Logging HTTP response body to assist with debugging: {"errorResponse":   {"statusCode":401,
+       "status":"Unauthorized",
+       "message":"401 Unauthorized"
+      }
+    }
+    ... omitting more Gradle logging ...
+    Execution failed for task ':mlDeploy'.
+    > 401 Unauthorized
+
+The command logging shows what user is being used to connect, and the host and port were logged at the start of the task. The 401 tells us that our user isn't authorized, which is a good hint to check the username/password properties. 
