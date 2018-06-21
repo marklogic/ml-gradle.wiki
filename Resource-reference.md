@@ -112,6 +112,8 @@ Schemas are not a Manage API resource, but rather documents loaded via a MarkLog
 - [API Docs](http://docs.marklogic.com/REST/POST/manage/v2/certificate-templates/[id-or-name])
 - Path = ./security/certificate-templates/host-certificates/(name of certificate template)
 
+Each directory under host-certificates must match the name of an already-deployed certificate template. The directory must then have two files in it - a public certificate file ending in ".crt", and a private key file ending in ".key". For an example, [see this example in ml-app-deployer](https://github.com/marklogic-community/ml-app-deployer/tree/master/src/test/resources/sample-app/host-certificates/security/certificate-templates). 
+
 ## Security - External Security
 
 This resource type is supported on ML8 but not yet ML9. 
