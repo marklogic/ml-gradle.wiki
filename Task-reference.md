@@ -98,6 +98,8 @@ The "mlNew*" tasks (except for mlNewProject, which was added in version 2.7.0) w
 - mlNewUser
 - mlScaffold
 
+In addition, you can create custom tasks using [com.marklogic.gradle.task.client.CallResourceTask](https://github.com/marklogic-community/ml-gradle/blob/master/src/main/groovy/com/marklogic/gradle/task/client/CallResourceTask.groovy) that simplify calling custom REST services. 
+
 ## Entity Services
 
 See the [MarkLogic docs]((https://docs.marklogic.com/guide/entity-services) for more information on Entity Services.
