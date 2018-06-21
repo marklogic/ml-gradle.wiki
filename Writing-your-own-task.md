@@ -21,6 +21,17 @@ If you need to talk to the REST API port associated with your application, you c
       }
     }
 
+New in 3.8.0 - if you're looking to call a custom REST service - e.g. something of the /v1/resources/(name of resource) variety - you can use CallResourceTask:
+
+    task callMyService(type: com.marklogic.gradle.task.client.CallResourceTask) {
+      resourceName = "changeme" // The name of the resource
+      method = "GET" // or PUT, POST, or DELETE
+      params = [:] // Create a Groovy map here of any parameters you wish to pass in
+      mimeType = "application/json" // This is the default value, override as needed
+      body = '{"hello":"world"}' // For a PUT or POST, the request body to send
+      outputFilePath = "build/output.txt" // If the call returns a response, can write it to a file instead of to stdout
+    }
+
 You can also write a task with custom XQuery or JavaScript code by extending ServerEvalTask, which uses the DatabaseClient returned by newClient():
 
     task myXQueryTask(type: com.marklogic.gradle.task.ServerEvalTask) {
