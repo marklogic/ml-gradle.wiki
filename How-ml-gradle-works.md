@@ -1,4 +1,4 @@
-From a high level, here's how ml-gradle works:
+The primary set of tasks within ml-gradle are related to deploying an application to MarkLogic. The main task is "mlDeploy", and there are many resource-specific deployment tasks as well, such as "mlDeployDatabases" and "mlDeployUsers". Here's how those tasks work:
 
 1. ml-gradle is a Gradle plugin, so when you apply it in your Gradle file - e.g. "apply plugin: 'ml-gradle'" - Gradle looks for a plugin class to execute.
 1. The ml-gradle plugin class is [MarkLogicPlugin](https://github.com/marklogic-community/ml-gradle/blob/master/src/main/groovy/com/marklogic/gradle/MarkLogicPlugin.groovy), which we'll refer to as "MLP".
@@ -7,4 +7,4 @@ From a high level, here's how ml-gradle works:
 1. MLP also applies all the properties in gradle.properties - see [Configuring ml-gradle](https://github.com/marklogic-community/ml-gradle/wiki/Configuring-ml-gradle) for more info on this. When you run gradle with the "-i" or "--info" parameter, you'll see all the properties that are applied.
 1. Once Gradle has finished executing MLP, all the ml-app-deployer objects and tasks are ready for use. 
 
-A huge benefit of Gradle is that you can write any Groovy code you want in build.gradle, so you can make ml-gradle do just about anything you want to do - see the [[FAQ|Home]] in this project for more info on extending ml-gradle. 
+A key point to understand though is that when an "mlDeploy*" task is run, it's run one or more ml-app-deployer Command objects, with each Command object being associated with a particular resource. The mlDeploy task doesn't depend on a bunch of other mlDeploy* tasks - it instead relies on ml-app-deployer to know in what order to run all of the commands. This allows that ordering logic to be reused in contexts outside of Gradle. 
