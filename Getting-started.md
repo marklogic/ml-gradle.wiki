@@ -62,6 +62,10 @@ You can check out your new REST API server by going to http://localhost:8003 .
 
 All of these resources were created via the [MarkLogic Management API](http://docs.marklogic.com/REST/management). We'll soon see how to customize these resources and create anything else we'd like to create.
 
+If you don't want ml-gradle to create a REST API server by default (which also includes creating a content database and a modules database), just set the following property in gradle.properties:
+
+    mlNoRestServer=true
+
 ### Running a deploy with logging
 
 One issue with what we did above though is that we have little insight into how ml-gradle talks to the Management API. To solve that, we can turn on [info-level logging](https://docs.gradle.org/3.4.1/userguide/logging.html) when we run a Gradle task:
