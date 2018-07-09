@@ -160,6 +160,10 @@ These work on MarkLogic 8, but a bug is still open to fix them on MarkLogic 9.
 - mlExportWorkspaces
 - mlImportWorkspaces
 
+## REST APIs
+
+- mlDeployRestApis - New in 3.8.1; deploys REST API instances defined by a configuration file ("rest-api.json" in the root of a configuration directory, so src/main/ml-config/rest-api.json by default) or via the properties mlRestPort and mlTestRestPort
+
 ## Schemas
 
 Tasks: 
