@@ -66,6 +66,7 @@ ml-gradle creates forests when it deploys a database. See [[Creating forests]] f
 - [API Docs](http://docs.marklogic.com/REST/management/mimetypes)
 - Path = ./mimetypes
 - [Example file](https://github.com/marklogic-community/ml-app-deployer/tree/master/src/test/resources/sample-app/src/main/ml-config/mimetypes)
+- [More information in ml-app-deployer](https://github.com/marklogic-community/ml-app-deployer/wiki/Mimetypes)
 
 ## Modules
 
