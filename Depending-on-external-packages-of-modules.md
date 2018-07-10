@@ -1,37 +1,56 @@
-Often, you need to re-use a code library in a project. Such code can be hosted in an artifact repository like JCenter, and then included with a simple "dependency" entry in build.gradle.
+ml-gradle provides a simple, Maven-repository-based mechanism for depending on external packages of reusable MarkLogic modules. This allows you to reuse modules without adding them to your own version control system, thus treating them as true thirdparty dependencies. 
 
-A package of re-usable code and configuration can be referenced in build.gradle as
+This mechanism works for any module too - JavaScript, XQuery, REST extensions - anything you would normally load into a modules database can be loaded via this mechanism as well. 
 
-    dependencies {
-      mlRestApi "com.marklogic:sample:1.0"
+As an example of how to use this, we'll refer to the the [ml-unit-test modules package](https://github.com/marklogic-community/ml-unit-test/blob/master/ml-unit-test-modules/build.gradle). That Gradle file is also an example of how to create a package of reusable modules that can be published to any Maven repository and then depended on via the mechanism described below. 
+
+## Declaring a dependency on an external package
+
+In our example, we'll have a project (such as the [unit testing example project](https://github.com/marklogic-community/ml-gradle/tree/master/examples/unit-test-project)) that wants to reuse the ml-unit-test package of modules. With ml-gradle, all we need to do is add this to our build.gradle file:
+
+    repositories { jcenter() } // you may already have this in your Gradle file
+    
+    dependencies { // If you already have a dependencies block, just add the line below to it
+      mlRestApi "com.marklogic:ml-unit-test-modules:0.11.1"
     }
 
-Once that dependency is added, when you run certain operations (notably mldeploy) the mlPrepareRestApiDependencies task will be run so that the downloaded code is placed on your mlModulesPath where it can then be loaded into MarkLogic.
+That "mlRestApi" configuration is created when the ml-gradle plugin is applied. It allows you to register zero to many dependencies on external packages of MarkLogic modules, such as ml-unit-test-modules. 
 
-### mlPrepareRestApiDependencies
-This is a key sub-task, which will download the code based on the dependency, un-zip it, and place the various un-zipped directories on disk, and modify your mlModulesPath to include those when modules are loaded via mlLoadModules.
+The ml-gradle "mlPrepareRestApiDependencies" task will then look for mlRestApi dependencies. For each one that it finds, it unzips the package (which Gradle downloads for us automatically) to "build/mlRestApi/(name of module)" (assuming "build" as the default Gradle build directory). Thus, if you were to run this task with the above dependency, you'll now have a "build/mlRestApi/ml-unit-test-modules/ml-modules" directory containing all of the ml-unit-test modules. 
 
-Typically, this is run automatically by the gradle dependency mechanism, such that it occurs before mlLoadModules. The overall effect is for certain packaged code to show up in the right place in your modules database, with you only having to specify the dependency in build.gradle.
+## Loading external modules 
 
-The name of this sub-task suggests it is only for REST Extensions, because historically, it was added to support REST Extensions. However, code other than REST extensions can be used from an artifact repository using this mechanism.
+Now that we have a dependency on an external package, we want to load those modules into our modules database, in addition to our own application modules (we'll assume those are under the default directory of src/main/ml-modules). 
 
-You typically won't run mlPrepareRestApiDependencies directly (though you're free to do so; it doesn't actually install anything to MarkLogic, it just downloads and prepares the dependencies for installation). 
+It's rare that you'll run the aforementioned "mlPrepareRestApiDependencies" task directly though. It's run automatically via mlDeploy, mlLoadModules, and mlReloadModules. Note that mlWatch does not depend on it - but see below for how to integrate external packages with mlWatch.
 
-Note that if you don't have any mlRestApi dependencies declared, mlPrepareRestApiDependencies won't do anything.
+Thus, if we do a simple deployment using our example:
 
-## Use
+    gradle mlDeploy
 
-This mechanism is very handy when you have dependencies on packages that contain JavaScript code, XQuery code, REST Extensions or other items which are intended to be re-used, and installed as a package.
+Then ml-gradle will load all of the ml-unit-test modules into the application's modules database.
 
-One thing to be aware of - since mlLoadModules expects to find directories to configure in the "modulePaths" list property of "mlAppConfig", mlPrepareRestApiDependencies will add directories to that list - effectively instructing mlLoadModules to look in more places and find your packaged artifacts. 
+The reason that these modules are loaded is because when mlPrepareRestApiDependencies runs, it adds each "build/mlRestApi/(name of package)/ml-modules" directory to the list of module paths that modules are loaded from. In addition, ml-gradle will load modules from these directories first, so that if your application modules - specifically REST API modules like services - import these library modules in these directory, those import statements will succeed. 
 
-## Configuration
-Here's a sample of an mlRestApi dependency:
+## Integrating with mlWatch
 
-    dependencies {
-      mlRestApi "com.marklogic:sample:1.0"
-    }
+The mlWatch task is very handy for automatically loading your application modules as you develop. Sometimes though, you may want to modify the code in an external package to see what effect it'll have - perhaps in preparation for submitting a pull request to the owner of the package of modules. 
 
-The "prepared" depedencies will be unzipped under "build/mlRestApi" in your project directory. 
+There are two ways to make mlWatch load the external modules. First, we can make mlWatch depend on mlPrepareRestApiDependencies so that the list of module paths that mlWatch reads from includes those under "build/mlRestApi/":
 
-For an example of how to publish a package containing MarkLogic modules, see the [build.gradle file in the ml-unit-test project](https://github.com/marklogic-community/ml-unit-test). 
+    mlWatch.dependsOn mlPrepareRestApiDependencies
+
+Note if you take this approach, ml-gradle will overwrite any changes you've made already to files under "build/mlRestApi" by unzipping each external package again.
+
+Alternatively, you can modify mlModulePaths to explicitly add each directory - be sure to include your own application modules!
+
+    mlModulePaths=build/mlRestApi/ml-unit-test-modules/ml-modules,src/main/ml-modules
+
+This approach is useful to ensure that ml-gradle doesn't overwrite any changes you've made under build/mlRestApi, as the mlPrepareRestApiDependencies task won't be run. 
+
+## Why the name mlRestApi?
+
+This name was chosen because the modules are loaded via a MarkLogic REST API instance - whether it's the out-of-the-box REST API server on port 8000, or - in the case of REST API extensions - your own REST API instance. 
+
+In hindsight, something like "mlModules" or "mlExternalModules" may have been better. A future release may support a name like this, with mlRestApi being deprecated but still supported. 
+
