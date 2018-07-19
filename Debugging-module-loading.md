@@ -30,6 +30,18 @@ You can use this as a starting point for any sort of debugging test, such as for
 
 See [[How modules are loaded]] to ensure that you have your modules in the directories that ml-gradle expects. 
 
+## Module loading taking a long time?
+
+Some projects have reported that when there are hundreds of non-REST modules to load or more (i.e. those under src/main/ml-config/root or src/main/ml-config/ext), the single call (defaults to port 8000) that loads the modules can take widely different amounts of time on different machines - i.e. a few seconds on one machine, a few minutes on another machine. 
+
+As of ml-gradle 3.8.2, you can do a little build.gradle surgery to configure the batch size that ml-gradle uses when loading non-REST modules. By default, ml-gradle loads them all in one request, as that's generally the fastest way to load them (particularly since it's rare to have more than hundreds of modules). You can put the following into build.gradle to specify a batch size to control how many modules are loaded at a time:
+
+    ext {
+      def loadModulesCommand = mlAppDeployer.getCommand("LoadModulesCommand")
+      loadModulesCommand.initializeDefaultModulesLoader(mlCommandContext)
+      loadModulesCommand.modulesLoader.assetFileLoader.batchSize = 10
+    }
+
 ## Understanding errors from the Java Client
 
 The Java Client can throw an error based on a variety of conditions. Below are some common error messages to see and what might be causing them.
