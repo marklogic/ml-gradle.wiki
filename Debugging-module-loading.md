@@ -34,7 +34,13 @@ See [[How modules are loaded]] to ensure that you have your modules in the direc
 
 Some projects have reported that when there are hundreds of non-REST modules to load or more (i.e. those under src/main/ml-config/root or src/main/ml-config/ext), the single call (defaults to port 8000) that loads the modules can take significantly different amounts of time on different machines - i.e. a few seconds on one machine, a few minutes on another machine. 
 
-As of ml-gradle 3.8.2, you can do a little build.gradle surgery to configure the batch size that ml-gradle uses when loading non-REST modules (a future version of ml-gradle will provide a property to make this easier to do). By default, ml-gradle loads them all in one request, as that's generally the fastest way to load them (particularly since it's rare to have more than hundreds of modules). You can put the following into build.gradle to specify a batch size to control how many modules are loaded at a time:
+As of ml-gradle 3.4.0, you can set the following property (e.g. in gradle.properties) to control how many modules are loaded in a single call to MarkLogic:
+
+    mlModulesLoaderBatchSize=100
+
+This property has no value by default, which means all non-REST modules are loaded in a single call. 
+
+Prior to ml-gradle 3.4.0 (but not before ml-gradle 3.0.0), you can do some build.gradle surgery to configure the batch size that ml-gradle uses when loading non-REST module. You can put the following into build.gradle to specify a batch size to control how many modules are loaded at a time:
 
     ext {
       def loadModulesCommand = mlAppDeployer.getCommand("LoadModulesCommand")
