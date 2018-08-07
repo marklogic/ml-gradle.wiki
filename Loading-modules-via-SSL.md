@@ -16,7 +16,7 @@ Instead of using mlSimpleSsl, you can always configure your own SSLContext and S
 
       mlAppConfig.restSslContext = mySSLContext
       mlAppConfig.restSslHostnameVerifier = mySSLHostnameVerifier
-      mlAppConfig.restTrustManager = myTrustManager // Only supported starting in ml-gradle 3.8.4
+      mlAppConfig.restTrustManager = myTrustManager // Only supported starting in ml-gradle 3.8.3
     }
 
 Note that SSLHostnameVerifier is a [MarkLogic Java Client class](http://docs.marklogic.com/javadoc/client/com/marklogic/client/DatabaseClientFactory.SSLHostnameVerifier.html). It includes a few built-in implementations that may suffice for you. 
@@ -26,5 +26,5 @@ As of version 3.0.0, you can also manually configure the SSL components for a co
     ext {
       mlAppConfig.appServicesSslContext = mySSLContext
       mlAppConfig.appServicesSslHostnameVerifier = mlSSLHostnameVerifier
-      mlAppConfig.appServicesTrustManager = myTrustManager // Only supported starting in ml-gradle 3.8.4
+      mlAppConfig.appServicesTrustManager = myTrustManager // Only supported starting in ml-gradle 3.8.3
     }
