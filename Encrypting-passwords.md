@@ -6,6 +6,14 @@ Instead of storing these passwords in plaintext in gradle.properties though, you
 
 Typically in a Gradle project, you define properties in gradle.properties. But with the credentials plugin, you need to populate your properties in a Gradle "ext" block via the "credentials" object that's added by the credentials plugin. The one trick with ml-gradle is that when the ml-gradle plugin is applied (and before any "ext" blocks are processed), ml-gradle has already created connections to the Admin and Manage app servers. So in addition to populating password properties, we also need to re-initialize those connections.
 
+First, let's assume that the value that would normally be assigned to "mlPassword" is instead being managed via the credentials plugin under the key "myPassword":
+
+    gradle addCredentials --key myPassword --value somePassword
+
+Next, remove "mlPassword" from any gradle*.properties files, as you no longer want it set in plaintext. 
+
+Then, add the following block to your build.gradle file:
+
     ext {
       // Configure properties based on encrypted credentials
       mlPassword = credentials.myPassword
@@ -18,4 +26,6 @@ Typically in a Gradle project, you define properties in gradle.properties. But w
       mlAdminManager.adminConfig = mlAdminConfig
     }
 
-    
+Now, when any Gradle task is run, the ml-gradle password properties will be set based on values in the credentials plugin, and the connections to the Admin and Manage servers will be created using these passwords. 
+
+Note that if you have different values for other password properties - like mlRestAdminPassword and mlAppServicesPassword - you'll need to populate those in the "ext" block above too. 
