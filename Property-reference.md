@@ -22,7 +22,7 @@ These properties are used by a variety of tasks and commands.
 
 These properties are used for connecting to the Manage app server that by default is on port 8002.
 
-See [[Configuring security]] for more information on how mlManageUsername and mlSecurityUsername are utilized. 
+See [[Configuring security]] for more information on how mlManageUsername and mlSecurityUsername are utilized. And see [[Connecting to the Manage API]] for more information on how to control this connection. 
 
 | Property  | Description |
 | --- | --- |
