@@ -16,16 +16,15 @@ Then, add the following block to your build.gradle file:
 
     ext {
       // Configure properties based on encrypted credentials
-      mlPassword = credentials.myPassword
       mlManageConfig.password = credentials.myPassword
       mlManageConfig.securityPassword = credentials.myPassword // only needed if setting mlSecurityUsername
       mlAdminConfig.password = credentials.myPassword
+      mlAppConfig.restAdminPassword = credentials.myPassword
+      mlAppConfig.appServicesPassword = credentials.myPassword
 
       // Re-initialize the connections to the Admin and Manage servers
       mlManageClient.manageConfig = mlManageConfig
       mlAdminManager.adminConfig = mlAdminConfig
     }
 
-Now, when any Gradle task is run, the ml-gradle password properties will be set based on values in the credentials plugin, and the connections to the Admin and Manage servers will be created using these passwords. 
-
-Note that if you have different values for other password properties - like mlRestAdminPassword and mlAppServicesPassword - you'll need to populate those in the "ext" block above too. 
+Now, when any Gradle task is run, the ml-gradle password properties (stored in the mlManageConfig, mlAdminConfig, and mlAppConfig objects that are referenced above) will be set based on values in the credentials plugin, and the connections to the Admin and Manage servers will be created using these passwords. 
