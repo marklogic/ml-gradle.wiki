@@ -46,6 +46,7 @@ Note that some resources can be defined in directories under "./databases/(name 
 - [API Docs](http://docs.marklogic.com/REST/management/flexible-replication)
 - Path = ./flexrep, and ./database/(name of database)/flexrep
 - [Example project](https://github.com/marklogic-community/ml-gradle/tree/master/examples/flexrep-project)
+- New in 3.9.0 - flexrep/pulls is now supported for deploying pull configurations
 
 ## Forests
 
