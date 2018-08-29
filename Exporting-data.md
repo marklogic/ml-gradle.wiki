@@ -30,6 +30,14 @@ You can also specify content to be written to the beginning and end of the file:
 
     gradle mlExportToFile -PwhereCollections=example -PfileHeader="<results>" -PfileFooter="</results>"
 
+### Exporting JSON documents to a file
+
+In version 3.9.0 of ml-gradle, you can write JSON documents to a valid JSON array by using the new "omitLastRecordSuffix" property:
+
+    gradle mlExportToFile -PwhereCollections=some-json-documents -PfileHeader="[" -PfileFooter="]" -PrecordSuffix="," -PomitLastRecordSuffix=true
+
+This will result in a comma being written after every JSON document except for the last one, thus resulting in a valid JSON array. 
+
 ### Exporting data to CSV
 
 With mlExportToFile, you can reference a [REST API transform](http://docs.marklogic.com/guide/rest-dev/transforms), which enables exporting data to CSV - i.e. write a transform that converts a document to the exact CSV that you want (and of course you can [load that transform with ml-gradle](https://github.com/marklogic-community/ml-gradle/wiki/How-modules-are-loaded)):
