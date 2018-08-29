@@ -168,7 +168,8 @@ These work on MarkLogic 8, but a bug is still open to fix them on MarkLogic 9.
 
 Tasks: 
 
-- mlClearSchemasDatabase = list in the Database group above, but relevant to Schemas too
+- mlClearSchemasDatabase = list in the Database group above, but relevant to Schemas too. This clears the entire schemas database - you may want to use mlDeleteUserSchemas instead.
+- mlDeleteUserSchemas - new in 3.9.0; this deletes documents in the schemas database that are not created via the deployment of resources such as temporal collections and view schemas. Specifically, documents in the collections http://marklogic.com/xdmp/temporal/axis, http://marklogic.com/xdmp/temporal/collection, and http://marklogic.com/xdmp/view are not deleted. This behavior can be customized by modifying the "query" property of this task if necessary.
 - mlLoadSchemas
 - mlReloadSchemas
 
