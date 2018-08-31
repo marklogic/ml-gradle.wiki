@@ -30,6 +30,12 @@ You can use this as a starting point for any sort of debugging test, such as for
 
 See [[How modules are loaded]] to ensure that you have your modules in the directories that ml-gradle expects. 
 
+## Modules getting corrupted? 
+
+If you have binary files that are loaded into your modules but are corrupted, odds are it's because ml-gradle doesn't realize they're binary files and is trying to replace string tokens in them with Gradle property values. ml-gradle is aware of a few dozen common binary extensions - to add your own (such as xlsm and xlsx for Excel files), just set this property (can find more info in the [[Property Reference]]):
+
+    mlAdditionalBinaryExtensions=xlsm,xlsx
+
 ## Module loading taking a long time?
 
 Some projects have reported that when there are hundreds of non-REST modules to load or more (i.e. those under src/main/ml-config/root or src/main/ml-config/ext), the single call (defaults to port 8000) that loads the modules can take significantly different amounts of time on different machines - i.e. a few seconds on one machine, a few minutes on another machine. 
