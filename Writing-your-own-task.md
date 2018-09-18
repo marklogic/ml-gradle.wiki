@@ -10,6 +10,10 @@ The [sample-project Gradle file](https://github.com/marklogic-community/ml-gradl
         }
     }
 
+If your task is performing some action that you'd like to be part of a deployment, you can add it to the end of a deployment via the following in your build.gradle file:
+
+    mlPostDeploy.dependsOn myCustomTask
+
 ## Custom tasks that talk to the Client REST API
 
 If you need to talk to the REST API port associated with your application, you can extend MarkLogicTask and get an instance of a MarkLogic DatabaseClient:
