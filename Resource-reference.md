@@ -178,5 +178,5 @@ Note that [TDE](https://docs.marklogic.com/guide/app-dev/TDE) in ML9 is an alter
 ## Triggers
 
 - [API Docs](http://docs.marklogic.com/REST/management/alerting)
-- Path = ./triggers
+- Path = ./triggers, and (as of 3.6.2) ./databases/(name of triggers database)/triggers
 - [Example project](https://github.com/marklogic-community/ml-gradle/tree/master/examples/triggers-project)
