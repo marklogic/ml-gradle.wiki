@@ -33,7 +33,7 @@ ml-gradle provides a number of features for loading modules, and there are a num
 
 ml-gradle easily integrates with other Java-based MarkLogic tools, as described by the following pages:
 
-- [[Content Pump and Gradle]] (Content Pump = MLCP)
+- [[MarkLogic Content Pump (mlcp) and Gradle]]
 - [[Corb and Gradle]]
 - [[Data Movement API|DMSDK Tasks]]
 
