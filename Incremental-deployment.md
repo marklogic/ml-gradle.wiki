@@ -8,7 +8,7 @@ With this property set, ml-gradle will only deploy a resource from a resource fi
 
 ## Example
 
-Let's say you have an ./ml-config/security/users directory with 2 user files - user1.json and user2.json. Given mlIncremental is set to true, when you run "gradle -i mlDeployUsers" for the first time, the user resources will both be deployed and the time at which each file was processed will be stored in the aforementioned properties file. 
+Let's say you have an ./ml-config/security/users directory with 2 user files - user1.json and user2.json. Given mlIncremental is set to true, when you run "gradle -i mlDeployUsers" for the first time, the user resources will both be deployed and the time at which each file was processed will be stored in the aforementioned timestamps properties file. 
 
 The next time you run "gradle -i mlDeployUsers", you'll see logging like this (need the "-i" flag for info-level logging):
 
@@ -20,7 +20,13 @@ No call will be made to the Manage API, and thus the task will finish very quick
 
 ## Deleting the resource timestamps file
 
+The following tasks will automatically delete the resource timestamps file to ensure that every resource file is processed:
 
+- mlDeploy
+- mlRedeploy
+- mlUndeploy
+
+In addition, you can run the "mlDeleteResourceTimestampsFile" task at any time to delete the timestamps file. 
 
 ## Supported resource types
 
