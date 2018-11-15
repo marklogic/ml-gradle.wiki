@@ -93,6 +93,18 @@ In addition, if you'd like some basic logging generated for each batch of URIs t
 
     gradle -PlogBatches=true ...
 
+## Specifying a database
+
+By default, each Data Movement task will connect to ML using the value of mlRestPort. This of course means that the database that the task reads from / writes to will be the content database associated with the app server listening on the value of mlRestPort.
+
+To specify a different database, use the "database" property:
+
+    gradle -Pdatabase=some-other-database ...
+
+ml-gradle will then connect to this database via the mlAppServicesPort, which defaults to 8000. 
+
+A future version of ml-gradle (greater than 3.10.0) will allow for providing a custom DatabaseClient for each task so that any connection is possible. 
+
 ## Writing your own tasks that use DMSDK
 
 Starting in version 3.3.0, the easiest way to write your own task is to extend DataMovementTask and reuse one of the [Job classes in marklogic-data-movement-components](https://github.com/marklogic-community/marklogic-data-movement-components/tree/master/src/main/java/com/marklogic/client/ext/datamovement/job) (note that project was created based off of code that used to exist in ml-javaclient-util - the code is the same, packages and class names didn't change). 
