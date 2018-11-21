@@ -1,7 +1,9 @@
-In version 3.0.0, you can setup a simple SSL context while connecting to the Manage and/or Admin app servers by setting the appropriate properties below to true:
+In version 3.0.0, you can setup a simple SSL context while connecting to the Manage and/or Admin app servers by setting the appropriate properties:
 
-- mlManageSimpleSsl 
-- mlAdminSimpleSsl
+    mlManageSimpleSsl=true
+    mlManageScheme=https
+    mlAdminSimpleSsl=true
+    mlAdminScheme=https
 
 Under the hood, this uses the SSLContextBuilder class in HttpClient to construct an SSLContext that trusts every request. That SSLContext is then used by the RestTemplate object that is used to connect to either the Manage or Admin app server.
 
