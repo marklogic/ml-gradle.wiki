@@ -11,7 +11,7 @@ In our example, we'll have a project (such as the [unit testing example project]
     repositories { jcenter() } // you may already have this in your Gradle file
     
     dependencies { // If you already have a dependencies block, just add the line below to it
-      mlRestApi "com.marklogic:ml-unit-test-modules:0.11.1"
+      mlRestApi "com.marklogic:marklogic-unit-test-modules:0.12.0"
     }
 
 That "mlRestApi" configuration is created when the ml-gradle plugin is applied. It allows you to register zero to many dependencies on external packages of MarkLogic modules, such as ml-unit-test-modules. 
