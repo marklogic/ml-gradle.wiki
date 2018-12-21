@@ -41,6 +41,7 @@ ml-gradle easily integrates with other Java-based MarkLogic tools, as described 
 
 A common way to extend ml-gradle is by creating your own Gradle tasks, but it can be extended and overridden at lower levels as well:
 
+- [[Dynamically creating tasks]] describes techniques for reducing duplication across many custom Gradle tasks
 - [[Writing your own task]] describes the support ml-gradle provides for custom tasks for your project
 - [[Writing your own command]] describes how to extend and customize the behavior of mlDeploy and mlUndeploy
 - [[Writing a task that talks to a different port]] describes how to write tasks that talk to a variety of ports in MarkLogic
