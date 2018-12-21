@@ -37,6 +37,10 @@ Below is an example of using MlcpTask and pulling in the mlcp dependencies (this
       etc...
     }
 
+## Avoid duplication across MLCP tasks
+
+See [[Dynamically creating tasks]] for tips on reducing duplication across many MLCP tasks.
+
 ## MLCP and logging
 
 MLCP uses Log4j for logging. When you depend on MLCP via a dependency, you don't get a default log4j.properties file. And thus, you won't get any logging from MLCP. 
