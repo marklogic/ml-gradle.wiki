@@ -103,7 +103,15 @@ To specify a different database, use the "database" property:
 
 ml-gradle will then connect to this database via the mlAppServicesPort, which defaults to 8000. 
 
-A future version of ml-gradle (greater than 3.10.0) will allow for providing a custom DatabaseClient for each task so that any connection is possible. 
+## Using a custom DatabaseClient
+
+Starting in version 3.11.0, you can provide a custom instance of DatabaseClient, though only when declaring a task:
+
+```
+task myTask(type: com.marklogic.gradle.task.datamovement.AddCollectionsTask) {
+  client = myClient // This could be instantiated in a Gradle "ext" block
+}
+```
 
 ## Writing your own tasks that use DMSDK
 
