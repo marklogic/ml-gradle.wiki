@@ -90,3 +90,14 @@ databases
             my-trigger.json
 ```
 
+Version 3.11.0 of ml-gradle/ml-app-deployer adds support for deploying schemas to any schemas database, via the same pattern as above - e.g.:
+
+```
+databases
+│       content-database.json
+│       my-schemas-database.json
+└───my-schemas-database
+    └───schemas
+            my-schema.xsd
+```
+
