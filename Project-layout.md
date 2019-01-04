@@ -2,7 +2,7 @@ By default, an ml-gradle project expects for files to be located in MarkLogic-sp
 
 - src/main/ml-config = Contains XML/JSON files for resources that an application needs deployed to MarkLogic (e.g. databases, users, roles, app servers). See the [[Resource reference]] for a complete list of supported resource types and their location under this directory.
 - src/main/ml-modules = Contains files that should be loaded into an application's modules database. See [[How modules are loaded]] for more details. 
-- src/main/ml-schemas = Contains files that should be loaded into an application's schemas database. See [[Loading schemas]] for more details. 
+- src/main/ml-schemas = Contains files that should be loaded into an application's schemas database. See [[Loading schemas]] for more details, which includes new support in 3.11.0 for loading schemas from database-specific paths. 
 
 So a typical ml-gradle project with some basic resources and modules looks like this:
 
