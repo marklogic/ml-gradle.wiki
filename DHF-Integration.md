@@ -19,3 +19,13 @@ plugins {
 
 apply plugin: "com.marklogic.ml-data-hub"
 ```
+
+And starting with version 3.11.0 of ml-gradle, you should get faster deployments by setting the following properties in gradle.properties:
+
+```
+mlDeployForestsWithCma=true
+mlDeployAmpsWithCma=true
+mlDeployPrivilegesWithCma=true
+```
+
+The first one - for forests - should help because DHF creates several databases. The other two - for amps and privileges - will only really help if you several or more of each of these. 
