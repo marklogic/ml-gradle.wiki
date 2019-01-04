@@ -11,12 +11,22 @@ These properties are used by a variety of tasks and commands.
 | mlCatchDeployExceptions | New in 3.2.0 - set to true so that any command that fails when the mlDeploy task is run catches and logs an exception instead of failing the task. Defaults to false. |
 | mlCatchUndeployExceptions | New in 3.2.0 - set to true so that any command that fails when the mlUndeploy task is run catches and logs an exception instead of failing the task. Defaults to false. |
 | mlHost | The MarkLogic host that requests should be sent to. Defaults to localhost. |
-| mlOptimizeWithCma | New in 3.8.0 - when using ML 9.0-5 or greater, you can set this to true to optimize the creation of forests via a CMA (Configuration Management API) package. Defaults to false. |
 | mlPassword | The password for the user defined by mlUsername. Defaults to admin. Depending on the task, can be overridden by mlRestAdminPassword, mlManagePassword, mlAppServicesPassword, or mlAdminPassword. |
 | mlPropsAsTokens | New in 3.2.0 - set to true for all Gradle properties to be included as tokens with a default prefix and suffix of "%%". See [[Configuring resources]] for more information. Defaults to true, which means this behavior is enabled by default. Can be set to "false" to disable it. |
 | mlTokenPrefix | New in 3.2.0 - when mlPropsAsTokens is set to true, the default prefix is "%%". Set this property to override that prefix. No default value. |
 | mlTokenSuffix | New in 3.2.0 - when mlPropsAsTokens is set to true, the default suffix is "%%". Set this property to override that suffix. No default value. |
 | mlUsername | The default MarkLogic username for any call to MarkLogic. Defaults to admin. Depending on the task, can be overridden by mlRestAdminUsername, mlManageUsername, mlAppServicesUsername, or mlAdminUsername. |
+
+# Configuration Management API properties
+
+The [Configuration Management API](http://docs.marklogic.com/REST/configuration-management-api) (CMA) is used by ml-gradle to speed up the deployment of certain resources. The following properties control when CMA is used.
+
+| Property  | Description |
+| --- | --- |
+| mlDeployAmpsWithCma | New in 3.11.0 - deploys all amps in a directory via one CMA request. Defaults to false.|
+| mlDeployForestsWithCma | New in 3.11.0 (replaces mlOptimizeWithCma) - deploys all forests for all databases except the default content database via one CMA request. The default content database is currently excluded because it's handled separately from all other databases (primarily so that a test database based on it can be created). Defaults to false. |
+| mlDeployPrivilegesWithCma | New in 3.11.0 - deploys all privileges in a directory via one CMA request. Defaults to false. |
+| mlOptimizeWithCma | New in 3.8.0, but deprecated in 3.11.0 - when using ML 9.0-5 or greater, you can set this to true to optimize the creation of forests via a CMA (Configuration Management API) package. Defaults to false. |
 
 # Manage server connection properties
 
