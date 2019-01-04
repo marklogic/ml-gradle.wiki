@@ -20,7 +20,9 @@ plugins {
 apply plugin: "com.marklogic.ml-data-hub"
 ```
 
-And starting with version 3.11.0 of ml-gradle, you should get faster deployments by setting the following properties in gradle.properties:
+## Speeding up DHF deployments
+
+Starting with version 3.11.0 of ml-gradle, you should get faster deployments by setting the following properties in gradle.properties:
 
 ```
 mlDeployForestsWithCma=true
