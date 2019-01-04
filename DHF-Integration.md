@@ -30,4 +30,4 @@ mlDeployAmpsWithCma=true
 mlDeployPrivilegesWithCma=true
 ```
 
-The first one - for forests - should help because DHF creates several databases. The other two - for amps and privileges - will only really help if you several or more of each of these. 
+The first one - for forests - should help because DHF creates several databases. The other two - for amps and privileges - will only really help if you several or more of each of these.
