@@ -144,7 +144,7 @@ Tasks:
 
 - mlClearModulesDatabase = this is listed in the Database group, but relevant to Modules too
 - mlDeleteModuleTimestampsFile = Deletes the file that ml-gradle uses for keeping track of when modules were last loaded
-- mlExportModules
+- mlExportModules = Note that this uses DMSDK, and thus requires ML 9+
 - mlLoadModules = Loads new and modified modules; modules not created/modified since the last time modules were loaded will not be loaded
 - mlReloadModules = Generally preferred to mlLoadModules, as it clears the modules database first, ensuring that modules e.g. removed from a project's version control system are removed from the modules database as well
 - mlWatch
