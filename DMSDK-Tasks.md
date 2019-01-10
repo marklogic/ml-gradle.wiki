@@ -113,6 +113,10 @@ task myTask(type: com.marklogic.gradle.task.datamovement.AddCollectionsTask) {
 }
 ```
 
+For example, on a Data Hub Framework project, if you want to run a task against the staging database, you could do:
+
+    client = hubConfig.newStagingClient()
+
 ## Writing your own tasks that use DMSDK
 
 Starting in version 3.3.0, the easiest way to write your own task is to extend DataMovementTask and reuse one of the [Job classes in marklogic-data-movement-components](https://github.com/marklogic-community/marklogic-data-movement-components/tree/master/src/main/java/com/marklogic/client/ext/datamovement/job) (note that project was created based off of code that used to exist in ml-javaclient-util - the code is the same, packages and class names didn't change). 
