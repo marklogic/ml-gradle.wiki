@@ -41,7 +41,7 @@ Also, as noted above, the value of %%NAME%%, %%PORT%%, and %%DATABASE%% vary whe
 
 ### NEW in version 3.2.0
 
-Instead of having to register tokens as described below, all Gradle properties will automatically be added to the tokens map, with each property being given a default prefix and suffix of "%%". So for example, the ml-gradle property "mlHost" will be added to the token map as "%%mlHost%%". A custom Gradle property named "myProperty" will be added to the token map as "%%mlHost%%". 
+Instead of having to register tokens as described below, all Gradle properties will automatically be added to the tokens map, with each property being given a default prefix and suffix of "%%". So for example, the ml-gradle property "mlHost" will be added to the token map as "%%mlHost%%". A custom Gradle property named "myProperty" will be added to the token map as "%%mlProperty%%". 
 
 This behavior is turned on by default in version 3.2.0. To turn it off, set mlPropsAsTokens to "false". 
 
