@@ -28,8 +28,7 @@ You can also reload modules - i.e. clear the modules database first, and then lo
 
 If you run into any problems, please see [[Debugging module loading]].
 
-Ports used for loading modules
-------------------
+## Ports used for loading modules
 
 ml-gradle has to handle REST modules - options, transforms, services, and namespaces - differently from non-REST modules, as REST modules must be loaded via an app-specific REST server. However, not every MarkLogic app has a REST server. For this reason, ml-gradle takes the following approach by default:
 
@@ -40,8 +39,8 @@ See the [[Property reference]] for all of the properties that are used for conne
 
 This is an important distinction for when you run into an error while loading modules, as your non-REST modules may be loading fine, but your REST modules are not. 
 
-Replacing tokens in modules
-------------------
+## Replacing tokens in modules
+
 As described in the [[Configuring resources]] page, a "custom tokens" map can be populated to specify tokens in resource payloads that will be replaced. These tokens will also be replaced in module files - but as of version 3.2.0, this is only done in "asset" modules, not yet REST API modules (services, options, and transforms). 
 
 [Two properties](https://github.com/marklogic-community/ml-gradle/wiki/Property-reference) control this behavior that are worth noting:
@@ -55,9 +54,8 @@ NEW in version 3.2.0 - as described on the [[Configuring resources]] page, all G
 
 Thus, in 3.2.0, with mlPropsAsTokens and mlReplaceTokensInModules both defaulting to true, the default behavior is that all Gradle properties are used as tokens (with "%%" as the default prefix and suffix), and these tokens will be replaced in modules if they exist. 
 
+## Only loading modules that need loading
 
-Only loading modules that need loading
-------------------
 See [[Watching for module changes]] for more information on this topic. 
 
 The /v1/ext endpoint in the ML Client REST API only allows for loading one module at a time, and thus loading hundreds of modules or more can take minutes. This isn't too painful for initializing an empty modules database, but it's unacceptable during a code-test cycle. 
@@ -69,3 +67,29 @@ As of 3.3.1, this feature can be disabled by setting the mlModuleTimestampsPath 
     ext {
       mlAppConfig.setModuleTimestampsPath(null)
     }
+
+## Copying search options to additional app servers
+
+Search options are different from other REST extensions in that they are only made available via the REST server that was used to load them. So for example, if you have a [DHF](https://marklogic.github.io/marklogic-data-hub/) project, and you have a set of search options you'd like to be available via both the staging and final REST servers - well, there's not an easy way to do that. The options you define under src/main/ml-modules/options will be loaded via the final REST server, and thus not available via the staging REST server.
+
+Version 3.12.0 of ml-gradle introduces a new task for copying search options to address this problem - CopySearchOptionsTask:
+
+```
+task copyMyOptions(type: com.marklogic.gradle.task.client.CopySearchOptionsTask) {
+  sourceServer = "data-hub-FINAL"
+  targetServer = "data-hub-STAGING"
+  optionsFilename = "my-options.json"
+  // Can set a "group" property if the servers do not belong to the Default group
+  // Can set a "client" property to use a DatabaseClient other than the one returned by mlAppConfig.newModulesDatabaseClient()
+}
+```
+
+After defining an instance of CopySearchOptionsTask (can define many as needed), you can attach it to the end of a deployment:
+
+    mlPostDeploy.dependsOn copyMyOptions
+
+Unfortunately there's not an easy way to integrate this into mlWatch, nor attach it to mlLoadModules or mlReloadModules. But at least for the latter, you can always run both task:
+
+    gradle mlReloadModules copyMyOptions
+
+Or just make a custom task that calls those together. 
