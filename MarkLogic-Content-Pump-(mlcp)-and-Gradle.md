@@ -75,6 +75,14 @@ New in ml-gradle 2.6.0 - you can set the logOutputUri parameter to define a URI 
       logOutputUri = "/mlcp-output.txt"
     }
 
+And new in 3.11.1 - you can provide a custom DatabaseClient to control what database the log output is written to (it defaults to mlAppConfig.newDatabaseClient()):
+
+    task sample(type: com.marklogic.gradle.task.MlcpTask) {
+      ...
+      logOutputUri = "/mlcp-output.txt"
+      logClient = mlAppConfig.newModulesDatabaseClient() // Just notional - reference or construct any DatabaseClient you want
+    }
+
 ## Suppressing Hadoop binary messages on Windows
 
 When running mlcp via Gradle on Windows, you're likely to see the following message logged:
