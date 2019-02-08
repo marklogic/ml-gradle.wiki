@@ -49,6 +49,7 @@ Note too that the [[Common tasks]] page is intended to provide a summary of the 
 - mlClearModulesDatabase
 - mlClearSchemasDatabase
 - mlClearTriggersDatabase
+- mlDeleteDatabase - added in 3.12.0
 - mlDeployDatabases
 - mlMergeContentDatabase
 - mlMergeDatabase
