@@ -56,6 +56,8 @@ By default, resources are exported to files in mlConfigDir, which defaults to sr
 
     gradle -PexportPath=/some/other/path -Pprefix=test mlExportResources
 
+**Note that with Java 11**, if you're using the Gradle daemon, then the path you provide will be relative to the directory that the daemon is launched from. Thus, you most likely want to use an absolute path when providing a value for exportPath.
+
 And to see what ml-gradle is up to while exporting, just include the Gradle "-i" or "--info" flag - every call to the Manage API will be logged, along with what files are being written:
 
     gradle -i -Pprefix=test mlExportResources
