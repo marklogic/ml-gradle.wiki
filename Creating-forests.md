@@ -31,6 +31,28 @@ The [Database and forest section](https://github.com/marklogic-community/ml-grad
 1. To set default data/fast/large directories for all replica forests, regardless of the database, use mlReplicaForestDataDirectory, mlReplicaForestFastDataDirectory, and mlReplicaForestLargeDataDirectory. 
 1. To set data/fast/large directories for replicas for specific databases (thus overriding the above properties), use mlDatabaseReplicaDataDirectories, mlDatabaseReplicaFastDataDirectories, and mlDatabaseReplicaLargeDataDirectories. 
 
+## Replica forest creation
+
+In addition to the properties above that control replica forest creation, the underlying ml-app-deployer library also has a ReplicaBuilderStrategy interface class that defines how replicas are constructed. In the 3.12.0 release of ml-gradle and ml-app-deployer, the default strategy now [properly distributes replicas across hosts](https://github.com/marklogic-community/ml-app-deployer/issues/330). 
+
+If you run into any issues with how this works and would like to define your own implementation of ReplicaBuilderStrategy, you can do so by setting a different implementation on the AppConfig object:
+
+```
+ext {
+  def myStrategy = new org.example.MyStrategy() // must be on buildscript classpath
+  mlAppConfig.setReplicaBuilderStrategy(myStrategy)
+}
+```
+
+An existing alternative is the implementation used prior to the 3.12.0 release:
+
+```
+ext {
+  def myStrategy = new com.marklogic.appdeployer.command.forests.GroupedReplicaBuilderStrategy()
+  mlAppConfig.setReplicaBuilderStrategy(myStrategy)
+}
+```
+
 ## Previewing forest creation
 
 New in 3.7.0 - you can use the mlPrintForestPlan task to see what forests and replicas will be created for a database before the database is created (there's not yet support for seeing what replicas will be created for a database that already exists - if that's of interest, please file an issue!):
