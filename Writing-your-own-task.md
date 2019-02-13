@@ -28,6 +28,7 @@ If you need to talk to the REST API port associated with your application, you c
 New in 3.8.0 - if you're looking to call a custom REST service - e.g. something of the /v1/resources/(name of resource) variety - you can use CallResourceTask:
 
     task callMyService(type: com.marklogic.gradle.task.client.CallResourceTask) {
+      // client = hubConfig.newFinalClient() - This defaults to newClient(), and you may want to override this in a Data Hub Framework application
       resourceName = "changeme" // The name of the resource
       method = "GET" // or PUT, POST, or DELETE
       params = [:] // Create a Groovy map here of any parameters you wish to pass in
