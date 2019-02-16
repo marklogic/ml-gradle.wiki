@@ -4,6 +4,14 @@ Each of the sub-folders of `src/main/ml-config` maps to a configurable item in t
 
 If you prefer to see a real example, you can ask MarkLogic to return the format to you by accessing the Management API directly from your browser. Simply navigate to [http://localhost:8002/manage/v2](http://localhost:8002/manage/v2) and start browsing down to the item in question. Then click on the link that says related-view : properties. Next click on the alternative formats : json link to view the json format.
 
+## Multiple configuration directories
+
+Version 3.3.0 introduced support for multiple configuration directories via the mlConfigPaths property. A common use case for this property is for defining resources that are specific to certain environments. For example, you may have an app server that you only want deployed in your dev environment. Assuming you're using the [Gradle properties plugin](https://github.com/stevesaliman/gradle-properties-plugin), you would add the following property to gradle-dev.properties:
+
+    mlConfigPaths=src/main/ml-config,src/main/dev-config
+
+And the src/main/dev-config directory would than have a servers/my-dev-server.json file (you can pick any name you want for the config directory and the server file, these are just examples). You wouldn't need to override mlConfigPaths in gradle.properties or any other gradle-(env).properties file because it defaults to src/main/ml-config.
+
 ## Generating resources
 
 ml-gradle version 3.5.2 provides support for generating new resources from scratch - see [[Generating new resources]] for more information. 
