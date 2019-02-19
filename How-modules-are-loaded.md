@@ -76,6 +76,7 @@ Version 3.12.0 of ml-gradle introduces a new task for copying search options to 
 
 ```
 task copyMyOptions(type: com.marklogic.gradle.task.client.CopySearchOptionsTask) {
+  mustRunAfter mlLoadModules // This ensures that when running mlReloadModules, modules are loaded first
   sourceServer = "data-hub-FINAL"
   targetServer = "data-hub-STAGING"
   optionsFilename = "my-options.json"
