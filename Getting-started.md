@@ -181,6 +181,10 @@ This will generate a directory structure containing several configuration files 
 
 New in ml-gradle 2.7.0 - see https://github.com/marklogic-community/ml-gradle/wiki/Exporting-resources for more information. 
 
+## Loading data
+
+After creating a new project and deploying the application, a common next step is to load some data. See the guide on how to use [Content Pump with Gradle](https://github.com/marklogic-community/ml-gradle/wiki/MarkLogic-Content-Pump-(mlcp)-and-Gradle) for assistance with this.
+
 ## Using other ml-gradle tasks
 
 mlDeploy is just one of dozens of tasks that ml-gradle provides. Gradle plugins typically add one or more tasks to your Gradle build file; to see all the tasks added by ml-gradle, just run:
