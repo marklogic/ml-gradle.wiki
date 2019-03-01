@@ -26,6 +26,8 @@ For the tasks specific to each resource, please see the [[Task reference]] and t
 
 ## Configurations
 
+Configuration Management API (CMA) configurations are supported as of version 3.7.0. Note though that while configurations can be deployed, the CMA endpoint in MarkLogic does not yet support deleting configurations. 
+
 - [API Docs](http://docs.marklogic.com/REST/POST/manage/v3)
 - Path = ./configurations
 - [Example file](https://github.com/marklogic-community/ml-app-deployer/tree/master/src/test/resources/sample-app/cma/configurations)
