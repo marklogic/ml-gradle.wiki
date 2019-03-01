@@ -24,6 +24,12 @@ For the tasks specific to each resource, please see the [[Task reference]] and t
 - Path = ./clusters
 - [Example file](https://github.com/marklogic-community/ml-app-deployer/tree/master/src/test/resources/sample-app/cluster-test/clusters)
 
+## Configurations
+
+- [API Docs](http://docs.marklogic.com/REST/POST/manage/v3)
+- Path = ./configurations
+- [Example file](https://github.com/marklogic-community/ml-app-deployer/tree/master/src/test/resources/sample-app/cma/configurations)
+
 ## CPF
 
 - [API Docs](http://docs.marklogic.com/REST/management/content-processing-framework-(cpf))
