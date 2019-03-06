@@ -36,7 +36,7 @@ See [[Creating a new resource|Common-tasks#create-a-new-resource]] and [[Creatin
 
 **How do I perform a deployment in an environment that doesn't have access to my dependency repositories?**
 
-The [disconnected-project build file](../../blob/master/examples/disconnected-project/build.gradle) shows a non-ml-gradle-specific way of creating a package that can be used for offline/disconnected deployments that don't depend on any repositories. 
+The [disconnected-project build file](https://github.com/marklogic-community/ml-gradle/tree/master/examples/disconnected-project) shows a non-ml-gradle-specific way of creating a package that can be used for offline/disconnected deployments that don't depend on any repositories. 
 
 **Do the names of resource files matter?**
 
