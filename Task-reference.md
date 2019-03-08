@@ -193,6 +193,7 @@ See [[Loading schemas]] for more information as well.
 - mlDeployProtectedPaths
 - mlDeployQueryRolesets
 - mlDeployRoles
+- mlDeploySecurity
 - mlDeployUsers
 - mlUndeployAmps
 - mlUndeployCertificateAuthorities
@@ -203,6 +204,7 @@ See [[Loading schemas]] for more information as well.
 - mlUndeployProtectedPaths
 - mlUndeployQueryRolesets
 - mlUndeployRoles
+- mlUndeploySecurity
 - mlUndeployUsers
 
 ## SQL
