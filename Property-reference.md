@@ -132,6 +132,7 @@ These properties specify how resources not covered above are to be deployed.
 
 | Property  | Description |
 | --- | --- |
+| mlAddHostNameTokens | New in 3.13.0 - see the [scheduled task docs](https://github.com/marklogic-community/ml-app-deployer/wiki/Scheduled-Tasks) for more information. Defaults to false. |
 | mlConfigDir | Deprecated, use mlConfigPath or mlConfigPaths. |
 | mlConfigPath | Path to the parent directory containing all of the configuration directories. Defaults to src/main/ml-config. |
 | mlConfigPaths | New in 3.3.0 - allows for setting multiple paths for configuration directories. Useful for when you want to have environment-specific resources. If this is set, then mlConfigDir and mlConfigPath will be ignored (there's no reason to set either if mlConfigPaths is set). If not set, then src/main/ml-config is used as the path to a single configuration directory. |
