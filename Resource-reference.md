@@ -112,6 +112,7 @@ Schemas are not a Manage API resource, but rather documents loaded via a MarkLog
 - Path = ./security/certificate-authorities
 - [Example file](https://github.com/marklogic-community/ml-app-deployer/tree/master/src/test/resources/sample-app/src/main/ml-config/security/certificate-authorities)
 - As of 3.12.0, certificate authority filenames must end with ".crt". This will be made configurable shortly in the future. 
+- [More information](https://github.com/marklogic-community/ml-app-deployer/wiki/Certificate-Authorities)
 
 ## Security - Certificate Templates
 
