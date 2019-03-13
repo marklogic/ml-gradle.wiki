@@ -94,6 +94,7 @@ MarkLogic provides an endpoint for creating a REST server, a content database, a
 - [API Docs](http://docs.marklogic.com/REST/management/scheduled-tasks)
 - Path = ./tasks
 - [Example files](https://github.com/marklogic-community/ml-gradle/tree/master/examples/sample-project/src/main/ml-config/tasks)
+- [More information](https://github.com/marklogic-community/ml-app-deployer/wiki/Scheduled-Tasks)
 
 ## Schemas
 
