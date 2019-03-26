@@ -23,6 +23,7 @@ Looking to migrate a Roxy project to ml-gradle? Please see [the migration guide]
 ml-gradle provides a number of features for loading modules, and there are a number of things to be aware of as well, as described by these pages:
 
 - [[How modules are loaded]] goes over the basics of how ml-gradle loads modules
+- [[Bundles]] describes how you can depend on external bundles that include MarkLogic modules
 - [[Debugging module loading]]
 - [[Loading modules through a load balancer]]
 - [[Loading modules via SSL]]
