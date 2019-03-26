@@ -96,3 +96,7 @@ Unfortunately there's not an easy way to integrate this into mlWatch, nor attach
     gradle mlReloadModules copyMyOptions
 
 Or just make a custom task that calls those together. 
+
+## Defining metadata for resources and transforms
+
+The Client REST API allows for metadata to be defined when loading resources and transforms. See [Service metadata](https://github.com/marklogic-community/ml-javaclient-util/wiki/Service-metadata) in the ml-javaclient-util project for more information. 
