@@ -139,11 +139,11 @@ See [[Creating forests]] for more information too.
 
 - mlAssignHostsToGroups = New in 3.6.0; assigns hosts to groups based on the value of mlHostGroups
 
-# Mimetypes
+## Mimetypes
 
 - mlDeployMimetypes
 
-# Modules
+## Modules
 
 Tasks: 
 
