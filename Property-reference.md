@@ -194,5 +194,5 @@ These properties specify how Entity Services models should be processed.
 
 # Plugin properties
 
-Added in 3.13.0 - see [Installing plugins] for more information, and the [ml-app-deployer docs](https://github.com/marklogic-community/ml-app-deployer/wiki/Plugins) for a list of the properties for configuring this feature. 
+Added in 3.13.0 - see [[Installing plugins]] for more information, and the [ml-app-deployer docs](https://github.com/marklogic-community/ml-app-deployer/wiki/Plugins) for a list of the properties for configuring this feature. 
 
