@@ -192,3 +192,7 @@ These properties specify how Entity Services models should be processed.
 | mlModelsDatabase | New in 3.4.1 - defines the database that Entity Services models are loaded into. If not specified, defaults to the content database. |
 | mlModelsPath | Directory path for Entity Services models. Defaults to data/entity-services. |
 
+# Plugin properties
+
+Added in 3.13.0 - see [Installing plugins] for more information, and the [ml-app-deployer docs](https://github.com/marklogic-community/ml-app-deployer/wiki/Plugins) for a list of the properties for configuring this feature. 
+
