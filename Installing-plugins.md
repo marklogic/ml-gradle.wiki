@@ -1,0 +1,3 @@
+Version 3.13.0 adds support for installing [MarkLogic system plugins](https://docs.marklogic.com/guide/app-dev/plugins) (not to be confused with [Data Hub Framework plugins](https://marklogic.github.io/marklogic-data-hub/)) as part of the deployment process. 
+
+This support is documented in the [ml-app-deployer docs](https://github.com/marklogic-community/ml-app-deployer/wiki/Plugins), which includes a list of properties for configuring this feature.  
