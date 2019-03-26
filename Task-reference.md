@@ -42,6 +42,10 @@ Note too that the [[Common tasks]] page is intended to provide a summary of the 
 - mlRedeployCpf = Useful for deploying CPF from scratch. Be aware that this first clears the triggers database, which may contain triggers that are not related to CPF and would need to be deployed again.
 - mlLoadDefaultPipelines
 
+## Data
+
+- mlLoadData - added in version 3.13.0
+
 ## Database
 
 - mlClearContentDatabase
