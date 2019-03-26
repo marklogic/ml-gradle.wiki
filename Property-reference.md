@@ -91,6 +91,10 @@ Note that when a REST API server is created, it defaults to "digest" for authent
 | mlRestExternalName | New in 3.0.0 - defines the external name to use when mlRestAuthentication is set to KERBEROS. |
 | mlSimpleSsl | When modules are loaded via the Client REST API, if the app server requires an SSL connection, then setting this property to "true" will force a simple SSL connection to be created (a simple SSL context and 'ANY' hostname verifier). No default value. |
 
+# Data properties
+
+Version 3.13.0 added support for loading data as part of a deployment. See [Loading data] for more information, along with the [ml-app-deployer docs](https://github.com/marklogic-community/ml-app-deployer/wiki/Loading-data) for a list of properties. 
+
 # Database and forest properties
 
 These properties specify how databases and forests (including replicas) are created. See [[Creating forests]] for more information. 
