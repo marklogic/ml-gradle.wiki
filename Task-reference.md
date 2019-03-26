@@ -159,6 +159,13 @@ More information:
 -- [[How modules are loaded]]
 -- [[Debugging module loading]]
 
+## Plugins
+
+Added in 3.13.0 - see [[Installing plugins]] for more information.
+
+- mlInstallPlugins
+- mlUninstallPlugins
+
 ## qconsole
 
 These work on MarkLogic 8, but a bug is still open to fix them on MarkLogic 9.
