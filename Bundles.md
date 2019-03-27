@@ -2,7 +2,7 @@ ml-gradle provides a simple, Maven-repository-based mechanism for depending on e
 
 For modules in particular, this mechanism works for any module too - JavaScript, XQuery, REST extensions - anything you would normally load into a modules database can be loaded via this mechanism as well. 
 
-As an example of how to use this, this page refers to the the [ml-unit-test modules package](https://github.com/marklogic-community/ml-unit-test/blob/master/marklogic-unit-test-modules/build.gradle). That Gradle file is also an example of how to create a package of reusable modules that can be published to any Maven repository and then depended on via the mechanism described below. 
+As an example of how to use this, this page refers to the the [marklogic-unit-test modules package](https://github.com/marklogic-community/marklogic-unit-test/blob/master/marklogic-unit-test-modules/build.gradle). That Gradle file is also an example of how to create a package of reusable modules that can be published to any Maven repository and then depended on via the mechanism described below. 
 
 For a complete example that depends on a bundle including all kinds of supported files, please see [this example project](https://github.com/marklogic-community/ml-gradle/tree/dev/examples/dependency-project).
 
@@ -12,7 +12,7 @@ Prior to 3.13.0, the name of the configuration used for bundles was "mlRestApi".
 
 ## Declaring a dependency on a bundle
 
-In our example, we'll have a project (such as the [unit testing example project](https://github.com/marklogic-community/ml-gradle/tree/master/examples/unit-test-project)) that wants to reuse the ml-unit-test package of modules. With ml-gradle, all we need to do is add this to our build.gradle file:
+In our example, we'll have a project (such as the [unit testing example project](https://github.com/marklogic-community/ml-gradle/tree/master/examples/unit-test-project)) that wants to reuse the marklogic-unit-test package of modules. With ml-gradle, all we need to do is add this to our build.gradle file:
 
     repositories { jcenter() } // you may already have this in your Gradle file
     
@@ -20,9 +20,20 @@ In our example, we'll have a project (such as the [unit testing example project]
       mlBundle "com.marklogic:marklogic-unit-test-modules:0.12.0"
     }
 
-That "mlBundle" configuration is created when the ml-gradle plugin is applied. It allows you to register any number of dependencies on bundles, such as ml-unit-test-modules. 
+That "mlBundle" configuration is created when the ml-gradle plugin is applied. It allows you to register any number of dependencies on bundles, such as marklogic-unit-test-modules. 
 
-The ml-gradle "mlPrepareBundles" task will then look for mlBundle dependencies. For each one that it finds, it extracts the expected zip file (which Gradle downloads for us automatically) to "build/mlBundle/(name of bundle)" (assuming "build" as the default Gradle build directory). Thus, if you were to run this task with the above dependency, you'll now have a "build/mlBundle/ml-unit-test-modules/ml-modules" directory containing all of the ml-unit-test modules. 
+The ml-gradle "mlPrepareBundles" task will then look for mlBundle dependencies. For each one that it finds, it extracts the expected zip file (which Gradle downloads for us automatically) to "build/mlBundle/(name of bundle)" (assuming "build" as the default Gradle build directory). Thus, if you were to run this task with the above dependency, you'll now have a "build/mlBundle/marklogic-unit-test-modules/ml-modules" directory containing all of the marklogic-unit-test modules. 
+
+## Bundle contents
+
+A bundle can contain any number of directories and files. ml-gradle is only interested in certain directories though, as listed below:
+
+- If an "ml-data" directory exists, its path will be prepended to the list of data paths that ml-gradle will load data from - see [[Loading data]] for more information.
+- If an "ml-modules" directory exists, its path will be prepended to the list of module paths that ml-gradle will load modules from. For example, on a DHF project, the set of module paths is usually "src/main/hub-internal/config" and "src/main/ml-config". If you depend on e.g. the marklogic-unit-test-modules, then your application will now have module paths of "build/mlBundle/marklogic-unit-test-modules/ml-modules", "src/main/hub-internal-config", and "src/main/ml-config".
+- If an "ml-plugins" directory exists, its path will be prepended to the list of plugin paths that ml-gradle will install system plugins from - see [[Installing plugins]] for more information.
+- If an "ml-schemas" directory exists, its path will be prepended to the list of schema paths that ml-gradle will load schemas from.
+
+As of 3.13.0, ml-gradle doesn't yet look for an "ml-config" directory. Configuration resources are trickier to handle, as they may require merging into other application resources (e.g. a bundle could contribute a set of required range indexes, which would then need to be merged into one more application-specific databases). For now, you'll need to write your own Gradle tasks if you want to make use of any configuration resources included in a bundle. 
 
 ## Loading modules from bundles
 
@@ -34,7 +45,7 @@ Thus, if we do a simple deployment using our example:
 
     gradle mlDeploy
 
-Then ml-gradle will load all of the ml-unit-test modules into the application's modules database.
+Then ml-gradle will load all of the marklogic-unit-test modules into the application's modules database.
 
 The reason that these modules are loaded is because when mlPrepareRestApiDependencies runs, it adds each "build/mlRestApi/(name of package)/ml-modules" directory to the list of module paths that modules are loaded from. In addition, ml-gradle will load modules from these directories first, so that if your application modules - specifically REST API modules like services - import these library modules in these directory, those import statements will succeed. 
 
@@ -50,7 +61,7 @@ Note if you take this approach, ml-gradle will overwrite any changes you've made
 
 Alternatively, you can modify mlModulePaths to explicitly add each directory - be sure to include your own application modules!
 
-    mlModulePaths=build/mlBundle/ml-unit-test-modules/ml-modules,src/main/ml-modules
+    mlModulePaths=build/mlBundle/marklogic-unit-test-modules/ml-modules,src/main/ml-modules
 
 This approach is useful to ensure that ml-gradle doesn't overwrite any changes you've made under build/mlBundle, as the mlPrepareBundles task won't be run. 
 
