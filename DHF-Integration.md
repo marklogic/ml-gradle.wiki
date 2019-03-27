@@ -8,8 +8,8 @@ buildscript {
         }
     }
     dependencies {
-        classpath "gradle.plugin.com.marklogic:ml-gradle:3.11.0"
-        classpath "gradle.plugin.com.marklogic:ml-data-hub:4.1.0"
+        classpath "gradle.plugin.com.marklogic:ml-gradle:3.13.0"
+        classpath "gradle.plugin.com.marklogic:ml-data-hub:4.2.2"
     }
 }
 
