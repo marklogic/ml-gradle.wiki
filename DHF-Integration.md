@@ -1,4 +1,4 @@
-The MarkLogic [Data Hub Framework](https://marklogic.github.io/marklogic-data-hub/) (DHF) features a Gradle plugin that embeds a certain version of ml-gradle. If you'd like to force Gradle to use a specific version of ml-gradle while using DHF, you can use the below example in build.gradle as a starting point (in this example, DHF 4.1.0 is being forced to use ml-gradle 3.11.0):
+The MarkLogic [Data Hub Framework](https://marklogic.github.io/marklogic-data-hub/) (DHF) features a Gradle plugin that embeds a certain version of ml-gradle. If you'd like to force Gradle to use a specific version of ml-gradle while using DHF, you can use the below example in build.gradle as a starting point (change the version numbers of DHF and ml-gradle as needed):
 
 ```
 buildscript {
