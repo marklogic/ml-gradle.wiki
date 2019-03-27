@@ -15,7 +15,7 @@ project_root
 └───src
     └───main
         ├───ml-config
-        |       rest-api.json
+        │   │   rest-api.json
         │   ├───databases
         │   │       content-database.json
         │   │
@@ -32,23 +32,28 @@ project_root
         │           document2.xml
         │
         ├───ml-modules
-        │   └───options
-        │           my-json-search-options.json
-        │           my-xml-search-options.xml
+        │   ├───options
+        │   │       my-json-search-options.json
+        │   │       my-xml-search-options.xml
         │   │
         │   ├───root
         │   │       my-javascript-module.sjs
         │   │       my-xquery-module.xqy
         │   │
-        │   └───services
-        │           my-javascript-service.sjs
-        │           my-xquery-service.xqy
+        │   ├───services
+        │   │       my-javascript-service.sjs
+        │   │       my-xquery-service.xqy
         │   │
         │   └───transforms
         │           my-javascript-transform.sjs
         │           my-xslt-transform.xsl
         │           my-xquery-transform.xqy
-        │    
+        │
+        ├───ml-plugins
+        │   └───my-plugin
+        │           Makefile
+        │           my-plugin-code.cpp
+        │
         └───ml-schemas
                 my-template.json
 ```
