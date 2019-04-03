@@ -103,6 +103,8 @@ To specify a different database, use the "database" property:
 
 ml-gradle will then connect to this database via the mlAppServicesPort, which defaults to 8000. 
 
+**Warning** - don't use this approach if you need a consistent snapshot. See [this issue](https://github.com/marklogic-community/marklogic-data-movement-components/issues/19#issuecomment-479533290) for more details. If you need a consistent snapshot, you either need to use a port for an app server that is pointed at the database containing data you want to manipulate, or you need to use the custom DatabaseClient approach below. 
+
 ## Using a custom DatabaseClient
 
 Starting in version 3.11.0, you can provide a custom instance of DatabaseClient, though only when declaring a task:
