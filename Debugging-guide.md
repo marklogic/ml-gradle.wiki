@@ -106,3 +106,7 @@ Info-level logging should also show you what the actual problem is. For example,
     > 401 Unauthorized
 
 The command logging shows what user is being used to connect, and the host and port were logged at the start of the task. The 401 tells us that our user isn't authorized, which is a good hint to check the username/password properties. 
+
+## Debugging Data Movement tasks
+
+See [Debugging DMSDK with Gradle](https://github.com/marklogic-community/ml-gradle/wiki/DMSDK-Tasks#debugging-dmsdk-with-gradle) for more information. 
