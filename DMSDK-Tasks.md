@@ -156,3 +156,29 @@ With a little more code, you can access any method on the QueryBatcherTemplate c
         }
       }
     }
+
+## Debugging DMSDK with Gradle
+
+If you're having an issue with a DMSDK task, a good way to debug it is to create a Gradle task that uses DMSDK directly without any of the plumbing provided by the [marklogic-data-movement-components](https://github.com/marklogic-community/marklogic-data-movement-components/) project. 
+
+The task below is an example of deleting data in a collection by directly using DMSDK APIs. You can use this as a starting point for debugging the issue you have - just swap out DeleteListener for a different listeners that processes each batch of URIs. 
+
+```
+task deleteData {
+	doLast {
+		def client = com.marklogic.client.DatabaseClientFactory.newClient("localhost", 8010,
+						new com.marklogic.client.DatabaseClientFactory.DigestAuthContext("admin", "admin"))
+		def dataMovementManager = client.newDataMovementManager()
+		def query = client.newQueryManager().newStructuredQueryBuilder().collection("changeme")
+		def queryBatcher = dataMovementManager.newQueryBatcher(query)
+			.onUrisReady(new com.marklogic.client.datamovement.DeleteListener())
+			.withConsistentSnapshot()
+
+		dataMovementManager.startJob(queryBatcher)
+		queryBatcher.awaitCompletion()
+		dataMovementManager.stopJob(queryBatcher)
+
+		client.release()
+	}
+}
+```
