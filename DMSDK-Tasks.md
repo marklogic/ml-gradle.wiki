@@ -161,7 +161,7 @@ With a little more code, you can access any method on the QueryBatcherTemplate c
 
 If you're having an issue with a DMSDK task, a good way to debug it is to create a Gradle task that uses DMSDK directly without any of the plumbing provided by the [marklogic-data-movement-components](https://github.com/marklogic-community/marklogic-data-movement-components/) project. 
 
-The task below is an example of deleting data in a collection by directly using DMSDK APIs. You can use this as a starting point for debugging the issue you have - just swap out DeleteListener for a different listeners that processes each batch of URIs. 
+The task below is an example of deleting data in a collection by directly using DMSDK APIs. You can use this as a starting point for debugging the issue you have - just swap out DeleteListener for a different listeners that processes each batch of URIs. Also, note that running this with Gradle's info-level logging enabled - via "-i" or "--info" - should result in some useful logging from the MarkLogic Java client. 
 
 ```
 task deleteData {
