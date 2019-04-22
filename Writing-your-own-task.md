@@ -46,3 +46,10 @@ You can also write a task with custom XQuery or JavaScript code by extending Ser
     task myJavascriptTask(type: com.marklogic.gradle.task.ServerEvalTask) {
       javascript = "my JS code here"
     }
+
+Starting in 3.14.0, you can also specify a custom DatabaseClient on an instance of ServerEvalTask - for example, in a Data Hub project, you may do:
+
+    task myJavascriptTask(type: com.marklogic.gradle.task.ServerEvalTask) {
+      client = hubConfig.newStagingClient()
+      javascript = "my JS code here"
+    }
