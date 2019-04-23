@@ -69,6 +69,8 @@ And new in 3.2.0 - for deleting collections, you can make a custom task and set 
       collections = ["red", "blue"]
     }
 
+Also, starting in 3.14.0, you can include many instance of DeleteCollectionsTask in the same build.gradle file and invoke them at the same time. Prior to 3.14.0, an error would be thrown because of how the "collections" property was being set. 
+
 ## Configurable properties for any DMSDK task
 
 Each of these tasks has several properties that affect how DMSDK operates. 
