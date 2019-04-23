@@ -70,6 +70,13 @@ As of 3.3.1, this feature can be disabled by setting the mlModuleTimestampsPath 
 
 In practice though, it's common that you'll either run "mlReloadModules" to clear a modules database and load all modules (which ensures that any modules deleted from a project are also deleted from the modules database), or you'll run "mlWatch" to load files as they're created/modified. 
 
+### Support for multiple environments
+
+Starting in 3.14.0, ml-gradle will include the name of the host that modules are loaded via in the property keys in the module timestamps file. This allows you to e.g. run mlLoadModules against different environments from the same build and still get modules loaded into each modules database. If you wish to disable this behavior, just set the following property in gradle.properties:
+
+    mlModuleTimestampsUseHost=false
+
+
 ## Copying search options to additional app servers
 
 Search options are different from other REST extensions in that they are only made available via the REST server that was used to load them. So for example, if you have a [DHF](https://marklogic.github.io/marklogic-data-hub/) project, and you have a set of search options you'd like to be available via both the staging and final REST servers - well, there's not an easy way to do that. The options you define under src/main/ml-modules/options will be loaded via the final REST server, and thus not available via the staging REST server.
