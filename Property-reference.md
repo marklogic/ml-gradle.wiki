@@ -69,6 +69,7 @@ These properties are used for connecting to the App-Services server that by defa
 | mlAppServicesAuthentication | New in 3.0.0 - define which authentication strategy to use when connecting to the App-Services server. Defaults to DIGEST. Can be BASIC, CERTIFICATE, DIGEST, KERBEROS, or NONE. |
 | mlAppServicesCertFile | New in 3.0.0 - defines the certificate file to use when mlAppServicesAuthentication is set to CERTIFICATE. |
 | mlAppServicesCertPassword | New in 3.0.0 - defines the certificate file password to use when mlAppServicesAuthentication is set to CERTIFICATE. |
+| mlAppServicesConnectionType | New in 3.14.0 - defines the connection type for any DatabaseClient that connects to the App-Services server. Can be "DIRECT" or "GATEWAY". No default value. |
 | mlAppServicesExternalName | New in 3.0.0 - defines the external name to use when mlAppServicesAuthentication is set to KERBEROS. |
 | mlAppServicesPassword | Password for the user specified by mlAppServicesUsername. Defaults to the value of mlPassword. |
 | mlAppServicesPort | Specifies the port for the App-Services server in MarkLogic. Used for loading modules via XCC. Defaults to 8000. |
@@ -88,6 +89,7 @@ Note that when a REST API server is created, it defaults to "digest" for authent
 | mlRestAuthentication | Introduced in 2.7.0, but altered slightly in 3.0.0. Prior to 3.0.0, this is used to choose an authentication as defined by the Java Client API's Authentication class. In version 4.x of marklogic-client-api, the Authentication class is deprecated. This property can still be used the same way it's used in 2.7.0, but it will map to the SecurityContextType enum defined in the ml-javaclient-util module. The purpose is the same - define which authentication strategy you want to use. Defaults to DIGEST. Can be BASIC, CERTIFICATE, DIGEST, KERBEROS, or NONE. |
 | mlRestCertFile | New in 3.0.0 - defines the certificate file to use when mlRestAuthentication is set to CERTIFICATE. |
 | mlRestCertPassword | New in 3.0.0 - defines the certificate file password to use when mlRestAuthentication is set to CERTIFICATE. |
+| mlRestConnectionType | New in 3.14.0 - defines the connection type. Can be "DIRECT" or "GATEWAY". No default value. |
 | mlRestExternalName | New in 3.0.0 - defines the external name to use when mlRestAuthentication is set to KERBEROS. |
 | mlSimpleSsl | When modules are loaded via the Client REST API, if the app server requires an SSL connection, then setting this property to "true" will force a simple SSL connection to be created (a simple SSL context and 'ANY' hostname verifier). No default value. |
 
