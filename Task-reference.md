@@ -101,6 +101,7 @@ The "mlNew*" tasks (except for mlNewProject, which was added in version 2.7.0) w
 - mlNewRole
 - mlNewServer
 - mlNewTask
+- mlNewTrigger (added in 3.14.0)
 - mlNewUser
 - mlScaffold
 
