@@ -1,4 +1,4 @@
-ml-gradle provides a simple, Maven-repository-based mechanism for depending on external bundles of files for MarkLogic, where those files can be modules, data, system plugins, schemas, or anything else a bundle provider wants to include. This allows you to reuse MarkLogic assets without adding them to your own version control system, thus treating them as true thirdparty dependencies. This mechanism works for any module too - JavaScript, XQuery, REST extensions - anything you would normally load into a modules database can be loaded via this mechanism as well. 
+ml-gradle provides a simple, Maven-repository-based mechanism for depending on external bundles of files for MarkLogic, where those files can be modules, resource config, data, system plugins, schemas, or anything else a bundle provider wants to include. This allows you to reuse MarkLogic assets without adding them to your own version control system, thus treating them as true thirdparty dependencies. This mechanism works for any module too - JavaScript, XQuery, REST extensions - anything you would normally load into a modules database can be loaded via this mechanism as well. 
 
 As an example of how to use this, this page refers to the the [marklogic-unit-test modules bundle](https://github.com/marklogic-community/marklogic-unit-test/blob/master/marklogic-unit-test-modules/build.gradle). That Gradle file is also an example of how to create a bundle of reusable modules that can be published to any Maven repository and then depended on via the mechanism described below. 
 
@@ -26,12 +26,11 @@ The ml-gradle "mlPrepareBundles" task will then look for mlBundle dependencies. 
 
 A bundle can contain any number of directories and files. ml-gradle is only interested in certain directories though, as listed below:
 
+- New in 3.14.0 - if an "ml-config" directory exists, its path will be prepended to the list of config paths that ml-gradle will load resource configuration files from. This allows for a bundle to e.g. include range indexes that are depended on by the modules that it provides. See [the ml-app-deployer site](https://github.com/marklogic-community/ml-app-deployer/wiki/Merging-resources) for more information on which resource types support merging as well (merging is important if the bundle wishes to contribute configuration to a resource defined by your application as opposed to simply creating a new resource). 
 - If an "ml-data" directory exists, its path will be prepended to the list of data paths that ml-gradle will load data from - see [[Loading data]] for more information.
 - If an "ml-modules" directory exists, its path will be prepended to the list of module paths that ml-gradle will load modules from. For example, on a DHF project, the set of module paths is usually "src/main/hub-internal/config" and "src/main/ml-config". If you depend on e.g. the marklogic-unit-test-modules, then your application will now have module paths of "build/mlBundle/marklogic-unit-test-modules/ml-modules", "src/main/hub-internal-config", and "src/main/ml-config".
 - If an "ml-plugins" directory exists, its path will be prepended to the list of plugin paths that ml-gradle will install system plugins from - see [[Installing plugins]] for more information.
 - If an "ml-schemas" directory exists, its path will be prepended to the list of schema paths that ml-gradle will load schemas from.
-
-As of 3.13.0, ml-gradle doesn't yet look for an "ml-config" directory. Configuration resources are trickier to handle, as they may require merging into other application resources (e.g. a bundle could contribute a set of required range indexes, which would then need to be merged into one more application-specific databases). For now, you'll need to write your own Gradle tasks if you want to make use of any configuration resources included in a bundle. 
 
 ## Loading modules from bundles
 
