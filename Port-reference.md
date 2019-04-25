@@ -4,7 +4,7 @@ The table below shows the common ports used by ml-gradle. Note that the [[Proper
 
 | Port  | Property | Description |
 | --- | --- | -- |
-| 8000 | mlAppServicesPort | This is the default port for the App-Services server that ml-gradle uses for loading non-REST modules. This port is used for non-REST modules so that applications without a REST server don't need a REST server just for loading modules. If your application has a REST server, you can change mlAppServicesPort to match the port of your REST server so that you don't have any dependency on App-Services. |
+| 8000 | mlAppServicesPort | This is the default port for the App-Services server that ml-gradle uses for loading non-REST modules and schemas via a /v1/documents endpoint. This defaults to the App-Services port so that applications without a REST server don't need a REST server just for loading modules and schemas. If your application has a REST server, you can change mlAppServicesPort to match the port of your REST server so that you don't have any dependency on App-Services. |
 | 8001 | mlAdminPort | This is the default port for the Admin server that ml-gradle uses for a handful of [Manage API endpoints](http://docs.marklogic.com/REST/management/admin) that are executed against the Admin server. |
 | 8002 | mlManagePort | This is the default port for the Manage server that ml-gradle uses for deploying all ML resources - i.e. databases, app servers, users, etc. |
 | Custom | mlRestPort | For loading REST modules - i.e. options, services, transforms - ml-gradle uses the value of mlRestPort, which is expected to define an application-specific REST server. |
