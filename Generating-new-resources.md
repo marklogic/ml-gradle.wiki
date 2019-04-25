@@ -14,6 +14,7 @@ The following tasks are provided - see below for usage details:
 - mlNewRole
 - mlNewServer
 - mlNewTask
+- mlNewTrigger - new in 3.14.0, and requires the name of a triggers database via -Pdatabase=
 - mlNewUser
 
 ## Usage
