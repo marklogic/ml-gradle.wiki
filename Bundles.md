@@ -6,7 +6,7 @@ For a complete example that depends on a bundle including all kinds of supported
 
 ## mlBundle is the new name for mlRestApi
 
-Prior to 3.13.0, the name of the configuration used for bundles was "mlRestApi". This is now named "mlBundle". "mlRestApi" is deprecated but still supported; both configurations are processed by the same ml-gradle task and are identical in function. 
+Prior to 3.13.0, the name of the Gradle configuration used for bundles was "mlRestApi". This is now named "mlBundle". "mlRestApi" is deprecated but still supported; both configurations are processed by the same ml-gradle task and are identical in function. 
 
 ## Declaring a dependency on a bundle
 
