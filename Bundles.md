@@ -4,7 +4,7 @@ As an example of how to use this, this page refers to the the [marklogic-unit-te
 
 For a complete example that depends on a bundle including all kinds of supported files, please see [this example project](https://github.com/marklogic-community/ml-gradle/tree/dev/examples/dependency-project).
 
-## Important note!
+## mlBundle is the new name for mlRestApi
 
 Prior to 3.13.0, the name of the configuration used for bundles was "mlRestApi". This is now named "mlBundle". "mlRestApi" is deprecated but still supported; both configurations are processed by the same ml-gradle task and are identical in function. 
 
