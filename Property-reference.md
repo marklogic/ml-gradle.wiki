@@ -181,6 +181,7 @@ These properties specify how modules and schemas should be loaded.
 | mlSchemasPath | Deprecated in 3.13.0 - path to files that should be loaded into the application's schemas database. Defaults to src/main/ml-schemas. |
 | mlStaticCheckAssets | Specifies whether or not to statically check asset modules after they're loaded. Defaults to false. |
 | mlStaticCheckLibraryAssets | Specifies whether or not to attempt to statically check asset library modules after they're loaded. If mlStaticCheckAssets is true and this is false, then no errors will be thrown for library modules. Defaults to false. |
+| mlTdeValidationEnabled | New in 3.13.0 - when true, then when a TDE template is loaded into a schemas database, it will first be validated. If that validation fails, the error from MarkLogic will be thrown and displayed. Defaults to true. |
 | mlUseRoxyTokenPrefix | When mlReplaceTokensInModules is set to true, then if this is true as well, tokens in modules are expected to start with "@ml.". If you do not want this behavior, set this property to false. In version 3.2.0 and later, defaults to false; prior to 3.2.0, defaults to true. |
 
 # Entity Services properties 
