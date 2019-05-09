@@ -4,6 +4,8 @@ As of version 2.6.0, schemas can be loaded from child directories of `src/main/m
 
 As of version 2.7.0, TDE rulesets no longer need to have a "tdex" or "tdej" suffix. Instead, any document with a URI starting with "/tde" will be put into the "http://marklogic.com/xdmp/tde" collection. 
 
+## Loading schemas into different databases
+
 As of version 3.11.0, schemas can be loaded from database-specific paths, as defined in the [[Project layout]] page. Example:
 
 ```
@@ -18,3 +20,7 @@ databases
     └───schemas
             my-other-schema.xsd
 ```
+
+## Validating TDE templates
+
+Starting in release 3.13.0, TDE templates are validated by default. The property "mlTdeValidationEnabled" can be set to "false" to disable this behavior. 
