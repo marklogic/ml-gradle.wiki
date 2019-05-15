@@ -73,8 +73,8 @@ Also see [[How modules are loaded]] for more information on how token replacemen
 You can add your own tokens via the "customTokens" Map<String, String> that's available on the [mlAppConfig object](https://github.com/marklogic-community/ml-app-deployer/blob/master/src/main/java/com/marklogic/appdeployer/AppConfig.java). Example:
 
     ext {
-      customTokens.put("%%MY_TOKEN%%", "someValue")
-      customTokens.put("ANOTHER_TOKEN", someGradleProperty)
+      mlAppConfig.customTokens.put("%%MY_TOKEN%%", "someValue")
+      mlAppConfig.customTokens.put("ANOTHER_TOKEN", someGradleProperty)
     }
 
 Note that you don't need to use the "%%" prefix and suffix - tokens can be any string. ml-gradle just uses "%%" to make it more obvious that tokens are in fact tokens.
