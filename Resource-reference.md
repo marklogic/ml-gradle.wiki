@@ -31,6 +31,7 @@ Configuration Management API (CMA) configurations are supported as of version 3.
 - [API Docs](http://docs.marklogic.com/REST/POST/manage/v3)
 - Path = ./configurations
 - [Example file](https://github.com/marklogic-community/ml-app-deployer/tree/master/src/test/resources/sample-app/cma/configurations)
+- See [the ml-app-deployer docs on CMA](https://github.com/marklogic-community/ml-app-deployer/wiki/Configuration-Management-API) for more information too. 
 
 ## CPF
 
