@@ -22,14 +22,7 @@ These properties are used by a variety of tasks and commands.
 
 # CMA properties
 
-The [Configuration Management API](http://docs.marklogic.com/REST/configuration-management-api) (CMA) is used by ml-gradle to speed up the deployment of certain resources. The following properties control when CMA is used.
-
-| Property  | Description |
-| --- | --- |
-| mlDeployAmpsWithCma | New in 3.11.0 - deploys all amps in a directory via one CMA request. Defaults to false.|
-| mlDeployForestsWithCma | New in 3.11.0 (replaces mlOptimizeWithCma) - deploys all forests for all databases except the default content database via one CMA request. The default content database is currently excluded because it's handled separately from all other databases (primarily so that a test database based on it can be created). Defaults to false. |
-| mlDeployPrivilegesWithCma | New in 3.11.0 - deploys all privileges in a directory via one CMA request. Defaults to false. |
-| mlOptimizeWithCma | New in 3.8.0, but deprecated in 3.11.0 - when using ML 9.0-5 or greater, you can set this to true to optimize the creation of forests via a CMA (Configuration Management API) package. Defaults to false. |
+The [Configuration Management API](http://docs.marklogic.com/REST/configuration-management-api) (CMA) is used by ml-gradle to speed up the deployment of certain resources. See the [ml-app-deployer docs](https://github.com/marklogic-community/ml-app-deployer/wiki/Configuration-Management-API) for more information, including a list of properties for configuring CMA usage. 
 
 # Manage server connection properties
 
@@ -97,7 +90,7 @@ Note that when a REST API server is created, it defaults to "digest" for authent
 
 # Data properties
 
-Version 3.13.0 added support for loading data as part of a deployment. See [Loading data] for more information, along with the [ml-app-deployer docs](https://github.com/marklogic-community/ml-app-deployer/wiki/Loading-data) for a list of properties. 
+Version 3.13.0 added support for loading data as part of a deployment. See [[Loading data]] for more information, along with the [ml-app-deployer docs](https://github.com/marklogic-community/ml-app-deployer/wiki/Loading-data) for a list of properties. 
 
 # Database and forest properties
 
