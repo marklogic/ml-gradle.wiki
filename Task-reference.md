@@ -227,11 +227,11 @@ If you're using MarkLogic 9, consider using [TDE](https://docs.marklogic.com/gui
 
 ## Task (scheduled tasks)
 
-- mlDeleteAllTasks
+- mlDeleteAllTasks - deletes all tasks in the ML cluster
 - mlDeployTasks
 - mlDisableAllTasks
 - mlEnableAllTasks
-- mlUndeployTasks
+- mlUndeployTasks - undeploys (deletes) only those tasks defined in your project
 - mlWaitForTaskServer
 
 ## Temporal
