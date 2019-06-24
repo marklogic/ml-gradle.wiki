@@ -84,8 +84,8 @@ See [[DMSDK Tasks]] for more information.
 
 The "mlNew*" tasks (except for mlNewProject, which was added in version 2.7.0) were added in version 3.6.0. See [[Generating new resources]] for more information on these tasks. 
 
-- mlCreateResource
-- mlCreateTransform
+- mlCreateResource - also see https://github.com/marklogic-community/ml-gradle/wiki/Common-tasks#create-a-new-resource
+- mlCreateTransform - also see https://github.com/marklogic-community/ml-gradle/wiki/Common-tasks#create-a-new-transform
 - mlExportResources
 - mlPrepareRestApiDependencies
 - mlPrintCommands = Prints information about each command used by mlDeploy and mlUndeploy; this is just for debugging purposes (moved to this group in 3.6.0; was in "General" prior to 3.6.0)
