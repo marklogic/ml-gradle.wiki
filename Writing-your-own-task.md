@@ -53,3 +53,10 @@ Starting in 3.14.0, you can also specify a custom DatabaseClient on an instance 
       client = hubConfig.newStagingClient()
       javascript = "my JS code here"
     }
+
+You can also use the following approach to access any database - though bear in mind, when you use the App-Services port, you likely won't have access to your modules database:
+
+    task myJavascriptTask(type: com.marklogic.gradle.task.ServerEvalTask) {
+      client = mlAppConfig.newAppServicesDatabaseClient("name of database")
+      javascript = "my JS code here"
+    }
