@@ -41,6 +41,37 @@ task testLoadModule {
 
 You can use this as a starting point for any sort of debugging test, such as for loading a service or transform. Just check out the [Java Client javadocs](https://docs.marklogic.com/javadoc/client/index.html) to see what calls need to be made. 
 
+## Configuring SSL
+
+The [Java Client SecurityContext javadocs](http://docs.marklogic.com/javadoc/client/com/marklogic/client/DatabaseClientFactory.SecurityContext.html) show the methods for configuring an SSL context and hostname verifier on the SecurityContext. You can call these methods to configure an SSL connection to your REST server:
+
+    def context = new com.marklogic.client.DatabaseClientFactory.DigestAuthContext(username, password)
+    // This is one possible implementation of an SSLContext
+    context.withSslContext(com.marklogic.client.ext.modulesloader.ssl.SimpleX509TrustManager.newSSLContext())
+    context.withHostnameVerifier(com.marklogic.client.DatabaseClientFactory.SSLHostnameVerifier.ANY)
+
+## Authenticating with a certificate
+
+If port 8000 and/or your REST API server (for loading REST extensions like services, transforms, and options) requires authenticating with a certificate, you can use the below task as a starting point for debugging authenticating with that app server. It doesn't load a module; it just evaluates a simple XQuery expression, which should suffice for verifying that you can authenticate correctly. 
+
+    task testAuthenticateWithCertificate {
+      doLast {
+        def host = "localhost"
+        def port = 8123 // the port of your REST API server
+        def certFile = "path/to/cert.p12"
+        def certPassword = "not-required"
+
+        // See https://docs.marklogic.com/javadoc/client/com/marklogic/client/DatabaseClientFactory.CertificateAuthContext.html
+        def context = new com.marklogic.client.DatabaseClientFactory.CertificateAuthContext(certFile, certPassword)
+        def client = com.marklogic.client.DatabaseClientFactory.newClient(host, port, context)
+        try {
+          println client.newServerEval().xquery("fn:current-dateTime()").evalAs(String.class)
+        } finally {
+          client.release()
+        }
+      }
+    }
+
 ## Verifying that modules are in the right directories
 
 See [[How modules are loaded]] to ensure that you have your modules in the directories that ml-gradle expects. 
@@ -85,33 +116,3 @@ To debug this, see [[Configuring security]] to understand what username/password
 
 To debug this, check the value of the "mlRestPort" property that's logged when using Gradle info-level logging (-i or --info on the command line). This tells you what application-specific REST server ml-gradle is trying to connect to. You can try using the script near the top of this page to debug the connection and loading of the REST module as well. 
 
-## Configuring SSL
-
-The [Java Client SecurityContext javadocs](http://docs.marklogic.com/javadoc/client/com/marklogic/client/DatabaseClientFactory.SecurityContext.html) show the methods for configuring an SSL context and hostname verifier on the SecurityContext. You can call these methods to configure an SSL connection to your REST server:
-
-    def context = new com.marklogic.client.DatabaseClientFactory.DigestAuthContext(username, password)
-    // This is one possible implementation of an SSLContext
-    context.withSslContext(com.marklogic.client.ext.modulesloader.ssl.SimpleX509TrustManager.newSSLContext())
-    context.withHostnameVerifier(com.marklogic.client.DatabaseClientFactory.SSLHostnameVerifier.ANY)
-
-## Authenticating with a certificate
-
-If port 8000 and/or your REST API server (for loading REST extensions like services, transforms, and options) requires authenticating with a certificate, you can use the below task as a starting point for debugging authenticating with that app server. It doesn't load a module; it just evaluates a simple XQuery expression, which should suffice for verifying that you can authenticate correctly. 
-
-    task testAuthenticateWithCertificate {
-      doLast {
-        def host = "localhost"
-        def port = 8123 // the port of your REST API server
-        def certFile = "path/to/cert.p12"
-        def certPassword = "not-required"
-
-        // See https://docs.marklogic.com/javadoc/client/com/marklogic/client/DatabaseClientFactory.CertificateAuthContext.html
-        def context = new com.marklogic.client.DatabaseClientFactory.CertificateAuthContext(certFile, certPassword)
-        def client = com.marklogic.client.DatabaseClientFactory.newClient(host, port, context)
-        try {
-          println client.newServerEval().xquery("fn:current-dateTime()").evalAs(String.class)
-        } finally {
-          client.release()
-        }
-      }
-    }
