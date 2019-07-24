@@ -47,8 +47,11 @@ The [Java Client SecurityContext javadocs](http://docs.marklogic.com/javadoc/cli
 
     def context = new com.marklogic.client.DatabaseClientFactory.DigestAuthContext(username, password)
     // This is one possible implementation of an SSLContext
-    context.withSslContext(com.marklogic.client.ext.modulesloader.ssl.SimpleX509TrustManager.newSSLContext())
-    context.withHostnameVerifier(com.marklogic.client.DatabaseClientFactory.SSLHostnameVerifier.ANY)
+    context.withSSLContext(
+        com.marklogic.client.ext.modulesloader.ssl.SimpleX509TrustManager.newSSLContext(),
+        new com.marklogic.client.ext.modulesloader.ssl.SimpleX509TrustManager()
+    )
+    context.withSSLHostnameVerifier(com.marklogic.client.DatabaseClientFactory.SSLHostnameVerifier.ANY)
 
 ## Authenticating with a certificate
 
