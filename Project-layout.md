@@ -113,3 +113,4 @@ databases
             my-schema.xsd
 ```
 
+Version 3.16.0 provides an alternate mechanism for when the name of the database isn't known at build time. Please see the [ml-app-deployer docs](https://github.com/marklogic-community/ml-app-deployer/wiki/Deploying-resources-to-databases) for more information. 
