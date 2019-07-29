@@ -1,11 +1,19 @@
 ml-gradle and its underlying libraries - ml-javaclient-util and ml-app-deployer - provide support for creating an app server with a certificate template and then, in the case of a REST API server, loading modules via an SSL connection with that server.
 
+Note that "SSL" is a misleading term these days, as the TLS protocol is widely used as a replacement for SSL. But "SSL" is still used throughout Java, particularly the SSLContext that is used to create a secure connection using either SSL or TLS. 
+
 [sample-project](https://github.com/marklogic-community/ml-gradle/tree/master/examples/sample-project) shows an example of how this works - here are the moving parts:
 
 - A [certificate template config file](https://github.com/marklogic-community/ml-gradle/tree/master/examples/sample-project/src/main/ml-config/security/certificate-templates) defines the template configuration.
 - The [REST API server file](https://github.com/marklogic-community/ml-gradle/blob/master/examples/sample-project/src/main/ml-config/servers/rest-api-server.json) includes a reference to the SSL certificate template (see [[Referring to a resource by its ID]] for how this ID reference works).
 - The [build.gradle](https://github.com/marklogic-community/ml-gradle/blob/master/examples/sample-project/build.gradle) file adds an instance of GenerateTemporaryCertificateCommand to the mlDeploy task. This temporary certificate is then used by the REST API server (the management API offers other options for generating real certificates). Without generating this certificate, the REST API server won't be able to accept HTTP or HTTPS connections.
 - [gradle.properties](https://github.com/marklogic-community/ml-gradle/blob/master/examples/sample-project/gradle.properties) includes mlSimpleSsl=true. This tells ml-gradle to use a very basic SSLContext and SSLHostnameVerifier (basic in that they do no validation) when loading modules into a REST API server.
+
+## Selecting the SSLContext protocol
+
+Starting in 3.16.0, the default protocol is TLSv1.2. You can override this by setting the mlSimpleSsl and/or mlAppServicesSimpleSsl properties to any value besides "true" or "false". 
+
+## Customizing the SSL objects
 
 Instead of using mlSimpleSsl, you can always configure your own SSLContext and SSLHostnameVerifier. The [AppConfig](https://github.com/marklogic-community/ml-app-deployer/blob/master/src/main/java/com/marklogic/appdeployer/AppConfig.java) instance that is stored under the key "mlAppConfig" by ml-gradle has properties named "restSslContext" and "restSslHostnameVerifier" for these objects. You can set these to anything in your build.gradle file - here's a pseudocode example:
 
