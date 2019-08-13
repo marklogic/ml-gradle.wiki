@@ -14,10 +14,6 @@ buildscript {
     }
 }
 
-plugins { 
-    id "java" 
-}
-
 task testLoadModule {
     doLast {
         // See https://docs.marklogic.com/javadoc/client/com/marklogic/client/DatabaseClientFactory.html
@@ -52,6 +48,20 @@ The [Java Client SecurityContext javadocs](http://docs.marklogic.com/javadoc/cli
         new com.marklogic.client.ext.modulesloader.ssl.SimpleX509TrustManager()
     )
     context.withSSLHostnameVerifier(com.marklogic.client.DatabaseClientFactory.SSLHostnameVerifier.ANY)
+
+To reference the classes in that chunk of code, you'll need to adjust your buildscript as shown below:
+
+```
+buildscript {
+	repositories {
+		jcenter()
+	}
+	dependencies {
+		classpath "com.marklogic:marklogic-client-api:4.2.0"
+		classpath "com.marklogic:ml-javaclient-util:3.13.3"
+	}
+}
+```
 
 ## Authenticating with a certificate
 
