@@ -1,4 +1,4 @@
-New in 3.3.0, ml-gradle provides several tasks for easily exporting any set of documents in MarkLogic to either a single file/zip or many files/zips. These tasks make use of the [DMSDK Jobs](https://github.com/marklogic-community/ml-javaclient-util/wiki/DMSDK-Jobs) provided by the [ml-javaclient-util](https://github.com/marklogic-community/ml-javaclient-util) library. 
+New in 3.3.0, ml-gradle provides several tasks for easily exporting any set of documents in MarkLogic to either a single file/zip or many files/zips. These tasks make use of the [Data Movement SDK](http://docs.marklogic.com/guide/java/data-movement) and the [DMSDK Jobs](https://github.com/marklogic-community/ml-javaclient-util/wiki/DMSDK-Jobs) provided by the [ml-javaclient-util](https://github.com/marklogic-community/ml-javaclient-util) library. 
 
 The tasks provided by 3.3.0 are:
 
@@ -6,6 +6,8 @@ The tasks provided by 3.3.0 are:
 - mlExportToZip
 - mlExportBatchesToDirectory
 - mlExportBatchesToZips
+
+Note that if none of these tasks support your requirements for exporting data, you can likely use the [Data Movement SDK](http://docs.marklogic.com/guide/java/data-movement) by itself to write a program that will meet your requirements. 
 
 Each of the tasks for exporting data can be configured via several properties. To see the available properties for any task, just run the task with "-PjobProperties" (no value needed) - for example:
 
