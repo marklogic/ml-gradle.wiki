@@ -159,6 +159,19 @@ With a little more code, you can access any method on the QueryBatcherTemplate c
       }
     }
 
+## Writing custom tasks that reuse DMSDK tasks
+
+You can also write a custom task that reuses a DMSDK task and sets the relevant properties before the task executes. For example, a custom task for exporting documents from a collection to a file would look like this:
+
+```
+task exportMyData(type: com.marklogic.gradle.task.datamovement.ExportToFileTask) {
+  doFirst {
+    project.ext.whereCollections = "my-data"
+    project.ext.exportPath = /path/to/export/to
+  }
+}
+```
+
 ## Debugging DMSDK with Gradle
 
 If you're having an issue with a DMSDK task, a good way to debug it is to create a Gradle task that uses DMSDK directly without any of the plumbing provided by the [marklogic-data-movement-components](https://github.com/marklogic-community/marklogic-data-movement-components/) project. 
