@@ -19,7 +19,7 @@ First, let's declare ml-gradle as a regular application dependency instead of a 
       mlgradle
     }
     dependencies {
-      mlgradle "com.marklogic:ml-gradle:2.9.0"
+      mlgradle "com.marklogic:ml-gradle:3.16.0"
     }
 
 Next, let's make a task that copies ml-gradle and all of its dependencies to a directory (any directory is fine here):
