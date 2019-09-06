@@ -6,7 +6,7 @@ For an example of this, please see the [build.gradle file in the disconnected ex
 
 ## Packaging up ml-gradle for offline usage
 
-If you'd like to use ml-gradle in an environment where you can't connect to repositories like jcenter and mavenCentral, you can copy some of what's in the disconnected-project build.gradle file to package up a zip of ml-gradle and its dependencies and then reference those from the filesystem in your build.gradle file. 
+If you'd like to use ml-gradle in an environment where you can't connect to repositories like jcenter and mavenCentral, you can copy some of what's in the disconnected-project build.gradle file to package up a zip of ml-gradle and its dependencies and then reference those from the filesystem in your build.gradle file. Alternatively, you can build an "uber" jar - see the next section below. 
 
 To do this, you'll need to be in a "connected" environment to begin so you can download ml-gradle dependencies. You'll also need access to Gradle and a build.gradle file to edit.
 
@@ -47,3 +47,41 @@ Once you have your ml-gradle dependencies in your offline environment, you'll th
 
 You should be in business now - no repositories needed, you have everything you need for ml-gradle in that directory of jars.
 
+## Creating an uber jar of ml-gradle
+
+If you'd prefer to have a single jar containing all ml-gradle dependency classes, as opposed to a zip or tar of all the dependency jars, toss the following into a build.gradle file:
+
+```
+plugins {
+	id "java"
+}
+
+repositories {
+	jcenter()
+}
+
+dependencies {
+	compile "com.marklogic:ml-gradle:3.16.0"
+}
+
+jar {
+	from {
+		configurations.compile.collect { it.isDirectory() ? it : zipTree(it) }
+	}
+}
+```
+
+Then run:
+
+    gradle jar
+
+This will produce an uber jar under ./build/libs. You can then copy that to another project and reference it in that project's build.gradle file:
+
+```
+buildscript {
+	dependencies {
+		classpath fileTree(dir: "path/to/uber-jar-directory", include: "*.jar")
+	}
+}
+apply plugin: "com.marklogic.ml-gradle"
+```
