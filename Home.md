@@ -11,6 +11,8 @@ To learn more about ml-gradle, choose from one of the links below, or browse the
 
 Looking to migrate a Roxy project to ml-gradle? Please see [the migration guide](https://github.com/marklogic-community/ml-gradle/wiki/Migrating-a-Roxy-project-to-ml-gradle). 
 
+Need to use ml-gradle, but you're in an environment where you can't use Gradle to download ml-gradle and its dependencies? See [[Offline support]]. 
+
 ## ml-gradle Configuration
 
 "Configuration" can refer to several aspects of ml-gradle; the following links describe the different ways that ml-gradle can be configured:
