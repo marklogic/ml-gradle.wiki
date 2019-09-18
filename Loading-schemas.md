@@ -24,3 +24,7 @@ databases
 ## Validating TDE templates
 
 Starting in release 3.13.0, TDE templates are validated by default. The property "mlTdeValidationEnabled" can be set to "false" to disable this behavior. 
+
+## Token replacement
+
+As of release 3.16.1, tokens will be replaced in schema files, just like they are for modules. 
