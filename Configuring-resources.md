@@ -18,17 +18,19 @@ ml-gradle version 3.5.2 provides support for generating new resources from scrat
 
 ## Using tokens in payload files
 
-The contents of resource payloads often need to be altered based on the deployment environment. By default, ml-gradle [registers several tokens](https://github.com/marklogic-community/ml-app-deployer/blob/b15b751d4acf19736a6f317c5ab9db888d107262/src/main/java/com/marklogic/appdeployer/command/DefaultPayloadTokenReplacer.java#L14) that can be used in any payload, most of which have a default value based on the value of the "mlAppName" property:
+The contents of resource payloads often need to be altered based on the deployment environment. By default, ml-gradle [registers several tokens](https://github.com/marklogic-community/ml-app-deployer/blob/b15b751d4acf19736a6f317c5ab9db888d107262/src/main/java/com/marklogic/appdeployer/command/DefaultPayloadTokenReplacer.java#L14), most of which have a default value based on the value of the "mlAppName" property. 
 
-1. %%NAME%% - typically used for a REST API server name
-1. %%GROUP%% - typically used for a REST API server group
-1. %%PORT%% - typically used for a REST API server port
-1. %%DATABASE%% - the name of the content database
+These tokens are geared towards an application using a REST API server and optionally a separate REST API server for test purposes, along with a single triggers database and a single schemas database. They were created before the change in 3.2.0 (see below) to expose all Gradle properties as tokens. For that reason, it's best to only use these tokens in the context of creating a REST API server. Otherwise, see the section below on how all Gradle properties are exposed as tokens.
+
+1. %%NAME%% - used when deploying a REST API server
+1. %%GROUP%% - based off mlGroupName; defaults to "Default"
+1. %%PORT%% - used when deploying a REST API server; based off mlRestPort and mlTestRestPort
+1. %%DATABASE%% - the name of the content database or test 
 1. %%MODULES_DATABASE%% - the name of the modules database
 1. %%TRIGGERS_DATABASE%% - the name of the triggers database
 1. %%SCHEMAS_DATABASE%% - the name of the schemas database
 
-You don't need to use any of the above tokens - they're primarily set to facilitate creating a new REST API application whose resources are named dynamically based on the mlAppName property - i.e. by simply setting mlAppName to "petstore", the names of common resources have an expected name:
+The above tokens are primarily set to facilitate creating a new REST API application whose resources are named dynamically based on the mlAppName property - i.e. by simply setting mlAppName to "petstore", the names of common resources have an expected name:
 
 - The REST server (if one is created) has a name of "petstore". In 3.4.0, this can be overridden via the mlRestServerName property.
 - The test REST server (created if mlTestRestPort is set) has a name of "petstore-test". In 3.4.0, this can be overridden via the mlTestRestServerName property.
