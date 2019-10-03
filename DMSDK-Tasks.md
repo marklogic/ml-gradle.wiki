@@ -97,7 +97,7 @@ In addition, if you'd like some basic logging generated for each batch of URIs t
 
 ## Specifying a database
 
-By default, each Data Movement task will connect to ML using the value of mlRestPort. This of course means that the database that the task reads from / writes to will be the content database associated with the app server listening on the value of mlRestPort.
+By default, each Data Movement task will connect to ML using the value of mlRestPort (on a Data Hub Framework project, this will instead be the value of mlFinalPort). This of course means that the database that the task reads from / writes to will be the content database associated with the app server listening on the value of mlRestPort.
 
 To specify a different database, use the "database" property:
 
