@@ -1,8 +1,13 @@
 ml-gradle deploys and configures applications via the endpoints defined by the [MarkLogic Management REST API](http://docs.marklogic.com/REST/management). The payloads it sends to these endpoints are defined by the files you create under `src/main/ml-config` (the default configuration directory). 
 
-Each of the sub-folders of `src/main/ml-config` maps to a configurable item in the manage API. If you need an example of what one of these files looks like, you can see the list of fields in the [Management REST API docs](http://docs.marklogic.com/REST/management). Simply browse to the appropriate item's properties (GET) link. For example, [here is the link for databases](http://docs.marklogic.com/REST/GET/manage/v2/databases/%5Bid-or-name%5D/properties). Simply scroll down to the Usage section at the end for a list of all the properties.
+Each of the directories in a configuration directory maps to a configurable item in the manage API. If you need an example of what one of these files looks like, you can see the list of fields in the [Management REST API docs](http://docs.marklogic.com/REST/management). Simply browse to the appropriate item's properties (GET) link. For example, [here is the link for databases](http://docs.marklogic.com/REST/GET/manage/v2/databases/%5Bid-or-name%5D/properties). Simply scroll down to the Usage section at the end for a list of all the properties.
 
 If you prefer to see a real example, you can ask MarkLogic to return the format to you by accessing the Management API directly from your browser. Simply navigate to [http://localhost:8002/manage/v2](http://localhost:8002/manage/v2) and start browsing down to the item in question. Then click on the link that says related-view : properties. Next click on the alternative formats : json link to view the json format.
+
+If you're ever unsure of what to put into a resource file, you can use a combination of the Admin UI and the aforementioned Manage API to find out what JSON or XML to add to the file:
+
+# Configure the resource using the Admin UI - for example, add some indexes to a database
+# Then go to the Manage API - e.g. host:8002/manage/v2/databases - and find the resource that you just configured, click on properties for it, and then select the JSON or XML view. This allows you to find the JSON or XML equivalent of what you just configured via the Admin UI. 
 
 ## Multiple configuration directories
 
