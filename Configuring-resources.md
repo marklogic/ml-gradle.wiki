@@ -6,8 +6,8 @@ If you prefer to see a real example, you can ask MarkLogic to return the format 
 
 If you're ever unsure of what to put into a resource file, you can use a combination of the Admin UI and the aforementioned Manage API to find out what JSON or XML to add to the file:
 
-# Configure the resource using the Admin UI - for example, add some indexes to a database
-# Then go to the Manage API - e.g. host:8002/manage/v2/databases - and find the resource that you just configured, click on properties for it, and then select the JSON or XML view. This allows you to find the JSON or XML equivalent of what you just configured via the Admin UI. 
+1. Configure the resource using the Admin UI - for example, add some indexes to a database
+1. Then go to the Manage API - e.g. host:8002/manage/v2/databases - and find the resource that you just configured, click on properties for it, and then select the JSON or XML view. This allows you to find the JSON or XML equivalent of what you just configured via the Admin UI. 
 
 ## Multiple configuration directories
 
