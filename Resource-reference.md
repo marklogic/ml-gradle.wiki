@@ -180,6 +180,13 @@ Note that [TDE](https://docs.marklogic.com/guide/app-dev/TDE) in ML9 is an alter
 - Path = ./view-schemas, and ./databases/(name of database)/view-schemas
 - [Example files](https://github.com/marklogic-community/ml-gradle/tree/master/examples/sample-project/src/main/ml-config/view-schemas)
 
+## Task Server
+
+- [API Docs](http://docs.marklogic.com/REST/PUT/manage/v2/task-servers/[id-or-name]/properties)
+- Path = ./task-servers
+- [Example file](https://github.com/marklogic-community/ml-app-deployer/blob/master/src/test/resources/sample-app/src/main/ml-config/task-servers/task-server.json)
+- The command for updating the task server assumes that the task server is named "TaskServer", as there is not yet a way to change that. 
+
 ## Temporal
 
 - [API Docs](http://docs.marklogic.com/REST/management/temporal)
