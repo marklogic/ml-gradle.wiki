@@ -1,6 +1,10 @@
 Similar to non-REST modules, schemas are loaded by default via the App-Services server on port 8000. The [Property reference](https://github.com/marklogic-community/ml-gradle/wiki/Property-reference#app-services-server-connection-properties) defines the various properties for how a connection is made to 8000.  
 
+## Specifying collections and permissions for schemas
+
 As of version 2.6.0, schemas can be loaded from child directories of `src/main/ml-schemas`, and they can also be loaded into custom collections. See https://github.com/marklogic-community/ml-javaclient-util/wiki/Loading-files#specifying-collections-and-permissions for more information. 
+
+## Loading TDE templates
 
 As of version 2.7.0, TDE rulesets no longer need to have a "tdex" or "tdej" suffix. Instead, any document with a URI starting with "/tde" will be put into the "http://marklogic.com/xdmp/tde" collection. 
 
