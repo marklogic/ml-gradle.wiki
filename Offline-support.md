@@ -47,6 +47,8 @@ Once you have your ml-gradle dependencies in your offline environment, you'll th
 
 You should be in business now - no repositories needed, you have everything you need for ml-gradle in that directory of jars.
 
+If you're using MarkLogic's Data Hub Framework, then [this gist](https://gist.github.com/awanczowski/eea1e140e60fd0cb7653a0bc6ec648fc) may be helpful to you as well. 
+
 ## Creating an uber jar of ml-gradle
 
 If you'd prefer to have a single jar containing all ml-gradle dependency classes, as opposed to a zip or tar of all the dependency jars, toss the following into a build.gradle file:
