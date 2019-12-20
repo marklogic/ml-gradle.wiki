@@ -50,6 +50,15 @@ If your application deploys a REST API server, ml-gradle will look for "./databa
 
 Note that some resources can be defined in directories under "./databases/(name of database)" - see this [ml-app-deployer Wiki page](https://github.com/marklogic-community/ml-app-deployer/wiki/Deploying-resources-to-databases) for more information. 
 
+## Database Rebalancer 
+
+This includes configuring Tiered Storage via range partitions and query partitions.
+
+- [API Docs](http://docs.marklogic.com/REST/management/database-rebalancer)
+- Path for range partitions = ./databases/(name of database)/partitions
+- Path for query partitions = ./databases/(name of database)/query-partitions
+- Example - TODO
+
 ## Flexible Replication
 
 - [API Docs](http://docs.marklogic.com/REST/management/flexible-replication)
