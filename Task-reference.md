@@ -64,6 +64,15 @@ Note too that the [[Common tasks]] page is intended to provide a summary of the 
 
 See [[Creating forests]] for more information too.
 
+## Database Rebalancer
+
+These tasks are all new in version 3.17.0:
+
+- mlDeployPartitions
+- mlDeployPartitionQueries
+- mlTakePartitionOffline
+- mlTakePartitionOnline
+
 ## Data Movement
 
 See [[DMSDK Tasks]] for more information.
