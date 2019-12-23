@@ -52,12 +52,15 @@ Note that some resources can be defined in directories under "./databases/(name 
 
 ## Database Rebalancer 
 
-This includes configuring Tiered Storage via range partitions and query partitions.
+These resources are part of configuring Tiered Storage for a database.
 
 - [API Docs](http://docs.marklogic.com/REST/management/database-rebalancer)
+- Also see the [Tiered Storage docs] for more information on requirements for your database
 - Path for range partitions = ./databases/(name of database)/partitions
 - Path for query partitions = ./databases/(name of database)/query-partitions
-- Example - TODO
+- [Partitions example project](https://github.com/marklogic-community/ml-gradle/tree/dev/examples/partition-project)
+- More information at [ml-app-deployer](https://github.com/marklogic-community/ml-app-deployer/wiki/Database-Rebalancer)
+- Also see the [Task Reference](https://github.com/marklogic-community/ml-gradle/wiki/Task-reference#database-rebalancer) for tasks for taking partitions online and offline
 
 ## Flexible Replication
 
