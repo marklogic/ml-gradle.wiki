@@ -154,6 +154,7 @@ This resource type is supported on ML8 but not yet ML9.
 - [API Docs](http://docs.marklogic.com/REST/management/security)
 - Path = ./security/privileges
 - [Example file](https://github.com/marklogic-community/ml-gradle/tree/master/examples/sample-project/src/main/ml-config/security/privileges)
+- Also see [the ml-app-deployer Wiki page on privileges](https://github.com/marklogic-community/ml-app-deployer/wiki/Privileges)
 
 ## Security - Protected Collections
 
