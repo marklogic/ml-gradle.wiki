@@ -7,6 +7,12 @@ In version 3.0.0, you can setup a simple SSL context while connecting to the Man
 
 Under the hood, this uses the SSLContextBuilder class in HttpClient to construct an SSLContext that trusts every request. That SSLContext is then used by the RestTemplate object that is used to connect to either the Manage or Admin app server.
 
+## Using your JVM's default keystore
+
+Starting in 3.17.0, you can set mlAdminUseDefaultKeystore=true and mlManageUseDefaultKeystore=true so that your JVM's default keystore is used for trusting certificates (as opposed to the "trust everything" approach employed by mlAdminSimpleSsl and mlManageSimpleSsl). Note that you'll still need to set mlAdminScheme and mlManageScheme. See the Property Reference for additional properties that you can configure when using this approach.
+
+## Customizing the SSL connection
+
 If you need to setup an SSL connection in a differ manner, please see [this ticket](https://github.com/marklogic-community/ml-gradle/issues/201) for an example of doing so within the build.gradle file. [This article](http://www.baeldung.com/httpclient-ssl) may help as well. 
 
 ## New in 3.4.0
