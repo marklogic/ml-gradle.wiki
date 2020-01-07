@@ -44,7 +44,7 @@ Thus, if we do a simple deployment using our example:
 
 Then ml-gradle will load all of the marklogic-unit-test modules into the application's modules database.
 
-The reason that these modules are loaded is because when mlPrepareRestApiDependencies runs, it adds each "build/mlRestApi/(name of bundle)/ml-modules" directory to the list of module paths that modules are loaded from. In addition, ml-gradle will load modules from these directories first, so that if your application modules - specifically REST API modules like services - import these library modules in these directory, those import statements will succeed. 
+The reason that these modules are loaded is because when mlPrepareBundles runs, it adds each "build/mlBundle/(name of bundle)/ml-modules" directory to the list of module paths that modules are loaded from. In addition, ml-gradle will load modules from these directories first, so that if your application modules - specifically REST API modules like services - import these library modules in these directory, those import statements will succeed. 
 
 ## Integrating with mlWatch
 
