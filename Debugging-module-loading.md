@@ -95,6 +95,14 @@ If you have binary files that are loaded into your modules but are corrupted, od
 
     mlAdditionalBinaryExtensions=xlsm,xlsx
 
+## A module is bad, but not sure which one?
+
+ml-gradle defaults to loading modules in a batch call to ML, which is much more efficient than loading them one at a time. But if a module is invalid - e.g. a module is a JSON file with malformed JSON in it - then the error from ML will not state which module/document was bad. In such a scenario, it's useful to load each module in a separate call to ML. That way, when using "-i", you'll see what file was being processed right before the error message. 
+
+To control the number of modules sent in a call to ML, set the following property:
+
+    mlModulesLoaderBatchSize=1
+
 ## Module loading taking a long time?
 
 Some projects have reported that when there are hundreds of non-REST modules to load or more (i.e. those under src/main/ml-config/root or src/main/ml-config/ext), the single call (defaults to port 8000) that loads the modules can take significantly different amounts of time on different machines - i.e. a few seconds on one machine, a few minutes on another machine. 
