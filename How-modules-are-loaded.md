@@ -11,7 +11,7 @@ To accommodate storing both REST API specific modules (such as options, services
 1. /rest-properties.json or /rest-properties.xml - If either file exists, it's used to configure the REST API server associated with mlRestPort/mlTestRestPort via the [REST properties endpoint](http://docs.marklogic.com/REST/PUT/v1/config/properties). 
 1. In addition, any "unrecognized" directory under ml-modules - i.e. a directory that isn't one of the above - will have its contents loaded into the modules database. Prior to ml-gradle 3.0.0, the URI of each such document would include the name of the unrecognized directory. But with version 3.0.0 and greater, the URI does not have the unrecognized directory name. Best practice is to stick with "ext" and "root" for modules and not use this feature!
 
-Modules are loaded when you run "mlDeploy". They can also be loaded by themselves (note that as described below, mlLoadModules only loads modules that have been created or modified since mlLoadModules was last run - mlReloadModules ensures everything is loaded):
+Modules are loaded when you run "mlDeploy". They can also be loaded by themselves (note that prior to ml-gradle 4.0.0, mlLoadModules only loads modules that have been created or modified since mlLoadModules was last run - mlReloadModules ensures everything is loaded; starting with 4.0.0, mlLoadModules loads all modules by default):
 
     gradle mlLoadModules
 
@@ -77,6 +77,7 @@ Starting in 3.14.0, ml-gradle will include the name of the host that modules are
 
     mlModuleTimestampsUseHost=false
 
+Starting with 4.0.0 though, this feature typically will not be needed since mlLoadModules loads all modules by default, where prior to 4.0.0, only new/modified modules were loaded by default. 
 
 ## Copying search options to additional app servers
 
