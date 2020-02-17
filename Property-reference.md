@@ -52,14 +52,14 @@ These properties are used for connecting to the Admin server that by default is 
 | Property  | Description |
 | --- | --- |
 | mlAdminHost | Specifies the host to connect to for admin-required operations. Defaults to the value of mlHost. |
-| mlAdminPassword | DEPRECATED in 3.4.0 - Password for the user specified by mlAdminUsername. Defaults to the value of mlPassword. In 3.4.0 and later, mlManagePassword is used, since the user identified by mlManageUsername should suffice for invoking every Manage endpoint on 8001. |
+| mlAdminPassword | Deprecated in 3.4.0, and removed in 4.0.0 - Password for the user specified by mlAdminUsername. Defaults to the value of mlPassword. In 3.4.0 and later, mlManagePassword is used, since the user identified by mlManageUsername should suffice for invoking every Manage endpoint on 8001. |
 | mlAdminPort | Specifies the port for the Admin server in MarkLogic. Defaults to 8001. |
 | mlAdminScheme | New in 2.7.0 - specifies the scheme - http or https - to use when connecting to the Admin server. Defaults to http. |
 | mlAdminSimpleSsl | New in 3.0.0 - use a simple SSL context when connecting to the Admin server. Defaults to false. |
 | mlAdminSslProtocol | New in 3.17.0 - specify the protocol to use for SSL connections. No default value (but as of this version, TLSv1.2 is used by default). |
 | mlAdminTrustManagementAlgorithm | When setting mlAdminUseDefaultKeystore to true, can set this in case the JVM's default algorithm (likely PKIX) - is not correct for your JVM's default keystore. No default value. |
 | mlAdminUseDefaultKeystore | New in 3.17.0 - instead of using a trust-everything approach with mlAdminSimpleSsl, set this to true to use the JVM's default keystore for determining whether to trust a server certificate or not. Defaults to false. |
-| mlAdminUsername | DEPRECATED in 3.4.0 - MarkLogic user for connecting to the Admin server on port 8001. In 3.4.0 and later, mlManageUsername is used, since that user should suffice for invoking every Manage endpoint on 8001. |
+| mlAdminUsername | Deprecated in 3.4.0, and removed in 4.0.0 - MarkLogic user for connecting to the Admin server on port 8001. In 3.4.0 and later, mlManageUsername is used, since that user should suffice for invoking every Manage endpoint on 8001. |
 
 # App-Services server connection properties
 
@@ -147,7 +147,7 @@ These properties specify how resources not covered above are to be deployed.
 | Property  | Description |
 | --- | --- |
 | mlAddHostNameTokens | New in 3.13.0 - see the [scheduled task docs](https://github.com/marklogic-community/ml-app-deployer/wiki/Scheduled-Tasks) for more information. Note that this property is only processed when deploying resources via mlDeploy or any of the other mlDeploy(resource type) tasks. Defaults to false. |
-| mlConfigDir | Deprecated, use mlConfigPath or mlConfigPaths. |
+| mlConfigDir | Deprecated in 3.x, removed in 4.0.0, use mlConfigPath or mlConfigPaths. |
 | mlConfigPath | Path to the parent directory containing all of the configuration directories. Defaults to src/main/ml-config. |
 | mlConfigPaths | New in 3.3.0 - allows for setting multiple paths for configuration directories. Useful for when you want to have environment-specific resources. If this is set, then mlConfigDir and mlConfigPath will be ignored (there's no reason to set either if mlConfigPaths is set). If not set, then src/main/ml-config is used as the path to a single configuration directory. |
 | mlFlexrepPath | Specifies the path for Flexrep configuration files. No default value for this property, but Flexrep files by default are expected to be found at "(mlConfigPath)/flexrep". |
@@ -184,7 +184,7 @@ These properties specify how modules and schemas should be loaded.
 | mlModuleTimestampsUseHost | New in 3.14.0 - specifies whether the host that modules are loaded via should be included in the property keys in the module timestamps file. Defaults to true. |
 | mlReplaceTokensInModules | Enables or disables whether tokens will be replaced in module files. This is used to support Roxy-like token substitutions in modules. Also see mlUseRoxyTokenPrefix. Defaults to true. |
 | mlSchemaPaths | New in 3.13.0 - comma-delimited list of paths to files that should be loaded into the application's schemas databases. Defaults to src/main/ml-schemas. |
-| mlSchemasPath | Deprecated in 3.13.0 - path to files that should be loaded into the application's schemas database. Defaults to src/main/ml-schemas. |
+| mlSchemasPath | Deprecated in 3.13.0, removed in 4.0.0 - path to files that should be loaded into the application's schemas database. Defaults to src/main/ml-schemas. |
 | mlStaticCheckAssets | Specifies whether or not to statically check asset modules after they're loaded. Defaults to false. |
 | mlStaticCheckLibraryAssets | Specifies whether or not to attempt to statically check asset library modules after they're loaded. If mlStaticCheckAssets is true and this is false, then no errors will be thrown for library modules. Defaults to false. |
 | mlTdeValidationEnabled | New in 3.13.0 - when true, then when a TDE template is loaded into a schemas database, it will first be validated. If that validation fails, the error from MarkLogic will be thrown and displayed. Defaults to true. |
