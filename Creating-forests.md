@@ -114,7 +114,7 @@ If you're interested in reusing the code for calculating forests, just check out
 
 ## Customizing forest names
 
-Starting in version 3.7.0, you can customize how forests are named when using the property-driven approach. Forests are created using the [ml-app-deployer library](https://github.com/marklogic-community/ml-app-deployer), and that library uses an instance of the [ForestNamingStrategy](https://github.com/marklogic-community/ml-app-deployer/blob/dev/src/main/java/com/marklogic/appdeployer/command/forests/ForestNamingStrategy.java) interface to name primary forests and replica forests. 
+Starting in version 3.7.0, you can customize how forests are named when using the property-driven approach. Forests are created using the [ml-app-deployer library](https://github.com/marklogic-community/ml-app-deployer), and that library uses an instance of the [ForestNamingStrategy](https://github.com/marklogic-community/ml-app-deployer/blob/master/src/main/java/com/marklogic/appdeployer/command/forests/ForestNamingStrategy.java) interface to name primary forests and replica forests. 
 
 To use your own instance of ForestNamingStrategy, you'll need to add a script like what's below to your build.gradle file (you can of course reference an implementation of ForestNamingStrategy that's in an external jar). The important part is to associate an implementation of ForestNamingStrategy with a database name, as shown in the "ext" block in the script:
 
