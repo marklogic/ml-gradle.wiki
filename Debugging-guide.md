@@ -47,7 +47,9 @@ In the case of a resource file that the Manage API can't process, the error thro
 
 ### Debugging Forbidden errors
 
-In the case of a 403 Forbidden error, with a message such as "You do not have credentials to access /manage/v2/databases/databaseName/properties", the message may be misleading in case the MarkLogic user you're using has granular privileges that allow the user to access the "databaseName" database, but not modify every particular property. The Manage API will return the same error message regardless of whether the user cannot access the resource or can access it but not modify a particular property. So in this scenario, check the contents of your resource file to see if there are properties that your user is not allowed to modify. A good test is to remove nearly everything from the resource file except for its name - database-name in this case - and then try deploying again. If that succeeds, then your user is able to access the resource, and your resource file then has one or more properties that the user is not allowed to modify. 
+In the case of a 403 Forbidden error, with a message such as "You do not have credentials to access /manage/v2/databases/databaseName/properties", the message may be misleading in case the MarkLogic user you're using has granular privileges that allow the user to access the "databaseName" database, but not modify every particular property. The Manage API will return the same error message regardless of whether the user cannot access the resource or can access it but not modify a particular property. 
+
+So in this scenario, check the contents of your resource file to see if there are properties that your user is not allowed to modify. A good test is to remove nearly everything from the resource file except for its name - database-name in this case - and then try deploying again. If that succeeds, then your user is able to access the resource, and your resource file then has one or more properties that the user is not allowed to modify. 
 
 
 ## Debugging module loading
