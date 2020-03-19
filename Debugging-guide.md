@@ -45,6 +45,11 @@ In the case of a resource file that the Manage API can't process, the error thro
     Execution failed for task ':mlDeployRoles'.
     > Unable to read resource payload: unexpected element (uri:"", local:"bad-role"). Expected elements are <{http://marklogic.com/manage}role-properties>
 
+### Debugging Forbidden errors
+
+In the case of a 403 Forbidden error, with a message such as "You do not have credentials to access /manage/v2/databases/databaseName/properties", the message may be misleading in case the MarkLogic user you're using has granular privileges that allow the user to access the "databaseName" database, but not modify every particular property. The Manage API will return the same error message regardless of whether the user cannot access the resource or can access it but not modify a particular property. So in this scenario, check the contents of your resource file to see if there are properties that your user is not allowed to modify. A good test is to remove nearly everything from the resource file except for its name - database-name in this case - and then try deploying again. If that succeeds, then your user is able to access the resource, and your resource file then has one or more properties that the user is not allowed to modify. 
+
+
 ## Debugging module loading
 
 Deploying an application to MarkLogic generally involves two steps - deploying resources (databases, servers, users, etc), and loading modules into a modules database. Deploying resources happens via the Manage API on port 8002, while loading modules happens via a combination of two ports - 8000 for non-REST modules (called "asset" modules in the REST API docs), and an application-specific port for REST modules (options, services, and transforms). 
