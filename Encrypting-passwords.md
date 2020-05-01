@@ -28,3 +28,11 @@ Then, add the following block to your build.gradle file:
     }
 
 Now, when any Gradle task is run, the ml-gradle password properties (stored in the mlManageConfig, mlAdminConfig, and mlAppConfig objects that are referenced above) will be set based on values in the credentials plugin, and the connections to the Admin and Manage servers will be created using these passwords. 
+
+## Data Hub note
+
+If you are attempting to use the Gradle credentials plugin on a [Data Hub project](https://github.com/marklogic/marklogic-data-hub), and you're using version 5.2.0 or higher, you'll need to add the following line to the "ext" block:
+
+    hubConfig.mlPassword = myPassword
+
+This should work in version 5.1.0 of Data Hub as well, and possibly version 5.0.0. Also note this is not guaranteed to work, as ml-gradle does not have any knowledge of the Data Hub software. This is just included as a tip in case you arrived here trying to figure out how to use the Gradle credentials plugin with Data Hub. 
