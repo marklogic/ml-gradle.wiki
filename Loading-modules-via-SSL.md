@@ -2,12 +2,12 @@ ml-gradle and its underlying libraries - ml-javaclient-util and ml-app-deployer 
 
 Note that "SSL" is a misleading term these days, as the TLS protocol is widely used as a replacement for SSL. But "SSL" is still used throughout Java, particularly the SSLContext that is used to create a secure connection using either SSL or TLS. 
 
-[sample-project](https://github.com/marklogic-community/ml-gradle/tree/master/examples/sample-project) shows an example of how this works - here are the moving parts:
+The [ssl-project example project](https://github.com/marklogic-community/ml-gradle/tree/master/examples/ssl-project) shows an example of how this works - here are the moving parts:
 
-- A [certificate template config file](https://github.com/marklogic-community/ml-gradle/tree/master/examples/sample-project/src/main/ml-config/security/certificate-templates) defines the template configuration.
-- The [REST API server file](https://github.com/marklogic-community/ml-gradle/blob/master/examples/sample-project/src/main/ml-config/servers/rest-api-server.json) includes a reference to the SSL certificate template (see [[Referring to a resource by its ID]] for how this ID reference works).
-- The [build.gradle](https://github.com/marklogic-community/ml-gradle/blob/master/examples/sample-project/build.gradle) file adds an instance of GenerateTemporaryCertificateCommand to the mlDeploy task. This temporary certificate is then used by the REST API server (the management API offers other options for generating real certificates). Without generating this certificate, the REST API server won't be able to accept HTTP or HTTPS connections.
-- [gradle.properties](https://github.com/marklogic-community/ml-gradle/blob/master/examples/sample-project/gradle.properties) includes mlSimpleSsl=true. This tells ml-gradle to use a very basic SSLContext and SSLHostnameVerifier (basic in that they do no validation) when loading modules into a REST API server.
+- A [certificate template config file](https://github.com/marklogic-community/ml-gradle/tree/master/examples/ssl-project/src/main/ml-config/security/certificate-templates) defines the template configuration.
+- The [REST API server file](https://github.com/marklogic-community/ml-gradle/blob/master/examples/ssl-project/src/main/ml-config/servers/rest-api-server.json) includes a reference to the SSL certificate template (see [[Referring to a resource by its ID]] for how this ID reference works).
+- The [build.gradle](https://github.com/marklogic-community/ml-gradle/blob/master/examples/ssl-project/build.gradle) file adds an instance of GenerateTemporaryCertificateCommand to the mlDeploy task. This temporary certificate is then used by the REST API server (the management API offers other options for generating real certificates). Without generating this certificate, the REST API server won't be able to accept HTTP or HTTPS connections.
+- [gradle.properties](https://github.com/marklogic-community/ml-gradle/blob/master/examples/ssl-project/gradle.properties) includes mlSimpleSsl=true. This tells ml-gradle to use a very basic SSLContext and SSLHostnameVerifier (basic in that they do no validation) when loading modules into a REST API server.
 
 ## Selecting the SSLContext protocol
 
