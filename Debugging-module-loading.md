@@ -63,6 +63,50 @@ buildscript {
 }
 ```
 
+## Testing against a DHS instance
+
+If you are having problems loading modules into a DHS Data Hub instance, try the following task, which uses basic authentication and a simple approach for SSL. Be sure to change the host/username/password and ensure that the connectionType value is correct based on whether your host is a load balancer (gateway) or an actual ML host (direct).
+
+Also, you likely do not need to modify the buildscript in your build.gradle file if you're already importing the Data Hub Gradle plugin, as that includes the dependencies needed for the below script. 
+
+```
+task testLoadModule {
+    doLast {
+        def host = "changeme"
+        def port = 8011
+        def database = "Documents"
+        def username = "changeme"
+        def password = "changeme"
+
+        // If talking to a load balancer, use GATEWAY instead of DIRECT
+        def connectionType = com.marklogic.client.DatabaseClient.ConnectionType.DIRECT
+        //def connectionType = com.marklogic.client.DatabaseClient.ConnectionType.GATEWAY
+
+        // See https://docs.marklogic.com/javadoc/client/com/marklogic/client/DatabaseClientFactory.SecurityContext.html
+        def context = new com.marklogic.client.DatabaseClientFactory.BasicAuthContext(username, password)
+
+        // Use a very simple accept-everything approach for SSL; only suitable for test purposes
+        context.withSSLContext(
+            com.marklogic.client.ext.modulesloader.ssl.SimpleX509TrustManager.newSSLContext(),
+            new com.marklogic.client.ext.modulesloader.ssl.SimpleX509TrustManager()
+        )
+        context.withSSLHostnameVerifier(com.marklogic.client.DatabaseClientFactory.SSLHostnameVerifier.ANY)
+
+        // See https://docs.marklogic.com/javadoc/client/com/marklogic/client/DatabaseClientFactory.html
+        def client = com.marklogic.client.DatabaseClientFactory.newClient(host, port, database, context, connectionType)
+        try {
+            def docManager = client.newDocumentManager()
+            def writeSet = docManager.newWriteSet()
+            writeSet.add("/test/module1.xqy", new com.marklogic.client.io.StringHandle("<hello>world</hello>"))
+            writeSet.add("/test/module2.xqy", new com.marklogic.client.io.StringHandle("<another>test</another>"))
+            client.newDocumentManager().write(writeSet)
+        } finally {
+            client.release()
+        }
+    }
+}
+```
+
 ## Authenticating with a certificate
 
 If port 8000 and/or your REST API server (for loading REST extensions like services, transforms, and options) requires authenticating with a certificate, you can use the below task as a starting point for debugging authenticating with that app server. It doesn't load a module; it just evaluates a simple XQuery expression, which should suffice for verifying that you can authenticate correctly. 
