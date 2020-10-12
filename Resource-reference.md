@@ -48,6 +48,8 @@ Configuration Management API (CMA) configurations are supported as of version 3.
 
 Note that some resources can be defined in directories under "./databases/(name of database)" - see this [ml-app-deployer Wiki page](https://github.com/marklogic-community/ml-app-deployer/wiki/Deploying-resources-to-databases) for more information. 
 
+Sub-databases are also supported, but docs have not been written on that yet. In the meantime, see the layout of this [example project](https://github.com/marklogic-community/ml-app-deployer/tree/master/src/test/resources/sample-app/subdatabases/databases). 
+
 ## Database Rebalancer 
 
 These resources are part of configuring Tiered Storage for a database.
