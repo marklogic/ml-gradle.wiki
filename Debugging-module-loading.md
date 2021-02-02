@@ -10,7 +10,7 @@ buildscript {
         jcenter() 
     }
     dependencies { 
-        classpath "com.marklogic:marklogic-client-api:4.2.0" 
+        classpath "com.marklogic:marklogic-client-api:5.3.2" 
     }
 }
 
@@ -37,6 +37,8 @@ task testLoadModule {
 
 You can use this as a starting point for any sort of debugging test, such as for loading a service or transform. Just check out the [Java Client javadocs](https://docs.marklogic.com/javadoc/client/index.html) to see what calls need to be made. 
 
+You can change the version number of the Java Client as well. To see what version ml-gradle is using, run "./gradlew buildEnvironment" to see a list of the Gradle plugins you're using and their dependencies. 
+
 ## Configuring SSL
 
 The [Java Client SecurityContext javadocs](http://docs.marklogic.com/javadoc/client/com/marklogic/client/DatabaseClientFactory.SecurityContext.html) show the methods for configuring an SSL context and hostname verifier on the SecurityContext. You can call these methods to configure an SSL connection to your REST server:
@@ -57,8 +59,8 @@ buildscript {
 		jcenter()
 	}
 	dependencies {
-		classpath "com.marklogic:marklogic-client-api:4.2.0"
-		classpath "com.marklogic:ml-javaclient-util:3.13.3"
+		classpath "com.marklogic:marklogic-client-api:5.3.2"
+		classpath "com.marklogic:ml-javaclient-util:4.1.1"
 	}
 }
 ```
