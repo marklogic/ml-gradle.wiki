@@ -164,6 +164,8 @@ These properties specify how resources not covered above are to be deployed.
 | mlTestRestPort | If set to above zero, a test REST API server is created using this port number. No default value. |
 | mlTestRestServerName | New in 3.4.0 - if a test REST API server is created by default, this property will override the default name of the test REST server, which itself defaults to the value of "(mlAppName)-test". No default value. |
 | mlUpdateMimetypeWhenPropertiesAreEqual | New in 3.8.1 - if a mimetype exists and is being updated but its properties are the same as what's already defined for the mimetype in MarkLogic, then because this defaults to false, no call to the Manage API is made, thus avoiding an unnecessary restart. If this is set to true, then the mimetype is always updated, which will always trigger a restart. Defaults to false. |
+|user | Used for task mlExportWorkspaces. The user whose QConsole workspaces you will be exporting. |
+|workspaceNames | A comma separated list of existing workspace names that will be exported with the mlExportWorkspaces task |
 
 # Module and schema properties 
 
