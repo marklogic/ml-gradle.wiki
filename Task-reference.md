@@ -182,7 +182,8 @@ These work on MarkLogic 8, but a bug is still open to fix them on MarkLogic 9.
 
 - mlExportWorkspaces  
   Usage: `gradle mlExportWorkspaces -Puser=userName -PworkspaceNames="workspace1,workspace2"`  
-  Note: Beware special characters in workspace names, like "/"
+  Note: Beware special characters in workspace names, like "/"  
+  Worskpaces will be exported to: `~/.qconsole/workspaces/userName/`
 - mlImportWorkspaces
 
 ## REST APIs
