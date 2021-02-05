@@ -180,7 +180,9 @@ Added in 3.13.0 - see [[Installing plugins]] for more information.
 
 These work on MarkLogic 8, but a bug is still open to fix them on MarkLogic 9.
 
-- mlExportWorkspaces
+- mlExportWorkspaces  
+  Usage: `gradle mlExportWorkspaces -Puser=userName -PworkspaceNames="workspace1,workspace2"`  
+  Note: Beware special characters in workspace names, like "/"
 - mlImportWorkspaces
 
 ## REST APIs
