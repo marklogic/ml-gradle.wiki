@@ -89,11 +89,13 @@ When running mlcp via Gradle on Windows, you're likely to see the following mess
 
     java.io.IOException: Could not locate executable null\bin\winutils.exe in the Hadoop binaries.
 
-It reads as an exception, but unless you're using certain Hadoop-based features within mlcp, you can safely ignore this. 
+It reads as an exception, but unless you're using certain Hadoop-based features within mlcp, you can safely ignore this. If MLCP is instead throwing an error later on, you likely should use the MLCP standalone distribution instead of using MlcpTask. 
 
 You can also suppress the message by performing the following steps:
 
 1. Create a dummy lib\bin\winutils.exe file in your project
 1. Add the following to your task that extends MlcpTask:
 
-    systemProperty "hadoop.home.dir", "$project.rootDir/lib"
+```
+systemProperties = ['hadoop.home.dir', '$project.rootDir/lib']
+```
