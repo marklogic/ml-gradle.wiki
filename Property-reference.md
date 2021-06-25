@@ -9,7 +9,7 @@ These properties are used by a variety of tasks and commands.
 
 | Property  | Description |
 | --- | --- |
-| mlAppName | Application name that is used as a prefix for creating a variety of resources, such as a REST API server and a content database. No default value. |
+| mlAppName | Application name that is used as a prefix for creating a variety of resources when mlNoRestServer is not set to false, such as a REST API server and a content database. Default value is "my-app". |
 | mlCatchDeployExceptions | New in 3.2.0 - set to true so that any command that fails when the mlDeploy task is run catches and logs an exception instead of failing the task. Defaults to false. |
 | mlCatchUndeployExceptions | New in 3.2.0 - set to true so that any command that fails when the mlUndeploy task is run catches and logs an exception instead of failing the task. Defaults to false. |
 | mlHost | The MarkLogic host that requests should be sent to. Defaults to localhost. |
