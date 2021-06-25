@@ -58,6 +58,8 @@ So what did that actually do? To find out, go to the Admin app on your MarkLogic
 1. Databases named "my-app-content" and "my-app-modules"
 1. 3 forests for my-app-content and 1 for my-app-modules
 
+The names of these resources are set via the "mlAppName" property, which is listed in the [[Property Reference]]. This property has a default value of "my-app"; you can set it to anything you'd like. 
+
 You can check out your new REST API server by going to http://localhost:8003 .
 
 All of these resources were created via the [MarkLogic Management API](http://docs.marklogic.com/REST/management). We'll soon see how to customize these resources and create anything else we'd like to create.
