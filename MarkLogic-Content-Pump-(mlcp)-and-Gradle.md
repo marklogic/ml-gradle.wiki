@@ -97,5 +97,5 @@ You can also suppress the message by performing the following steps:
 1. Add the following to your task that extends MlcpTask:
 
 ```
-systemProperties = ['hadoop.home.dir', '$project.rootDir/lib']
+systemProperties = ["hadoop.home.dir" : "$project.rootDir/lib"]
 ```
