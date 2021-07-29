@@ -16,6 +16,7 @@ Note too that the [[Common tasks]] page is intended to provide a summary of the 
 - mlPostUndeploy = Just like mlPostDeploy, but for post-processing after an application is undeployed. 
 - mlRedeploy = Just like mlDeploy, but first runs mlClearModulesDatabase. This ensures that any modules e.g. removed from version control will be removed from the modules database as well. 
 - mlUndeploy
+- mlDeployToReplica = added in 4.3.0; similar to mlDeploy, but will not deploy anything that involves writing data to a database
 
 ## Admin
 
