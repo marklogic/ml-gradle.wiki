@@ -179,6 +179,7 @@ This resource type is supported on ML8 but not yet ML9.
 - [API Docs](http://docs.marklogic.com/REST/management/security)
 - Path = ./security/roles
 - [Example project](https://github.com/marklogic-community/ml-gradle/tree/master/examples/role-project)
+- See [the ml-app-deployer docs on roles](https://github.com/marklogic-community/ml-app-deployer/wiki/Roles)
 
 ## Security - Users
 
