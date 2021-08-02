@@ -6,15 +6,21 @@ MlcpTask also provides task properties for most of mlcp's command-line arguments
 
 Note that you don't need to use MlcpTask either to use mlcp - just use JavaExec, and configure all of the command line arguments yourself. 
 
+## Recommended Gradle version
+
+As of ml-gradle 4.3.0, you should use at least Gradle 6.6 or higher. And if you're on ml-gradle 4.3.1 or higher, you can safely use Gradle 7.0 or higher. 
+
+## Example 
+
 Below is an example of using MlcpTask and pulling in the mlcp dependencies (this omits the configuration needed for pulling in ml-gradle - see [the mlcp-project build file](https://github.com/marklogic-community/ml-gradle/blob/master/examples/mlcp-project/build.gradle) for a more complete example, which shows both import and export tasks):
     
     plugins {
-      id "com.marklogic.ml-gradle" version "3.10.0"
+      id "com.marklogic.ml-gradle" version "4.3.1"
     }
 
     repositories {
-      jcenter()
-      maven { url "http://developer.marklogic.com/maven2/" }
+      mavenCentral()
+      maven { url "https://developer.marklogic.com/maven2/" }
     }
 
     configurations {
@@ -22,7 +28,7 @@ Below is an example of using MlcpTask and pulling in the mlcp dependencies (this
     }
 
     dependencies {
-      mlcp "com.marklogic:mlcp:9.0.7"
+      mlcp "com.marklogic:mlcp:10.0.6.2"
     }
 
     task sample(type: com.marklogic.gradle.task.MlcpTask) {
@@ -48,7 +54,7 @@ MLCP uses Log4j for logging. When you depend on MLCP via a dependency, you don't
 This is easy to fix though - one way is to make an e.g. ./lib/log4j.properties file (the name of the directory can be anything), and then add "lib" as an mlcp dependency:
 
     dependencies {
-      mlcp "com.marklogic:mlcp:9.0.7"
+      mlcp "com.marklogic:mlcp:10.0.6.2"
       mlcp files("lib")
     }
 
