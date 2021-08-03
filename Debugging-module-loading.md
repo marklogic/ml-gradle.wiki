@@ -141,6 +141,8 @@ If you have binary files that are loaded into your modules but are corrupted, od
 
     mlAdditionalBinaryExtensions=xlsm,xlsx
 
+If you have a text file that is being corrupted, see [Encoding issues], particularly if your file contains some non-ASCII characters. 
+
 ## A module is bad, but not sure which one?
 
 ml-gradle defaults to loading modules in a batch call to ML, which is much more efficient than loading them one at a time. But if a module is invalid - e.g. a module is a JSON file with malformed JSON in it - then the error from ML will not state which module/document was bad. In such a scenario, it's useful to load each module in a separate call to ML. That way, when using "-i", you'll see what file was being processed right before the error message. 
