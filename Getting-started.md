@@ -7,7 +7,9 @@
 
 ## Installing and learning Gradle
 
-To get started using ml-gradle, you should first [install Gradle](https://gradle.org/install), as ml-gradle is a Gradle plugin. As of ml-gradle release 4.1.1, ml-gradle has been tested on Gradle 6, but not yet Gradle 7, so it is recommended to use Gradle 6 for now. 
+To get started using ml-gradle, you should first [install Gradle](https://gradle.org/install), as ml-gradle is a Gradle plugin. 
+
+Beginning with the ml-gradle 4.3.0 release, the plugin supports Gradle versions 6.4 up to the latest 7.x release. MarkLogic recommends using the latest Gradle 7.x version. For earlier ml-gradle versions, use Gradle versions 6.0 up to the latest 6.x release.
 
 Next, if you've never used Gradle, consider at least skimming through some of the following Gradle docs to get a little familiar with it:
 
