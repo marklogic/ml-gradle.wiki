@@ -6,7 +6,7 @@ As of version 2.6.0, schemas can be loaded from child directories of `src/main/m
 
 ## Loading TDE templates
 
-As of version 2.7.0, TDE rulesets no longer need to have a "tdex" or "tdej" suffix. Instead, any document with a URI starting with "/tde" will be put into the "http://marklogic.com/xdmp/tde" collection. 
+As of version 2.7.0, TDE templates no longer need to have a "tdex" or "tdej" suffix. Instead, any document with a URI starting with "/tde" will be put into the "http://marklogic.com/xdmp/tde" collection. Thus, for a schemas directory of `src/main/ml-schemas` (which is the default location for schemas in an ml-gradle project), you would store your TDE templates in `src/main/ml-schemas/tde`. 
 
 ## Loading schemas into different databases
 
