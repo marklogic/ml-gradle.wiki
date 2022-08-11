@@ -8,6 +8,13 @@ As of version 2.6.0, schemas can be loaded from child directories of `src/main/m
 
 As of version 2.7.0, TDE templates no longer need to have a "tdex" or "tdej" suffix. Instead, any document with a URI starting with "/tde" will be put into the "http://marklogic.com/xdmp/tde" collection. Thus, for a schemas directory of `src/main/ml-schemas` (which is the default location for schemas in an ml-gradle project), you would store your TDE templates in `src/main/ml-schemas/tde`. 
 
+As of version 4.3.5, when loading schemas into MarkLogic version 10.0-9 or higher, TDE templates will be loaded via the new [tde.templateBatchInsert](https://docs.marklogic.com/tde.templateBatchInsert) function. This function handles validating all of your TDE templates at once, thus avoiding errors that can occur when templates are validated individually. However, if this function fails, the error
+is currently not being reported back to ml-gradle. You will instead see an error like this:
+
+    Server Message: Server (not a REST instance?) did not respond with an expected REST Error message
+
+The underlying MarkLogic Java Client will soon be enhanced to provide the actual error message. As a workaround, you can use the `tde.templateBatchInsert` function on your templates within qconsole to see the actual error message. 
+
 ## Loading schemas into different databases
 
 As of version 3.11.0, schemas can be loaded from database-specific paths, as defined in the [[Project layout]] page. Example:
