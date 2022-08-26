@@ -55,6 +55,10 @@ NEW in version 3.2.0 - as described on the [[Configuring resources]] page, all G
 
 Thus, in 3.2.0, with mlPropsAsTokens and mlReplaceTokensInModules both defaulting to true, the default behavior is that all Gradle properties are used as tokens (with "%%" as the default prefix and suffix), and these tokens will be replaced in modules if they exist. 
 
+You can see exactly which tokens will be replaced, along with what value, by running the following task:
+
+    gradle mlPrintTokens
+
 ## Only loading modules that need loading
 
 See [[Watching for module changes]] for more information on this topic. 
