@@ -35,7 +35,7 @@ If you are attempting to use the Gradle credentials plugin on a [Data Hub projec
 
     hubConfig.mlPassword = credentials.myPassword
 
-You may also need the following to ensure that DHF is using the `ManageClient` instance with the updated password:
+You may also need the following to ensure that DHF is using the `ManageClient` and `AdminManager` instances with the updated password:
 
     hubConfig.manageClient = mlManageClient
     hubConfig.adminManager = mlAdminManager
