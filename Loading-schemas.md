@@ -1,5 +1,7 @@
 Similar to non-REST modules, schemas are loaded by default via the App-Services server on port 8000. The [Property reference](https://github.com/marklogic-community/ml-gradle/wiki/Property-reference#app-services-server-connection-properties) defines the various properties for how a connection is made to 8000.  
 
+Note that when a new database is created, such as via `mlNewProject`, it would point to the out-of-the-box Schemas database as its schemas database. Most of the time, you will want a database specific to your application for managing schemas. Thus, it is recommended to add a file to your `src/main/ml-config/databases` directory that defines a schemas database to create. You can see this setup in this [example project](https://github.com/marklogic-community/ml-gradle/tree/master/examples/schemas-project/src/main), which also shows how the content database is associated with the schemas database. 
+
 ## Specifying collections and permissions for schemas
 
 As of version 2.6.0, schemas can be loaded from child directories of `src/main/ml-schemas`, and they can also be loaded into custom collections. See https://github.com/marklogic-community/ml-javaclient-util/wiki/Loading-files#specifying-collections-and-permissions for more information. 
