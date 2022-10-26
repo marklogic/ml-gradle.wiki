@@ -15,7 +15,7 @@ is currently not being reported back to ml-gradle. You will instead see an error
 
     Server Message: Server (not a REST instance?) did not respond with an expected REST Error message
 
-The underlying MarkLogic Java Client will soon be enhanced to provide the actual error message. As a workaround, you can use the `tde.templateBatchInsert` function on your templates within qconsole to see the actual error message. 
+As of ml-gradle 4.3.6, the script that is used to load the TDE template via `tde.templateBatchInsert` will be logged. You can then paste this script into qconsole to see the actual error. This should be improved in the near future once the actual error from `tde.templateBatchInsert` can be reported to REST clients such as ml-gradle. 
 
 ## Loading schemas into different databases
 
