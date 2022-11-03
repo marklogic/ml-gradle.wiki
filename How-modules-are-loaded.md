@@ -36,7 +36,7 @@ ml-gradle has to handle REST modules - options, transforms, services, and namesp
 1. Non-REST modules are loaded via the port defined by `mlAppServicesPort`, which defaults to 8000. This port is nearly guaranteed to exist in every ML cluster, making it a safe choice. 
 1. REST modules are loaded via the port defined by `mlRestPort`, which does not have a default value. 
 
-See the [[Property reference]] for all of the properties that are used for connecting to these ports. Also see [[Configuring security]] for how to configure a user for the app server identified by `mlAppServicesPort` and the app server identified by `mlRestPort`. Note in particular the need for the `xdmp-eval-in` privilege for the user specified by `mlAppServicesUsername`. This privilege can be granted to the user via the `rest-evaluator` role or via a custom role. 
+See the [[Property reference]] for all of the properties that are used for connecting to these ports. Also see [[Configuring security]] for how to configure a user for the app server identified by `mlAppServicesPort` and the app server identified by `mlRestPort`. Note in particular the need for the `xdmp-eval-in` privilege for the user specified by `mlAppServicesUsername`. This privilege can be granted to the user via the `rest-evaluator` role, the `security` role, or via a custom role. 
 
 This distinction between app servers is important for when you run into an error while loading modules, as your non-REST modules may be loading fine, but your REST modules are not. 
 
