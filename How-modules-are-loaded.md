@@ -40,6 +40,13 @@ See the [[Property reference]] for all of the properties that are used for conne
 
 This distinction between app servers is important for when you run into an error while loading modules, as your non-REST modules may be loading fine, but your REST modules are not. 
 
+Finally, if your app servers are requiring SSL, you'll need to configure that for both the App-Services server and your REST server. In a simple scenario, that will involve the following properties being set:
+
+    mlAppServicesSimpleSsl=true
+    mlSimpleSsl=true
+
+See [[Loading modules via SSL]] for information on more complex SSL scenarios. 
+
 ## Replacing tokens in modules
 
 As described in the [[Configuring resources]] page, a "custom tokens" map can be populated to specify tokens in resource payloads that will be replaced. These tokens will also be replaced in module files - but as of version 3.2.0, this is only done in "asset" modules, not yet REST API modules (services, options, and transforms). 
