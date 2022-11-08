@@ -9,6 +9,8 @@ The [ssl-project example project](https://github.com/marklogic-community/ml-grad
 - The [build.gradle](https://github.com/marklogic-community/ml-gradle/blob/master/examples/ssl-project/build.gradle) file adds an instance of GenerateTemporaryCertificateCommand to the mlDeploy task. This temporary certificate is then used by the REST API server (the management API offers other options for generating real certificates). Without generating this certificate, the REST API server won't be able to accept HTTP or HTTPS connections.
 - [gradle.properties](https://github.com/marklogic-community/ml-gradle/blob/master/examples/ssl-project/gradle.properties) includes mlSimpleSsl=true. This tells ml-gradle to use a very basic SSLContext and SSLHostnameVerifier (basic in that they do no validation) when loading modules into a REST API server.
 
+Note that if you've enabled SSL on the App-Services server (which defaults to port 8000), you'll also need to add `mlAppServicesSimpleSsl=true` for a "trust everything" approach. 
+
 ## Selecting the SSLContext protocol
 
 Starting in 3.16.0, the default protocol is TLSv1.2. You can override this by setting the mlSimpleSsl and/or mlAppServicesSimpleSsl properties to any value besides "true" or "false". 
