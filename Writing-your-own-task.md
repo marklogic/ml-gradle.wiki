@@ -14,6 +14,8 @@ If your task is performing some action that you'd like to be part of a deploymen
 
     mlPostDeploy.dependsOn myCustomTask
 
+Also see [Configuring ml-gradle] for more information on the `AppConfig` object and how to manipulate it. 
+
 ## Custom tasks that talk to the Client REST API
 
 If you need to talk to the REST API port associated with your application, you can extend MarkLogicTask and get an instance of a MarkLogic `DatabaseClient`:
