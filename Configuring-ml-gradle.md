@@ -23,7 +23,7 @@ Gradle projects typically use the [Gradle properties plugin](https://github.com/
 
 One of the main benefits of Gradle is that you can write any Groovy code that you want in build.gradle. One use case for this is to manipulate the objects that ml-gradle adds to the Gradle Project instance. You can see what these objects are [in the MarkLogicPlugin class](https://github.com/marklogic-community/ml-gradle/blob/master/src/main/groovy/com/marklogic/gradle/MarkLogicPlugin.groovy#L217) (that line number may change over time - look for the initializeAppDeployerObjects). 
 
-Each of those objects can be manipulated within a Gradle "ext" block. The most likely object to manipulate is the instance of [AppConfig](https://github.com/marklogic-community/ml-app-deployer/blob/master/src/main/java/com/marklogic/appdeployer/AppConfig.java). A number of properties are set on an instance of class as described in the Properties section above. You can further modify this object as shown below, as there are getters/setters for all of its properties:
+Each of those objects can be manipulated within a Gradle "ext" block. The most likely object to manipulate is the instance of [AppConfig](https://github.com/marklogic-community/ml-app-deployer/blob/master/src/main/java/com/marklogic/appdeployer/AppConfig.java). A number of properties are set on an instance of class as described in the Properties section above. You can further modify this object as shown below, as there are getters/setters for all of its properties (though your best bet for now is to look at that link for AppConfig and see what setters are available by reading the code):
 
     ext {
       mlAppConfig {
@@ -43,3 +43,15 @@ If needed, you can always fiddle with the set of commands that are run during ml
     }
 
 The list of commands loaded into mlAppDeployer can be found in the [MarkLogicPlugin class](https://github.com/marklogic-community/ml-gradle/blob/master/src/main/groovy/com/marklogic/gradle/MarkLogicPlugin.groovy#L279) (look for the newAppDeployer method). 
+
+You can also create custom instances of tasks in ml-gradle that use slightly different settings, achieved by modifying the `mlAppConfig` object again:
+
+```
+task myCustomLoadDataTask(type: com.marklogic.gradle.task.data.LoadDataTask) {
+  doFirst {
+    mlAppConfig.dataConfig.permissions = "custom-role1,read,custom-role2,update"
+  }
+}
+```
+
+Bear in mind that if you were to invoke multiple tasks, changes to the `mlAppConfig` object will be seen by tasks invoked after the above one. 
