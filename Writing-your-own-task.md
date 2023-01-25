@@ -14,7 +14,7 @@ If your task is performing some action that you'd like to be part of a deploymen
 
     mlPostDeploy.dependsOn myCustomTask
 
-Also see [Configuring ml-gradle] for more information on the `AppConfig` object and how to manipulate it. 
+Also see [[Configuring ml-gradle]] for more information on the `AppConfig` object and how to manipulate it. 
 
 ## Custom tasks that talk to the Client REST API
 
