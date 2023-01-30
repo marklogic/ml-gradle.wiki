@@ -33,19 +33,19 @@ See [[Configuring security]] for more information on how mlManageUsername and ml
 
 | Property  | Description |
 | --- | --- |
-| mlManageAuthentication | New in 4.5.0 - defines which authentication strategy to use. Defaults to DIGEST. Can be BASIC, CERTIFICATE, CLOUD, DIGEST, KERBEROS, SAML, or NONE. |
+| mlManageAuthentication | New in 4.5.0 - defines which authentication strategy to use. Defaults to `digest`. Can be `basic`, `certificate`, `cloud`, `digest`, `kerberos`, or `saml`. |
 | mlManageBasePath | New in 4.5.0 - when connecting to a MarkLogic Cloud instance, this is the base path associated with the Manage app server |
-| mlManageCertFile | New in 4.5.0 - defines the certificate file to use when mlManageAuthentication is set to CERTIFICATE. |
-| mlManageCertPassword | New in 4.5.0 - defines the certificate file password to use when mlManageAuthentication is set to CERTIFICATE. |
+| mlManageCertFile | New in 4.5.0 - defines the certificate file to use when mlManageAuthentication is set to `certificate`. |
+| mlManageCertPassword | New in 4.5.0 - defines the certificate file password to use when mlManageAuthentication is set to `certificate`. |
 | mlManageCleanJsonPayloads | New in 3.1.0 - when set to true, ml-gradle will "clean" every JSON payload it sends to the Management API, thus removing any comments which are allowed by the underlying [Jackson](https://github.com/FasterXML/jackson-docs) library, but not allowed by the Management API. Defaults to false, as there's some overhead with doing this, and many projects may not wish to allow comments in their JSON payload files. |
-| mlManageExternalName | New in 4.5.0 - defines the external name to use when mlManageAuthentication is set to KERBEROS. |
+| mlManageExternalName | New in 4.5.0 - defines the external name to use when mlManageAuthentication is set to `kerberos`. |
 | mlManageHost | Specifies the host to connect to for Manage API operations. If not specified, mlHost is used. No default value. |
 | mlManagePassword | Password for the user specified by mlManageUsername. Defaults to the value of mlUsername if not specified. |
 | mlManagePort | Specifies the port for the Manage server in MarkLogic. Defaults to 8002. |
-| mlManageSamlToken | New in 4.5.0 - specify a [SAML token](https://docs.marklogic.com/guide/java/intro#id_64103) when mlManageAuthentication is set to SAML. |
+| mlManageSamlToken | New in 4.5.0 - specify a [SAML token](https://docs.marklogic.com/guide/java/intro#id_64103) when mlManageAuthentication is set to `saml`. |
 | mlManageScheme | New in 2.7.0 - specifies the scheme - http or https - to use when connecting to the Manage server. Defaults to http. |
 | mlManageSimpleSsl | New in 3.0.0 - use a simple SSL context when connecting to the Manage server. Defaults to false. |
-| mlManageSslHostnameVerifier | New in 4.5.0 - specify an SSL hostname verification strategy; must be one of "any", "common", or "strict". No default value. |
+| mlManageSslHostnameVerifier | New in 4.5.0 - specify an SSL hostname verification strategy; must be one of `any`, `common`, or `strict`. No default value. |
 | mlManageSslProtocol | New in 3.17.0 - specify the protocol to use for SSL connections. No default value (but as of this version, TLSv1.2 is used by default). |
 | mlManageTrustManagementAlgorithm | When setting mlManageUseDefaultKeystore to true, can set this in case the JVM's default algorithm (likely PKIX) - is not correct for your JVM's default keystore. No default value. |
 | mlManageUseDefaultKeystore | New in 3.17.0 - instead of using a trust-everything approach with mlManageSimpleSsl, set this to true to use the JVM's default keystore for determining whether to trust a server certificate or not. Defaults to false. |
@@ -59,18 +59,18 @@ These properties are used for connecting to the Admin server that by default is 
 
 | Property  | Description |
 | --- | --- |
-| mlAdminAuthentication | New in 4.5.0 - defines which authentication strategy to use. Defaults to DIGEST. Can be BASIC, CERTIFICATE, CLOUD, DIGEST, KERBEROS, SAML, or NONE. |
+| mlAdminAuthentication | New in 4.5.0 - defines which authentication strategy to use. Defaults to `digest`. Can be `basic`, `certificate`, `cloud`, `digest`, `kerberos`, or `saml`. |
 | mlAdminBasePath | New in 4.5.0 - when connecting to a MarkLogic Cloud instance, this is the base path associated with the Admin app server |
-| mlAdminCertFile | New in 4.5.0 - defines the certificate file to use when mlAdminAuthentication is set to CERTIFICATE. |
-| mlAdminCertPassword | New in 4.5.0 - defines the certificate file password to use when mlAdminAuthentication is set to CERTIFICATE. |
-| mlAdminExternalName | New in 4.5.0 - defines the external name to use when mlAdminAuthentication is set to KERBEROS. |
+| mlAdminCertFile | New in 4.5.0 - defines the certificate file to use when mlAdminAuthentication is set to `certificate`. |
+| mlAdminCertPassword | New in 4.5.0 - defines the certificate file password to use when mlAdminAuthentication is set to `certificate`. |
+| mlAdminExternalName | New in 4.5.0 - defines the external name to use when mlAdminAuthentication is set to `kerberos`. |
 | mlAdminHost | Specifies the host to connect to for admin-required operations. Defaults to the value of mlHost. |
 | mlAdminPassword | Deprecated in 3.4.0, and removed in 4.0.0 - Password for the user specified by mlAdminUsername. Defaults to the value of mlPassword. In 3.4.0 and later, mlManagePassword is used, since the user identified by mlManageUsername should suffice for invoking every Manage endpoint on 8001. |
 | mlAdminPort | Specifies the port for the Admin server in MarkLogic. Defaults to 8001. |
-| mlAdminSamlToken | New in 4.5.0 - specify a [SAML token](https://docs.marklogic.com/guide/java/intro#id_64103) when mlAdminAuthentication is set to SAML. |
+| mlAdminSamlToken | New in 4.5.0 - specify a [SAML token](https://docs.marklogic.com/guide/java/intro#id_64103) when mlAdminAuthentication is set to `saml`. |
 | mlAdminScheme | New in 2.7.0 - specifies the scheme - http or https - to use when connecting to the Admin server. Defaults to http. |
 | mlAdminSimpleSsl | New in 3.0.0 - use a simple SSL context when connecting to the Admin server. Defaults to false. |
-| mlAdminSslHostnameVerifier | New in 4.5.0 - specify an SSL hostname verification strategy; must be one of "any", "common", or "strict". No default value. |
+| mlAdminSslHostnameVerifier | New in 4.5.0 - specify an SSL hostname verification strategy; must be one of `any`, `common`, or `strict`. No default value. |
 | mlAdminSslProtocol | New in 3.17.0 - specify the protocol to use for SSL connections. No default value (but as of this version, TLSv1.2 is used by default). |
 | mlAdminTrustManagementAlgorithm | When setting mlAdminUseDefaultKeystore to true, can set this in case the JVM's default algorithm (likely PKIX) - is not correct for your JVM's default keystore. No default value. |
 | mlAdminUseDefaultKeystore | New in 3.17.0 - instead of using a trust-everything approach with mlAdminSimpleSsl, set this to true to use the JVM's default keystore for determining whether to trust a server certificate or not. Defaults to false. |
@@ -82,17 +82,17 @@ These properties are used for connecting to the App-Services server that by defa
 
 | Property  | Description |
 | --- | --- |
-| mlAppServicesAuthentication | New in 3.0.0 - define which authentication strategy to use when connecting to the App-Services server. Defaults to DIGEST. Can be BASIC, CERTIFICATE, CLOUD, DIGEST, KERBEROS, SAML, or NONE. |
+| mlAppServicesAuthentication | New in 3.0.0 - define which authentication strategy to use when connecting to the App-Services server. Defaults to `digest`. Can be `basic`, `certificate`, `cloud`, `digest`, `kerberos`, or `saml`. |
 | mlAppServicesBasePath | New in 4.5.0 - when connecting to a MarkLogic Cloud instance, this is the base path associated with the App-Services app server |
-| mlAppServicesCertFile | New in 3.0.0 - defines the certificate file to use when mlAppServicesAuthentication is set to CERTIFICATE. |
-| mlAppServicesCertPassword | New in 3.0.0 - defines the certificate file password to use when mlAppServicesAuthentication is set to CERTIFICATE. |
-| mlAppServicesConnectionType | New in 3.14.0 - defines the connection type for any DatabaseClient that connects to the App-Services server. Can be "DIRECT" or "GATEWAY". No default value. |
-| mlAppServicesExternalName | New in 3.0.0 - defines the external name to use when mlAppServicesAuthentication is set to KERBEROS. |
+| mlAppServicesCertFile | New in 3.0.0 - defines the certificate file to use when mlAppServicesAuthentication is set to `certificate`. |
+| mlAppServicesCertPassword | New in 3.0.0 - defines the certificate file password to use when mlAppServicesAuthentication is set to `certificate`. |
+| mlAppServicesConnectionType | New in 3.14.0 - defines the connection type for any DatabaseClient that connects to the App-Services server. Can be `DIRECT` or `GATEWAY`. No default value. |
+| mlAppServicesExternalName | New in 3.0.0 - defines the external name to use when mlAppServicesAuthentication is set to `kerberos`. |
 | mlAppServicesPassword | Password for the user specified by mlAppServicesUsername. Defaults to the value of mlPassword. |
 | mlAppServicesPort | Specifies the port for the App-Services server in MarkLogic. Used for loading modules (normally via the ML /v1/documents endpoint, but via XCC in older versions of ml-gradle). Defaults to 8000. |
-| mlAppServicesSamlToken | New in 4.5.0 - specify a [SAML token](https://docs.marklogic.com/guide/java/intro#id_64103) when mlAppServicesAuthentication is set to SAML. |
+| mlAppServicesSamlToken | New in 4.5.0 - specify a [SAML token](https://docs.marklogic.com/guide/java/intro#id_64103) when mlAppServicesAuthentication is set to `saml`. |
 | mlAppServicesSimpleSsl | New in 3.0.0 - Set to "true" to use a simple SSL connection (a simple SSL context and the "ANY" hostname verifier) when connecting to the App-Services server. Starting 3.16.0, you can also set this to any value besides "true" or "false" to specify a particular protocol; TLSv1.2 is the default with 3.16.0. See [Loading modules via SSL](https://github.com/marklogic-community/ml-gradle/wiki/Loading-modules-via-SSL) for more information on configuring an SSL connection. No default value. |
-| mlAppServicesSslHostnameVerifier | New in 4.5.0 - specify an SSL hostname verification strategy; must be one of "any", "common", or "strict". No default value. |
+| mlAppServicesSslHostnameVerifier | New in 4.5.0 - specify an SSL hostname verification strategy; must be one of `any`, `common`, or `strict`. No default value. |
 | mlAppServicesSslProtocol | New in 3.17.0 - specify the protocol to use for SSL connections. No default value (but as of this version, TLSv1.2 is used by default). |
 | mlAppServicesTrustManagementAlgorithm | When setting mlAppServicesUseDefaultKeystore to true, can set this in case the JVM's default algorithm (likely PKIX) - is not correct for your JVM's default keystore. No default value. |
 | mlAppServicesUseDefaultKeystore | New in 3.17.0 - instead of using a trust-everything approach with mlAppServicesSimpleSsl, set this to true to use the JVM's default keystore for determining whether to trust a server certificate or not. Defaults to false. |
@@ -102,21 +102,21 @@ These properties are used for connecting to the App-Services server that by defa
 
 If your application has a REST API server, these properties are used to connect to it, most often for loading REST API modules such as options, services, and transforms.
 
-Note that when a REST API server is created, it defaults to "digest" for authentication. If you intend to use a different authentication strategy, you'll need to set both the mlRestAuthentication property defined below, and you'll need to configure the REST server to use the matching authentication strategy. This is typically done via the "./servers/rest-api-server.json" in your configuration directory, as this resource file is used to update both the REST server associated with mlRestPort and the one associated with mlTestRestPort, in case you've set that to a value greater than zero (thus creating a test REST server and database). See the [rest-api-server.json file in this sample project](https://github.com/marklogic-community/ml-gradle/blob/master/examples/sample-project/src/main/ml-config/servers) for an example. 
+Note that when a REST API server is created, it defaults to `digest` for authentication. If you intend to use a different authentication strategy, you'll need to set both the mlRestAuthentication property defined below, and you'll need to configure the REST server to use the matching authentication strategy. This is typically done via the "./servers/rest-api-server.json" in your configuration directory, as this resource file is used to update both the REST server associated with mlRestPort and the one associated with mlTestRestPort, in case you've set that to a value greater than zero (thus creating a test REST server and database). See the [rest-api-server.json file in this sample project](https://github.com/marklogic-community/ml-gradle/blob/master/examples/sample-project/src/main/ml-config/servers) for an example. 
 
 | Property  | Description |
 | --- | --- |
 | mlRestAdminUsername | MarkLogic user for operations involving a client REST API, such as loading modules. Defaults to the value of mlUsername. |
 | mlRestAdminPassword | Password for the user specified by mlRestAdminUsername. Defaults to the value of mlPassword. |
-| mlRestAuthentication | Introduced in 2.7.0, but altered slightly in 3.0.0. Prior to 3.0.0, this is used to choose an authentication as defined by the Java Client API's Authentication class. In version 4.x of marklogic-client-api, the Authentication class is deprecated. This property can still be used the same way it's used in 2.7.0, but it will map to the SecurityContextType enum defined in the ml-javaclient-util module. The purpose is the same - define which authentication strategy you want to use. Defaults to DIGEST. Can be BASIC, CERTIFICATE, CLOUD, DIGEST, KERBEROS, SAML, or NONE. |
+| mlRestAuthentication | Introduced in 2.7.0, but altered slightly in 3.0.0. Prior to 3.0.0, this is used to choose an authentication as defined by the Java Client API's Authentication class. In version 4.x of marklogic-client-api, the Authentication class is deprecated. This property can still be used the same way it's used in 2.7.0, but it will map to the SecurityContextType enum defined in the ml-javaclient-util module. The purpose is the same - define which authentication strategy you want to use. Defaults to "digest". Can be `basic`, `certificate`, `cloud`, `digest`, `kerberos`, or `saml`. |
 | mlRestBasePath | New in 4.5.0 - when connecting to a MarkLogic Cloud instance, this is the base path associated with the REST API app server associated with mlRestPort.|
-| mlRestCertFile | New in 3.0.0 - defines the certificate file to use when mlRestAuthentication is set to CERTIFICATE. |
-| mlRestCertPassword | New in 3.0.0 - defines the certificate file password to use when mlRestAuthentication is set to CERTIFICATE. |
-| mlRestConnectionType | New in 3.14.0 - defines the connection type. Can be "DIRECT" or "GATEWAY". No default value. |
-| mlRestExternalName | New in 3.0.0 - defines the external name to use when mlRestAuthentication is set to KERBEROS. |
+| mlRestCertFile | New in 3.0.0 - defines the certificate file to use when mlRestAuthentication is set to `certificate`. |
+| mlRestCertPassword | New in 3.0.0 - defines the certificate file password to use when mlRestAuthentication is set to `certificate`. |
+| mlRestConnectionType | New in 3.14.0 - defines the connection type. Can be `DIRECT` or `GATEWAY`. No default value. |
+| mlRestExternalName | New in 3.0.0 - defines the external name to use when mlRestAuthentication is set to `kerberos`. |
 | mlRestPort | If a REST API server is created by default (will be unless mlNoRestServer is set to true), this port number is used for it. No default value. Starting in 4.5.0, if mlCloudApiKey is set, this property will only be used for creating a REST API server, and 443 will be used for connecting to that REST API server. |
-| mlRestSamlToken | New in 4.5.0 - specify a [SAML token](https://docs.marklogic.com/guide/java/intro#id_64103) when mlRestAuthentication is set to SAML. |
-| mlRestSslHostnameVerifier | New in 4.5.0 - specify an SSL hostname verification strategy; must be one of "any", "common", or "strict". No default value. |
+| mlRestSamlToken | New in 4.5.0 - specify a [SAML token](https://docs.marklogic.com/guide/java/intro#id_64103) when mlRestAuthentication is set to `saml`. |
+| mlRestSslHostnameVerifier | New in 4.5.0 - specify an SSL hostname verification strategy; must be one of `any`, `common`, or `strict`. No default value. |
 | mlRestSslProtocol | New in 3.17.0 - specify the protocol to use for SSL connections. No default value (but as of 3.16.0, TLSv1.2 is used by default when no value is specified). |
 | mlRestTrustManagementAlgorithm | When setting mlRestUseDefaultKeystore to true, can set this in case the JVM's default algorithm (likely PKIX) - is not correct for your JVM's default keystore. No default value. |
 | mlRestUseDefaultKeystore | New in 3.17.0 - instead of using a trust-everything approach with mlSimpleSsl, set this to true to use the JVM's default keystore for determining whether to trust a server certificate or not. Defaults to false. |
