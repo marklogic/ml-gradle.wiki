@@ -10,9 +10,11 @@ These properties are used by a variety of tasks and commands.
 | Property  | Description |
 | --- | --- |
 | mlAppName | Application name that is used as a prefix for creating a variety of resources when mlNoRestServer is not set to false, such as a REST API server and a content database. Default value is "my-app". |
+| mlAuthentication | New in 4.5.0 - if set, will also set the values of `mlManageAuthentication`, `mlAdminAuthentication`, `mlAppServicesAuthentication`, and `mlRestAuthentication` (and each of those, if set, will override this property's value). No default value. |
 | mlCatchDeployExceptions | New in 3.2.0 - set to true so that any command that fails when the mlDeploy task is run catches and logs an exception instead of failing the task. Defaults to false. |
 | mlCatchUndeployExceptions | New in 3.2.0 - set to true so that any command that fails when the mlUndeploy task is run catches and logs an exception instead of failing the task. Defaults to false. |
 | mlCloudApiKey| New in 4.5.0 - the API key required by a MarkLogic Cloud instance. If set, then port 443 will be used for all connections to Marklogic. |
+| mlCloudBasePath | New in 4.5.0 - the common portion of all base paths for a MarkLogic Cloud instance. If set, this will result in default values being set for `mlManageBasePath`, `mlAdminBasePath`, and `mlAppServicesBasePath`. In addition, if `mlRestBasePath` and/or `mlTestRestBasePath` are set, this value will be prepended to those property values. No default value. |
 | mlHost | The MarkLogic host that requests should be sent to. Defaults to localhost. |
 | mlIgnoreProjectDir | New in 3.12.0 - starting in 3.12.0, to support using ml-gradle with Java 11 and the Gradle daemon, all file paths are constructed relative to the Gradle projectDir property. This avoids a problem where paths are constructed relative to the directory that the Gradle daemon runs in. However, if you want to use absolute paths for properties like mlModulePaths, mlConfigPaths, and mlSchemaPaths, you should set this property to true so that your paths are not made relative to the project directory. Defaults to false. |
 | mlPassword | The password for the user defined by mlUsername. Defaults to admin. Depending on the task, can be overridden by mlRestAdminPassword, mlManagePassword, mlAppServicesPassword, or mlAdminPassword. |
@@ -233,4 +235,3 @@ These properties specify how Entity Services models should be processed.
 # Plugin properties
 
 Added in 3.13.0 - see [[Installing plugins]] for more information, and the [ml-app-deployer docs](https://github.com/marklogic-community/ml-app-deployer/wiki/Plugins) for a list of the properties for configuring this feature. 
-
