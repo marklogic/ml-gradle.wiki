@@ -10,12 +10,13 @@ As of version 2.6.0, schemas can be loaded from child directories of `src/main/m
 
 As of version 2.7.0, TDE templates no longer need to have a "tdex" or "tdej" suffix. Instead, any document with a URI starting with "/tde" will be put into the "http://marklogic.com/xdmp/tde" collection. Thus, for a schemas directory of `src/main/ml-schemas` (which is the default location for schemas in an ml-gradle project), you would store your TDE templates in `src/main/ml-schemas/tde`. 
 
-As of version 4.3.5, when loading schemas into MarkLogic version 10.0-9 or higher, TDE templates will be loaded via the new [tde.templateBatchInsert](https://docs.marklogic.com/tde.templateBatchInsert) function. This function handles validating all of your TDE templates at once, thus avoiding errors that can occur when templates are validated individually. However, if this function fails, the error
-is currently not being reported back to ml-gradle. You will instead see an error like this:
+As of version 4.3.5, when loading schemas into MarkLogic version 10.0-9 or higher, TDE templates will be loaded via the new [tde.templateBatchInsert](https://docs.marklogic.com/tde.templateBatchInsert) function. This function handles validating all of your TDE templates at once, thus avoiding errors that can occur when templates are validated individually. Note that as stated in the documentation for `tde.templateBatchInsert`, **your user must have the tde-admin** role. 
+
+If you receive an error when loading schemas and you're using a version of ml-gradle less than 4.5.0, you may see the following error message:
 
     Server Message: Server (not a REST instance?) did not respond with an expected REST Error message
 
-As of ml-gradle 4.3.6, the script that is used to load the TDE template via `tde.templateBatchInsert` will be logged. You can then paste this script into qconsole to see the actual error. This should be improved in the near future once the actual error from `tde.templateBatchInsert` can be reported to REST clients such as ml-gradle. 
+If you encounter this, then either upgrade to ml-gradle 4.5.0 or at least ml-gradle 4.3.6. In the latter, the script that is used to load the TDE template via `tde.templateBatchInsert` will be logged. You can then paste this script into qconsole to see the actual error.
 
 ## Loading schemas into different databases
 
