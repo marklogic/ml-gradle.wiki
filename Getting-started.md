@@ -35,7 +35,7 @@ Next, use your favorite text editor to create a file named build.gradle with the
 **build.gradle**
 
     plugins { 
-      id "com.marklogic.ml-gradle" version "4.1.1"
+      id "com.marklogic.ml-gradle" version "4.5.0"
     }
 
 ### Running a default deploy
@@ -106,6 +106,8 @@ This does what you'd expect - the app server, database, and forests are all remo
 Starting in ml-gradle 2.7.0, you'll still need to stub out a build.gradle file that applies the ml-gradle plugin, but once you've done that, you can run "mlNewProject" to use a wizard approach for setting up a new project:
 
     gradle mlNewProject
+
+(If you are trying ml-gradle 4.5.0, you will need to do `gradle -PmlUsername= -PmlPassword= mlNewProject` due to a bug that will be fixed in ml-gradle 4.5.1). 
 
 The wizard will ask you several questions to help stub out a new project, which optionally includes running the "mlScaffold" task to generate some basic resources like a database file and user/role files. 
 
