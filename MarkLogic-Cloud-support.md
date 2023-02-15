@@ -39,3 +39,15 @@ The error message of "PKIX path building failed" means that the JVM was not able
 Numerous articles exist on the Internet with instructions for obtaining a public certificate and adding it to your JVM's truststore; [this article](https://medium.com/expedia-group-tech/how-to-import-public-certificates-into-javas-truststore-from-a-browser-a35e49a806dc) provides fairly clear instructions. We will update this page soon with a concrete example specific to MarkLogic Cloud. 
 
 A tip while doing this - if your computer has multiple JVMs installed, it is easy to accidentally import the certificate into the truststore of a JVM other than the one you're using. Be sure that the "JAVA_HOME" environment variable points to the same JVM installation in the terminal window where you use `keytool` to import the certificate and the terminal window where you run ml-gradle. 
+
+### Loading REST extensions
+
+The `mlRestPort` property provides a convenience for easily creating a new REST API server in MarkLogic, which includes a content database and a modules database. ml-gradle has always used this property for two purposes - defining the port for this new app server, and also when loading REST extensions, which MarkLogic requires be loaded via the app server from which they will be used. 
+
+When deploying an application to MarkLogic Cloud, `mlRestPort` can still be used for creating a new REST API server, but it cannot be used for loading REST extensions. A base path must be used instead, as the port is not directly accessible. To support this, a user defines the `mlRestBasePath` property based on the mapping that they have configured in MarkLogic Cloud (note that as of February 2023, this feature is not yet publicly available) - for example:
+
+    mlRestBasePath=/marklogic/test/my-server
+
+This will result in REST extensions being loaded via the above path - for example, a REST transform will be loaded via `/marklogic/test/my-server/v1/config/transforms`. 
+
+For any documents that are not REST extensions - such as data, schemas, and modules that are not REST extensions - ml-gradle will continue to default to using the App-Services app server. As noted above, the path for this is either defined via `mlCloudBasePath` plus "/app-services", or via `mlAppServicesBasePath`. 
