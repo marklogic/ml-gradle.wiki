@@ -30,3 +30,12 @@ A user can then define e.g. `mlCloudBasePath=/marklogic/test`, and ml-gradle wil
 
 ### Connecting via HTTPS
 
+All connections to MarkLogic Cloud require HTTPS. Depending on the Java Virtual Machine (JVM) that you are using with ml-gradle, you may need to add the certificate associated with your MarkLogic Cloud instance to the truststore of your JVM. This will be apparent if you try to connect to MarkLogic Cloud and receive an error like this:
+
+    Unable to call token endpoint at https://example.beta.marklogic.cloud/token; cause: PKIX path building failed
+
+The error message of "PKIX path building failed" means that the JVM was not able to trust the certificate associated with your MarkLogic Cloud instance, resulting in the connection failing. 
+
+Numerous articles exist on the Internet with instructions for obtaining a public certificate and adding it to your JVM's truststore; [this article](https://medium.com/expedia-group-tech/how-to-import-public-certificates-into-javas-truststore-from-a-browser-a35e49a806dc) provides fairly clear instructions. We will update this page soon with a concrete example specific to MarkLogic Cloud. 
+
+A tip while doing this - if your computer has multiple JVMs installed, it is easy to accidentally import the certificate into the truststore of a JVM other than the one you're using. Be sure that the "JAVA_HOME" environment variable points to the same JVM installation in the terminal window where you use `keytool` to import the certificate and the terminal window where you run ml-gradle. 
