@@ -11,7 +11,7 @@ To demonstrate this support, let's first start with the simplest set of configur
 
 An explanation of each property follows:
 
-- `mlHost` is always needed to tell ml-gradle what host to connect to
+- `mlHost` is always needed to tell ml-gradle what host to connect to.
 - `mlAuthentication` tells ml-gradle to use the given authentication strategy for every connection it makes. This is useful for MarkLogic Cloud because it's not possible to use any other strategy besides "cloud".
 - `mlCloudApiKey` defines the MarkLogic Cloud API key for authenticating with MarkLogic Cloud. This API key is unique to a user and is used in place of credentials such as a username and password.
 - `mlCloudBasePath` defines the common path for the base path that maps to each MarkLogic app server. 
