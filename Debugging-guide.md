@@ -8,10 +8,11 @@ Before going any further, run the task that just failed with Gradle's info-level
 
 With info-level logging enabled, ml-gradle will log a number of useful things:
 
-- Any [overridden properties](https://github.com/marklogic-community/ml-gradle/wiki/Property-reference) will be logged (except for passwords)
-- Every command executed by mlDeploy will be logged
+- Any [overridden properties](https://github.com/marklogic-community/ml-gradle/wiki/Property-reference) will be logged (except for passwords).
+- Every command executed by mlDeploy will be logged, which includes the directory and files processed by the command.
+- And most importantly, every call to MarkLogic - including the URL and the HTTP request body - will be logged. 
 
-mlDeploy, along with resource-specific tasks such as mlDeployUsers or mlDeployDatabases, run a series of commands, with generally one command per resource type. The logging for each command shows what directory the command looks along with each file that it processes. In the case of a malformed resource file, info-level logging should allow you to easily identify which file was unable to be processed.
+When an error occurs, you can typically scroll up in the logging to see the last URL that was invoked by ml-gradle, along with the data it sent to MarkLogic. The error message from MarkLogic will also be logged. When that error message is cryptic, it may be worth reproducing the same request to the logged URL via an HTTP client like curl so that you can verify you get the same error when making a call directly to MarkLogic.
 
 ## And you'll often want to do this too
 
