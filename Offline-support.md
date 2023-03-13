@@ -13,13 +13,13 @@ To do this, you'll need to be in a "connected" environment to begin so you can d
 First, let's declare ml-gradle as a regular application dependency instead of a buildscript dependency (the version number of ml-gradle doesn't matter, this will work with any version):
 
     repositories {
-      jcenter()
+      mavenCentral()
     }
     configurations {
       mlgradle
     }
     dependencies {
-      mlgradle "com.marklogic:ml-gradle:3.16.0"
+      mlgradle "com.marklogic:ml-gradle:4.5.0"
     }
 
 Next, let's make a task that copies ml-gradle and all of its dependencies to a directory (any directory is fine here):
@@ -59,11 +59,11 @@ plugins {
 }
 
 repositories {
-	jcenter()
+	mavenCentral()
 }
 
 dependencies {
-	compile "com.marklogic:ml-gradle:3.16.0"
+	compile "com.marklogic:ml-gradle:4.5.0"
 }
 
 jar {
