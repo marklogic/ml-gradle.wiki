@@ -12,10 +12,10 @@ Prior to 3.13.0, the name of the Gradle configuration used for bundles was "mlRe
 
 In our example, we'll have a project (such as the [unit testing example project](https://github.com/marklogic-community/ml-gradle/tree/master/examples/unit-test-project)) that wants to reuse the marklogic-unit-test bundle of modules. With ml-gradle, all we need to do is add this to our build.gradle file:
 
-    repositories { jcenter() } // you may already have this in your Gradle file
+    repositories { mavenCentral() } // you may already have this in your Gradle file
     
     dependencies { // If you already have a dependencies block, just add the line below to it
-      mlBundle "com.marklogic:marklogic-unit-test-modules:0.12.0"
+      mlBundle "com.marklogic:marklogic-unit-test-modules:1.3.0"
     }
 
 That "mlBundle" configuration is created when the ml-gradle plugin is applied. It allows you to register any number of dependencies on bundles, such as marklogic-unit-test-modules. 
