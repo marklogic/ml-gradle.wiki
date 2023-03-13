@@ -7,10 +7,10 @@ Here's a build.gradle file with a task that you can customize and run for loadin
 ```
 buildscript {
     repositories { 
-        jcenter() 
+        mavenCentral() 
     }
     dependencies { 
-        classpath "com.marklogic:marklogic-client-api:5.3.2" 
+        classpath "com.marklogic:marklogic-client-api:6.1.0" 
     }
 }
 
@@ -56,11 +56,11 @@ To reference the classes in that chunk of code, you'll need to adjust your build
 ```
 buildscript {
 	repositories {
-		jcenter()
+		mavenCentral()
 	}
 	dependencies {
-		classpath "com.marklogic:marklogic-client-api:5.3.2"
-		classpath "com.marklogic:ml-javaclient-util:4.1.1"
+		classpath "com.marklogic:marklogic-client-api:6.1.0"
+		classpath "com.marklogic:ml-javaclient-util:4.5.0"
 	}
 }
 ```
