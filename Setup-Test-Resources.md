@@ -16,7 +16,5 @@ As of version 3.3.1, the names of the REST server and test REST server can be mo
 
 An external test framework would delete all or a subset of content from the test database after each test execution.  Asserts would be made on the state of the test content database after each run.  
 
-Gradle can also be used to [execute Java unit tests](https://docs.gradle.org/current/userguide/java_plugin.html#sec:java_test) through the Java plugin.  The [ml-junit project](https://github.com/rjrudin/ml-junit) gives you the capability to reset your test content database along with Assert statement to test your database state after each run.  
-
- 
+Gradle can also be used to [execute Java unit tests](https://docs.gradle.org/current/userguide/java_plugin.html#sec:java_test) through the Java plugin. 
 
