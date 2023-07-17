@@ -21,7 +21,7 @@ Gradle projects typically use the [Gradle properties plugin](https://github.com/
 
 ## Scripting
 
-One of the main benefits of Gradle is that you can write any Groovy code that you want in build.gradle. One use case for this is to manipulate the objects that ml-gradle adds to the Gradle Project instance. You can see what these objects are [in the MarkLogicPlugin class](https://github.com/marklogic-community/ml-gradle/blob/master/src/main/groovy/com/marklogic/gradle/MarkLogicPlugin.groovy#404) (that line number may change over time - look for the initializeAppDeployerObjects). 
+One of the main benefits of Gradle is that you can write any Groovy code that you want in build.gradle. One use case for this is to manipulate the objects that ml-gradle adds to the Gradle Project instance. You can see what these objects are [in the MarkLogicPlugin class](https://github.com/marklogic-community/ml-gradle/blob/master/src/main/groovy/com/marklogic/gradle/MarkLogicPlugin.groovy#L404) (that line number may change over time - look for the initializeAppDeployerObjects). 
 
 Each of those objects can be manipulated within a Gradle "ext" block. The most likely object to manipulate is the instance of [AppConfig](https://github.com/marklogic-community/ml-app-deployer/blob/master/src/main/java/com/marklogic/appdeployer/AppConfig.java). A number of properties are set on an instance of class as described in the Properties section above. You can further modify this object as shown below, as there are getters/setters for all of its properties (though your best bet for now is to look at that link for AppConfig and see what setters are available by reading the code):
 
