@@ -56,6 +56,8 @@ If you define a servers/rest-api-server.json file, it's best to keep the value o
 
 Also, as noted above, the value of %%NAME%%, %%PORT%%, and %%DATABASE%% vary when creating a [test REST API server](https://github.com/marklogic-community/ml-gradle/wiki/Setup-Test-Resources).
 
+See [[Configuring ml-gradle]] for more information on configuring tokens and the `mlAppConfig` object. 
+
 ### NEW in version 3.2.0
 
 Instead of having to register tokens as described below, all Gradle properties will automatically be added to the tokens map, with each property being given a default prefix and suffix of "%%". So for example, the ml-gradle property "mlHost" will be added to the token map as "%%mlHost%%". A custom Gradle property named "myProperty" will be added to the token map as "%%mlProperty%%". 
