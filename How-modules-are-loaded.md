@@ -47,6 +47,12 @@ Finally, if your app servers are requiring SSL, you'll need to configure that fo
 
 See [[Loading modules via SSL]] for information on more complex SSL scenarios. 
 
+## Specifying collections and permissions for modules
+
+As of 3.0.0, custom collections and permissions can be specified for each directory of modules under `src/main/ml-modules/root` (this does not apply to options, services, or transforms, as the MarkLogic REST API applies specific collections and permissions to those modules). This is accomplished via files names `collections.properties` and `permissions.properties` and is identical to how those files work for loading config, data, and schemas. See [the documentation on loading files](https://github.com/marklogic-community/ml-javaclient-util/wiki/Loading-files#specifying-collections-and-permissions) for more information.
+
+Note that in the absence of a `permissions.properties` file for a directory of modules, the value of `mlModulePermissions` will be used to set the permissions for each file in the directory. 
+
 ## Replacing tokens in modules
 
 As described in the [[Configuring resources]] page, a "custom tokens" map can be populated to specify tokens in resource payloads that will be replaced. These tokens will also be replaced in module files - but as of version 3.2.0, this is only done in "asset" modules, not yet REST API modules (services, options, and transforms). 
