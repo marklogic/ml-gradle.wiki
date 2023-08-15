@@ -1,3 +1,3 @@
-In some cases, a resource - such as an app server - must refer to another resource - such as a certificate template - by its MarkLogic-generated ID instead of by the resource name. This creates a problem - what value do you put into the app server config file for the "ssl-certificate-template" field?
+As of at least MarkLogic 11, and possibly MarkLogic 10 and earlier versions, the original use case for this - creating an app server file that references a certificate template - is no longer valid. An app server file can now reference the name of a certificate template. 
 
-See how [ml-app-deployer supports this](https://github.com/marklogic-community/ml-app-deployer/wiki/Referring-to-a-resource-by-its-ID). 
+For historical information, see [ml-app-deployer supports this](https://github.com/marklogic-community/ml-app-deployer/wiki/Referring-to-a-resource-by-its-ID). 
