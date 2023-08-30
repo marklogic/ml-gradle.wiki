@@ -11,12 +11,13 @@ Note too that the [[Common tasks]] page is intended to provide a summary of the 
 ## Deploy
 
 - mlDeploy = Deploys the application [[defined by the project|Project layout]]. 
+- mlDeployToReplica = added in 4.3.0; similar to mlDeploy, but will not deploy anything that involves writing data to a database
 - mlPreviewDeploy = New in 3.11.0; prints out a JSON object that defines all of the new resources to be created and resources to be modified as part of a deployment without applying any changes.
 - mlPostDeploy = An "empty" Gradle task that exists solely so that project-specific tasks can be associated with it via "dependsOn". For example, you may have a "myImportData" task that uses MLCP to import data, and you need to run it after an application is deployed. Just add "mlPostDeploy.dependsOn myImportData" to your build.gradle file.
 - mlPostUndeploy = Just like mlPostDeploy, but for post-processing after an application is undeployed. 
 - mlRedeploy = Just like mlDeploy, but first runs mlClearModulesDatabase. This ensures that any modules e.g. removed from version control will be removed from the modules database as well. 
+- mlTestConnections - new in 4.6.0
 - mlUndeploy
-- mlDeployToReplica = added in 4.3.0; similar to mlDeploy, but will not deploy anything that involves writing data to a database
 
 ## Admin
 
