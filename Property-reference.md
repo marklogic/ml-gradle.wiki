@@ -172,6 +172,8 @@ These properties specify how resources not covered above are to be deployed.
 | Property  | Description |
 | --- | --- |
 | mlAddHostNameTokens | New in 3.13.0 - see the [scheduled task docs](https://github.com/marklogic-community/ml-app-deployer/wiki/Scheduled-Tasks) for more information. Note that this property is only processed when deploying resources via mlDeploy or any of the other mlDeploy(resource type) tasks. Defaults to false. |
+| mlCascadeCollections | New in 4.6.0; if set to `true`, then the values in `collections.properties` files will be applied to child directories, unless a child directory has its own file. Applies to load data, modules, and schemas. Defaults to `false` for backwards compatibility with previous releases. |
+| mlCascadePermissions | New in 4.6.0; if set to `true`, then the values in `permissions.properties` files will be applied to child directories, unless a child directory has its own file. Applies to load data, modules, and schemas. Defaults to `false` for backwards compatibility with previous releases. |
 | mlConfigDir | Deprecated in 3.x, removed in 4.0.0, use mlConfigPath or mlConfigPaths. |
 | mlConfigPath | Path to the parent directory containing all of the configuration directories. Defaults to src/main/ml-config. |
 | mlConfigPaths | New in 3.3.0 - allows for setting multiple paths for configuration directories. Useful for when you want to have environment-specific resources. If this is set, then mlConfigDir and mlConfigPath will be ignored (there's no reason to set either if mlConfigPaths is set). If not set, then src/main/ml-config is used as the path to a single configuration directory. |
