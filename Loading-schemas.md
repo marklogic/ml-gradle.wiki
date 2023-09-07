@@ -6,6 +6,8 @@ Note that when a new database is created, such as via `mlNewProject`, it would p
 
 As of version 2.6.0, schemas can be loaded from child directories of `src/main/ml-schemas`, and they can also be loaded into custom collections. See https://github.com/marklogic-community/ml-javaclient-util/wiki/Loading-files#specifying-collections-and-permissions for more information. 
 
+As of 4.6.0, the properties `mlCascadeCollections` and `mlCascadePermissions` can be set to `true` so that the settings in `collections.properties` and `permissions.properties` will be applied to child directories, unless a child directory has its own files. 
+
 ## Loading TDE templates
 
 As of version 2.7.0, TDE templates no longer need to have a "tdex" or "tdej" suffix. Instead, any document with a URI starting with "/tde" will be put into the "http://marklogic.com/xdmp/tde" collection. Thus, for a schemas directory of `src/main/ml-schemas` (which is the default location for schemas in an ml-gradle project), you would store your TDE templates in `src/main/ml-schemas/tde`. 
