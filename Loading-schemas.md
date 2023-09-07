@@ -20,6 +20,16 @@ If you receive an error when loading schemas and you're using a version of ml-gr
 
 If you encounter this, then either upgrade to ml-gradle 4.5.0 or at least ml-gradle 4.3.6. In the latter, the script that is used to load the TDE template via `tde.templateBatchInsert` will be logged. You can then paste this script into qconsole to see the actual error.
 
+## Generating Query-Based Views
+
+As of version 4.6.0, you can now generate a Query-Based View (QBV) from either a JavaScript or XQuery module. The module will be evaluated by MarkLogic, producing an XML view that is inserted into your application's schemas database. 
+
+The module should use the [generateView](https://docs.marklogic.com/ModifyPlan.prototype.generateView) function to generate view (or [generate-view](https://docs.marklogic.com/op:generate-view) if the module is written using XQuery). It must also be located in the `/qbv` directory within a schemas path. 
+
+For example, based on the default path of `src/main/ml-schemas`, a file named myView.sjs would be added at `src/main/ml-schemas/qbv/myView.sjs`. A very simple script would simply produce a new view based on an existing one:
+
+op.fromView('Medical', 'Authors').generateView('alternate', 'authors');
+
 ## Loading schemas into different databases
 
 As of version 3.11.0, schemas can be loaded from database-specific paths, as defined in the [[Project layout]] page. Example:
