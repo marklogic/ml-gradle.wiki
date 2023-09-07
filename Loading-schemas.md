@@ -26,9 +26,23 @@ As of version 4.6.0, you can now generate a Query-Based View (QBV) from either a
 
 The module should use the [generateView](https://docs.marklogic.com/ModifyPlan.prototype.generateView) function to generate view (or [generate-view](https://docs.marklogic.com/op:generate-view) if the module is written using XQuery). It must also be located in the `/qbv` directory within a schemas path. 
 
-For example, based on the default path of `src/main/ml-schemas`, a file named myView.sjs would be added at `src/main/ml-schemas/qbv/myView.sjs`. A very simple script would simply produce a new view based on an existing one:
+For example, based on the default path of `src/main/ml-schemas`, a file named e.g. `myView.sjs` would be added at `src/main/ml-schemas/qbv/myView.sjs`. A very simple script would simply produce a new view based on an existing one:
 
-    op.fromView('Medical', 'Authors').generateView('alternate', 'authors');
+```
+'use strict';
+const op = require('/MarkLogic/optic');
+op.fromView('Medical', 'Authors').generateView('alternate', 'authors');
+```
+
+For XQuery, a file named e.g. `my-view.xqy` would be added to the same directory and look like this:
+
+```
+xquery version "1.0-ml";
+import module namespace op="http://marklogic.com/optic" at "/MarkLogic/optic.xqy";
+op:from-view("Medical", "Authors")
+   => op:generate-view("alternate", "authors")
+```
+    
 
 ## Loading schemas into different databases
 
