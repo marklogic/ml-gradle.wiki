@@ -28,7 +28,7 @@ The module should use the [generateView](https://docs.marklogic.com/ModifyPlan.p
 
 For example, based on the default path of `src/main/ml-schemas`, a file named myView.sjs would be added at `src/main/ml-schemas/qbv/myView.sjs`. A very simple script would simply produce a new view based on an existing one:
 
-op.fromView('Medical', 'Authors').generateView('alternate', 'authors');
+    op.fromView('Medical', 'Authors').generateView('alternate', 'authors');
 
 ## Loading schemas into different databases
 
