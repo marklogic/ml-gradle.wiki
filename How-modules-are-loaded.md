@@ -51,6 +51,8 @@ See [[Loading modules via SSL]] for information on more complex SSL scenarios.
 
 As of 3.0.0, custom collections and permissions can be specified for each directory of modules under `src/main/ml-modules/root` (this does not apply to options, services, or transforms, as the MarkLogic REST API applies specific collections and permissions to those modules). This is accomplished via files names `collections.properties` and `permissions.properties` and is identical to how those files work for loading config, data, and schemas. See [the documentation on loading files](https://github.com/marklogic-community/ml-javaclient-util/wiki/Loading-files#specifying-collections-and-permissions) for more information.
 
+As of 4.6.0, the properties `mlCascadeCollections` and `mlCascadePermissions` can be set to `true` so that the settings in `collections.properties` and `permissions.properties` will be applied to child directories, unless a child directory has its own files. 
+
 Note that in the absence of a `permissions.properties` file for a directory of modules, the value of `mlModulePermissions` will be used to set the permissions for each file in the directory. 
 
 ## Replacing tokens in modules
