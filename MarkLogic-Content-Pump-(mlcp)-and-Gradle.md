@@ -8,7 +8,11 @@ Note that you don't need to use `MlcpTask` either to use mlcp - just use `JavaEx
 
 ## Recommended Gradle version
 
-As of ml-gradle 4.3.0, you should use at least Gradle 6.6. If you'd like to use Gradle 7.0 or higher, you must use ml-gradle 4.3.1 or higher.
+The behavior of Gradle's `JavaExec` task changed such that if you wish to use `MlcpTask` in ml-gradle 4.3.2 or higher, you must use at least Gradle 6.6.
+
+If you are using Gradle 7.0 or higher, you must use ml-gradle 4.3.1 or higher. 
+
+If you are using ml-gradle 4.2.x or older, it is recommended to use at least Gradle 6, but Gradle 5 and possibly Gradle 4 may work as well. 
 
 ## Example 
 
