@@ -26,6 +26,6 @@ An example of the report:
 }
 ```
 
-The preview only covers resources managed via the Manage API - thus, the task attempts to disable the loading of modules and schemas by clearing out the list of module paths and nulling out the schemas path. In addition, the preview only supports capturing changes for JSON resource files - for XML resource files, a message will be included in the report stating that XML is not yet supported for capturing changes. 
+The preview only covers resources managed via the Manage API - thus, the task attempts to disable the loading of modules and schemas by clearing out the list of module paths and nulling out the schemas path. In addition, the preview only supports capturing changes for JSON resource files - for XML resource files, a message will be included in the report stating that XML is not yet supported for capturing changes. Furthermore, calls to the Configuration Management API - CMA, as `/manage/v3` - cannot be previewed. 
 
 The task is similar to mlDeploy in that it accepts an "ignore" property for optionally specifying a list of command class names to ignore. This can be used to omit certain resources from a preview, or to omit custom commands for loading modules and/or schemas. 
