@@ -17,6 +17,7 @@ For the tasks specific to each resource, please see the [[Task reference]] and t
 - [API Docs](http://docs.marklogic.com/REST/management/app-servers)
 - Path = ./servers
 - [Example files](https://github.com/marklogic-community/ml-gradle/tree/master/examples/sample-project/src/main/ml-config/servers)
+- See the note in the "REST API" section below about using `./servers/rest-api-server.json` to configure the REST API servers associated with `mlRestPort` and `mlTestRestPort`.
 
 ## Clusters
 
@@ -102,6 +103,7 @@ MarkLogic provides an endpoint for creating a REST server, a content database, a
 - [API Docs](http://docs.marklogic.com/REST/client/service-management)
 - Path = ./rest-api.json . ml-gradle will look for this specific file when it calls the REST endpoint for creating a REST API server. 
 - [Example file](https://github.com/marklogic-community/ml-gradle/tree/master/examples/sample-project/src/main/ml-config)
+- For further customization of the REST API server (the REST management endpoint only allows for a handful of properties to be customized), it is recommended to create a file at `./servers/rest-api-server.json`. ml-gradle will use this file for the REST API servers associated with `mlRestPort` and also `mlTestRestPort` if it is defined. 
 
 ## Scheduled Tasks
 
