@@ -47,6 +47,16 @@ Below is an example of using `MlcpTask` and pulling in the mlcp dependencies (th
       etc...
     }
 
+## Adding arguments not present in MlcpTask
+
+If you need to pass any arguments to MLCP that are not yet present as parameters in `MlcpTask`, simply use the `args` parameter that `MlcpTask` inherits from Gradle's `JavaExec` task:
+
+```
+args = ["-input_file_path", "data/import"]
+``` 
+
+You can specify any number of arguments this way.
+
 ## Avoid duplication across MLCP tasks
 
 See [[Dynamically creating tasks]] for tips on reducing duplication across many MLCP tasks.
