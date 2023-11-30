@@ -52,7 +52,7 @@ Below is an example of using `MlcpTask` and pulling in the mlcp dependencies (th
 If you need to pass any arguments to MLCP that are not yet present as parameters in `MlcpTask`, simply use the `args` parameter that `MlcpTask` inherits from Gradle's `JavaExec` task:
 
 ```
-args = ["-input_file_path", "data/import"]
+args = ["-ssl_protocol", "TLSv1.2"]
 ``` 
 
 You can specify any number of arguments this way.
