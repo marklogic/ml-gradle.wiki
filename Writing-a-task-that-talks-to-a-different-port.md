@@ -1,3 +1,5 @@
+**This page is largely obsolete** and the information in [[Writing-your-own-task]] should be of more assistance in creating custom Gradle tasks. 
+
 ## Interacting with the Management REST API 
 
 Writing a task that talks to the Management REST API on port 8002 is straightforward - you can write a custom task that references mlManageClient, which is an instance of [ManageClient](https://github.com/marklogic-community/ml-app-deployer/blob/master/src/main/java/com/marklogic/mgmt/ManageClient.java):
