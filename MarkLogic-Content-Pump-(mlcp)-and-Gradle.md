@@ -26,13 +26,18 @@ Below is an example of using `MlcpTask` and pulling in the mlcp dependencies (th
       mavenCentral()
       maven { url "https://developer.marklogic.com/maven2/" }
     }
-
+    
     configurations {
-      mlcp
+      mlcp {
+        // MLCP 11.1.0 and higher requires this modification.
+        attributes {
+          attribute(TargetJvmEnvironment.TARGET_JVM_ENVIRONMENT_ATTRIBUTE, objects.named(TargetJvmEnvironment.class, TargetJvmEnvironment.STANDARD_JVM))
+        }
+      }
     }
 
     dependencies {
-      mlcp "com.marklogic:mlcp:10.0.6.2"
+      mlcp "com.marklogic:mlcp:11.1.0"
     }
 
     task sample(type: com.marklogic.gradle.task.MlcpTask) {
