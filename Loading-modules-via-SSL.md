@@ -13,6 +13,8 @@ The [ssl-project example project](https://github.com/marklogic-community/ml-grad
 
 Note that if you've enabled SSL on the App-Services server (which defaults to port 8000), you'll also need to add `mlAppServicesSimpleSsl=true` for a "trust everything" approach. 
 
+Note that "simple" or insecure SSL is useful for development but is not recommended for production use cases. 
+
 ## Selecting the SSLContext protocol
 
 Starting in 3.16.0, the default protocol is TLSv1.2. You can override this by setting the `mlSimpleSsl` and/or `mlAppServicesSimpleSsl` properties to any value besides "true" or "false". 
