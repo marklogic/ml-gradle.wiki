@@ -61,29 +61,29 @@ The following properties allow you specify both a key store (which must contain 
 ```
 mlRestKeyStorePath=/path/to/keystore.jks
 mlRestKeyStorePassword=optional password
-mlRestKeyStoreType=JKS // Defaults to JKS
-mlRestKeyStoreAlgorithm=SunX509 // Defaults to SunX509
+mlRestKeyStoreType=JKS
+mlRestKeyStoreAlgorithm=SunX509
 
 mlRestTrustStorePath=/path/to/truststore.jks
 mlRestTrustStorePassword=optional password
-mlRestTrustStoreType=JKS // Defaults to JKS
-mlRestTrustStoreAlgorithm=SunX509 // Defaults to SunX509
+mlRestTrustStoreType=JKS
+mlRestTrustStoreAlgorithm=SunX509
 ```
 
-For the type and algorithm, if "JKS" and "SunX509" are the correct values, you do need to configure those. 
+For the type and algorithm, if "JKS" and "SunX509" are the correct values (this is normally the case), you do not need to configure those as "JKS" and "SunX509" are the default values.
 
 If your App-Services app server requires 2-way SSL, you can use the following properties for that connection:
 
 ```
 mlAppServicesKeyStorePath=/path/to/keystore.jks
 mlAppServicesKeyStorePassword=optional password
-mlAppServicesKeyStoreType=JKS // Defaults to JKS
-mlAppServicesKeyStoreAlgorithm=SunX509 // Defaults to SunX509
+mlAppServicesKeyStoreType=JKS
+mlAppServicesKeyStoreAlgorithm=SunX509
 
 mlAppServicesTrustStorePath=/path/to/truststore.jks
 mlAppServicesTrustStorePassword=optional password
-mlAppServicesTrustStoreType=JKS // Defaults to JKS
-mlAppServicesTrustStoreAlgorithm=SunX509 // Defaults to SunX509
+mlAppServicesTrustStoreType=JKS
+mlAppServicesTrustStoreAlgorithm=SunX509
 ```
 
 For ml-gradle prior to 4.7.0, the [ssl-2way example project](https://github.com/marklogic/ml-gradle/tree/master/examples/ssl-2way-project) includes code in the project's `build.gradle` file to show how to construct an `SSLContext` based on a keystore containing a client certificate.
