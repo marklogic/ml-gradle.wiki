@@ -54,6 +54,10 @@ See [[Configuring security]] for more information on how mlManageUsername and ml
 | mlManageCleanJsonPayloads | New in 3.1.0 - when set to true, ml-gradle will "clean" every JSON payload it sends to the Management API, thus removing any comments which are allowed by the underlying [Jackson](https://github.com/FasterXML/jackson-docs) library, but not allowed by the Management API. Defaults to false, as there's some overhead with doing this, and many projects may not wish to allow comments in their JSON payload files. |
 | mlManageExternalName | New in 4.5.0 - defines the external name to use when mlManageAuthentication is set to `kerberos`. |
 | mlManageHost | Specifies the host to connect to for Manage API operations. If not specified, mlHost is used. No default value. |
+| mlManageKeyStorePath | New in 4.7.0 - file path of a Java key store to be used for two-way SSL. |
+| mlManageKeyStorePassword | New in 4.7.0 - optional password for the Java key store. |
+| mlManageKeyStoreType | New in 4.7.0 - the Java key store type; defaults to "JKS". |
+| mlManageKeyStoreAlgorithm | New in 4.7.0 - the Java key store algorithm; defaults to "SunX509". |
 | mlManagePassword | Password for the user specified by mlManageUsername. Defaults to the value of mlUsername if not specified. |
 | mlManagePort | Specifies the port for the Manage server in MarkLogic. Defaults to 8002. |
 | mlManageSamlToken | New in 4.5.0 - specify a [SAML token](https://docs.marklogic.com/guide/java/intro#id_64103) when mlManageAuthentication is set to `saml`. |
@@ -62,6 +66,10 @@ See [[Configuring security]] for more information on how mlManageUsername and ml
 | mlManageSslHostnameVerifier | New in 4.5.0 - specify an SSL hostname verification strategy; must be one of `any`, `common`, or `strict`. No default value. |
 | mlManageSslProtocol | New in 3.17.0 - specify the protocol to use for SSL connections. No default value (but as of this version, TLSv1.2 is used by default). |
 | mlManageTrustManagementAlgorithm | When setting mlManageUseDefaultKeystore to true, can set this in case the JVM's default algorithm (likely PKIX) - is not correct for your JVM's default keystore. No default value. |
+| mlManageTrustStorePath | New in 4.7.0 - file path of a Java trust store to be used for establishing trust with a MarkLogic app server. |
+| mlManageTrustStorePassword | New in 4.7.0 - optional password for the Java trust store. |
+| mlManageTrustStoreType | New in 4.7.0 - the Java trust store type; defaults to "JKS". |
+| mlManageTrustStoreAlgorithm | New in 4.7.0 - the Java trust store algorithm; defaults to "SunX509". |
 | mlManageUseDefaultKeystore | New in 3.17.0 - instead of using a trust-everything approach with mlManageSimpleSsl, set this to true to use the JVM's default keystore for determining whether to trust a server certificate or not. Defaults to false. |
 | mlManageUsername | MarkLogic user for operations that require the MarkLogic "manage-admin" role. Used for all Management API operations except those that require the security role; mlAdminUsername is used for those (see that property for more information). Defaults to the value of mlUsername if not specified. |
 | mlSecurityPassword | New in 3.4.0, replacing the user of mlAdminPassword for the same purpose - password for the user identified by mlSecurityUsername. Defaults to the value of mlManagePassword if not specified. |
@@ -79,6 +87,10 @@ These properties are used for connecting to the Admin server that by default is 
 | mlAdminCertPassword | New in 4.5.0 - defines the certificate file password to use when mlAdminAuthentication is set to `certificate`. |
 | mlAdminExternalName | New in 4.5.0 - defines the external name to use when mlAdminAuthentication is set to `kerberos`. |
 | mlAdminHost | Specifies the host to connect to for admin-required operations. Defaults to the value of mlHost. |
+| mlAdminKeyStorePath | New in 4.7.0 - file path of a Java key store to be used for two-way SSL. |
+| mlAdminKeyStorePassword | New in 4.7.0 - optional password for the Java key store. |
+| mlAdminKeyStoreType | New in 4.7.0 - the Java key store type; defaults to "JKS". |
+| mlAdminKeyStoreAlgorithm | New in 4.7.0 - the Java key store algorithm; defaults to "SunX509". |
 | mlAdminPassword | Deprecated in 3.4.0, and removed in 4.0.0 - Password for the user specified by mlAdminUsername. Defaults to the value of mlPassword. In 3.4.0 and later, mlManagePassword is used, since the user identified by mlManageUsername should suffice for invoking every Manage endpoint on 8001. |
 | mlAdminPort | Specifies the port for the Admin server in MarkLogic. Defaults to 8001. |
 | mlAdminSamlToken | New in 4.5.0 - specify a [SAML token](https://docs.marklogic.com/guide/java/intro#id_64103) when mlAdminAuthentication is set to `saml`. |
@@ -87,6 +99,10 @@ These properties are used for connecting to the Admin server that by default is 
 | mlAdminSslHostnameVerifier | New in 4.5.0 - specify an SSL hostname verification strategy; must be one of `any`, `common`, or `strict`. No default value. |
 | mlAdminSslProtocol | New in 3.17.0 - specify the protocol to use for SSL connections. No default value (but as of this version, TLSv1.2 is used by default). |
 | mlAdminTrustManagementAlgorithm | When setting mlAdminUseDefaultKeystore to true, can set this in case the JVM's default algorithm (likely PKIX) - is not correct for your JVM's default keystore. No default value. |
+| mlAdminTrustStorePath | New in 4.7.0 - file path of a Java trust store to be used for establishing trust with a MarkLogic app server. |
+| mlAdminTrustStorePassword | New in 4.7.0 - optional password for the Java trust store. |
+| mlAdminTrustStoreType | New in 4.7.0 - the Java trust store type; defaults to "JKS". |
+| mlAdminTrustStoreAlgorithm | New in 4.7.0 - the Java trust store algorithm; defaults to "SunX509". |
 | mlAdminUseDefaultKeystore | New in 3.17.0 - instead of using a trust-everything approach with mlAdminSimpleSsl, set this to true to use the JVM's default keystore for determining whether to trust a server certificate or not. Defaults to false. |
 | mlAdminUsername | Deprecated in 3.4.0, and removed in 4.0.0 - MarkLogic user for connecting to the Admin server on port 8001. In 3.4.0 and later, mlManageUsername is used, since that user should suffice for invoking every Manage endpoint on 8001. |
 
