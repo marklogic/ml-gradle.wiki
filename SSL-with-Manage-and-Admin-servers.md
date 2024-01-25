@@ -15,7 +15,7 @@ With version 4.7.0 and higher, you no longer need to set `mlManageScheme=https` 
 
 ## Using your JVM's default keystore
 
-Starting in 3.17.0, you can set mlAdminUseDefaultKeystore=true and mlManageUseDefaultKeystore=true so that your JVM's default keystore is used for trusting certificates (as opposed to the "trust everything" approach employed by mlAdminSimpleSsl and mlManageSimpleSsl). Note that you'll still need to set mlAdminScheme and mlManageScheme. See the Property Reference for additional properties that you can configure when using this approach.
+Starting in 3.17.0, you can set `mlAdminUseDefaultKeystore=true` and `mlManageUseDefaultKeystore=true` so that your JVM's default keystore is used for trusting certificates (as opposed to the "trust everything" approach employed by mlAdminSimpleSsl and mlManageSimpleSsl). Note that you'll still need to set `mlAdminScheme` and `mlManageScheme`. See the Property Reference for additional properties that you can configure when using this approach.
 
 ## Configuring 2-way SSL
 
