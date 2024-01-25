@@ -26,6 +26,10 @@ If the error message from info-level logging doesn't tell you exactly what the p
 
 You can include "--debug" or ("-d") too, but it's not common that this will expose an ml-gradle problem that info-level logging and the stacktrace don't already show. And debug logging is very verbose, because you get all Gradle debug logging, not just ml-gradle's debug logging.
 
+## Debugging SSL errors
+
+If you are connecting to MarkLogic with SSL/TLS, it's possible to run into a variety of errors due to a misconfiguration. [[Loading modules via SSL]] and [[SSL-with-Manage-and-Admin-servers]] describe how to configure ml-gradle based on your SSL requirements.
+
 ## Debugging resource files
 
 In the event of a bad resource file (resource = database, or user, or role, etc) - e.g. the file has malformed JSON or XML, or the contents of the resource file don't conform to the Manage API schema for that resource - the info-level logging above should identify the file that ml-gradle can't load. 
