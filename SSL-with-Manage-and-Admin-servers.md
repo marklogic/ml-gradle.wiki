@@ -44,3 +44,17 @@ mlAdminTrustStoreAlgorithm=SunX509
 The "type" and "algorithm" properties default to "JKS" and "SunX509", so you do not need to include those properties if those are the correct values for your key store and trust store. 
 
 If you need to configure SSL for loading modules, please see [[Loading modules via SSL]].
+
+If your App-Services, REST API, Manage, and Admin app servers all require the same configuration, you can use the following properties to specify the configuration once:
+
+```
+mlKeyStorePath=/path/to/keystore.jks
+mlKeyStorePassword=optional password
+mlKeyStoreType=JKS
+mlKeyStoreAlgorithm=SunX509
+
+mlTrustStorePath=/path/to/truststore.jks
+mlTrustStorePassword=optional password
+mlTrustStoreType=JKS
+mlTrustStoreAlgorithm=SunX509
+```
