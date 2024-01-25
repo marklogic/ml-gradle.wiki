@@ -118,6 +118,10 @@ These properties are used for connecting to the App-Services server that by defa
 | mlAppServicesCertPassword | New in 3.0.0 - defines the certificate file password to use when mlAppServicesAuthentication is set to `certificate`. |
 | mlAppServicesConnectionType | New in 3.14.0 - defines the connection type for any DatabaseClient that connects to the App-Services server. Can be `DIRECT` or `GATEWAY`. No default value. |
 | mlAppServicesExternalName | New in 3.0.0 - defines the external name to use when mlAppServicesAuthentication is set to `kerberos`. |
+| mlAppServicesKeyStorePath | New in 4.7.0 - file path of a Java key store to be used for two-way SSL. |
+| mlAppServicesKeyStorePassword | New in 4.7.0 - optional password for the Java key store. |
+| mlAppServicesKeyStoreType | New in 4.7.0 - the Java key store type; defaults to "JKS". |
+| mlAppServicesKeyStoreAlgorithm | New in 4.7.0 - the Java key store algorithm; defaults to "SunX509". |
 | mlAppServicesPassword | Password for the user specified by mlAppServicesUsername. Defaults to the value of mlPassword. |
 | mlAppServicesPort | Specifies the port for the App-Services server in MarkLogic. Used for loading modules (normally via the ML /v1/documents endpoint, but via XCC in older versions of ml-gradle). Defaults to 8000. |
 | mlAppServicesSamlToken | New in 4.5.0 - specify a [SAML token](https://docs.marklogic.com/guide/java/intro#id_64103) when mlAppServicesAuthentication is set to `saml`. |
@@ -125,6 +129,10 @@ These properties are used for connecting to the App-Services server that by defa
 | mlAppServicesSslHostnameVerifier | New in 4.5.0 - specify an SSL hostname verification strategy; must be one of `any`, `common`, or `strict`. No default value. |
 | mlAppServicesSslProtocol | New in 3.17.0 - specify the protocol to use for SSL connections. No default value (but as of this version, TLSv1.2 is used by default). |
 | mlAppServicesTrustManagementAlgorithm | When setting mlAppServicesUseDefaultKeystore to true, can set this in case the JVM's default algorithm (likely PKIX) - is not correct for your JVM's default keystore. No default value. |
+| mlAppServicesTrustStorePath | New in 4.7.0 - file path of a Java trust store to be used for establishing trust with a MarkLogic app server. |
+| mlAppServicesTrustStorePassword | New in 4.7.0 - optional password for the Java trust store. |
+| mlAppServicesTrustStoreType | New in 4.7.0 - the Java trust store type; defaults to "JKS". |
+| mlAppServicesTrustStoreAlgorithm | New in 4.7.0 - the Java trust store algorithm; defaults to "SunX509". |
 | mlAppServicesUseDefaultKeystore | New in 3.17.0 - instead of using a trust-everything approach with mlAppServicesSimpleSsl, set this to true to use the JVM's default keystore for determining whether to trust a server certificate or not. Defaults to false. |
 | mlAppServicesUsername | MarkLogic user for connecting to the App-Services server. Defaults to the value of mlUsername. |
 
@@ -144,11 +152,19 @@ Note that when a REST API server is created, it defaults to `digest` for authent
 | mlRestCertPassword | New in 3.0.0 - defines the certificate file password to use when mlRestAuthentication is set to `certificate`. |
 | mlRestConnectionType | New in 3.14.0 - defines the connection type. Can be `DIRECT` or `GATEWAY`. No default value. |
 | mlRestExternalName | New in 3.0.0 - defines the external name to use when mlRestAuthentication is set to `kerberos`. |
+| mlRestKeyStorePath | New in 4.7.0 - file path of a Java key store to be used for two-way SSL. |
+| mlRestKeyStorePassword | New in 4.7.0 - optional password for the Java key store. |
+| mlRestKeyStoreType | New in 4.7.0 - the Java key store type; defaults to "JKS". |
+| mlRestKeyStoreAlgorithm | New in 4.7.0 - the Java key store algorithm; defaults to "SunX509". |
 | mlRestPort | If a REST API server is created by default (will be unless mlNoRestServer is set to true), this port number is used for it. No default value. Starting in 4.5.0, if mlCloudApiKey is set, this property will only be used for creating a REST API server, and 443 will be used for connecting to that REST API server. |
 | mlRestSamlToken | New in 4.5.0 - specify a [SAML token](https://docs.marklogic.com/guide/java/intro#id_64103) when mlRestAuthentication is set to `saml`. |
 | mlRestSslHostnameVerifier | New in 4.5.0 - specify an SSL hostname verification strategy; must be one of `any`, `common`, or `strict`. No default value. |
 | mlRestSslProtocol | New in 3.17.0 - specify the protocol to use for SSL connections. No default value (but as of 3.16.0, TLSv1.2 is used by default when no value is specified). |
 | mlRestTrustManagementAlgorithm | When setting mlRestUseDefaultKeystore to true, can set this in case the JVM's default algorithm (likely PKIX) - is not correct for your JVM's default keystore. No default value. |
+| mlRestTrustStorePath | New in 4.7.0 - file path of a Java trust store to be used for establishing trust with a MarkLogic app server. |
+| mlRestTrustStorePassword | New in 4.7.0 - optional password for the Java trust store. |
+| mlRestTrustStoreType | New in 4.7.0 - the Java trust store type; defaults to "JKS". |
+| mlRestTrustStoreAlgorithm | New in 4.7.0 - the Java trust store algorithm; defaults to "SunX509". |
 | mlRestUseDefaultKeystore | New in 3.17.0 - instead of using a trust-everything approach with mlSimpleSsl, set this to true to use the JVM's default keystore for determining whether to trust a server certificate or not. Defaults to false. |
 | mlSimpleSsl | When modules are loaded via the Client REST API, if the app server requires an SSL connection, then setting this property to "true" will force a simple SSL connection to be created (a simple SSL context and 'ANY' hostname verifier). Starting 3.16.0, you can also set this to any value besides "true" or "false" to specify a particular protocol; TLSv1.2 is the default with 3.16.0. No default value. |
 
