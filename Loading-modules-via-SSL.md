@@ -74,6 +74,13 @@ mlRestTrustStoreAlgorithm=SunX509
 
 For the type and algorithm, if "JKS" and "SunX509" are the correct values (this is normally the case), you do not need to configure those as "JKS" and "SunX509" are the default values.
 
+If your key store is also your trust store, you only need to configure the following (this works for the App-Services connection as well):
+
+```
+mlRestKeyStorePath=/path/to/keystore.jks
+mlRestKeyStorePassword=optional password
+```
+
 If your App-Services app server requires 2-way SSL, you can use the following properties for that connection:
 
 ```
