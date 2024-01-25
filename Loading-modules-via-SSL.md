@@ -90,7 +90,7 @@ mlAppServicesTrustStoreAlgorithm=SunX509
 
 If your Manage and Admin app servers also require 2-way SSL, please see [[SSL with Manage and Admin servers]] for how to configure those connections.
 
-If your App-Services, REST API, Manage, and Admin app servers all require the same configuration, you can use the following properties to specify them once:
+If your App-Services, REST API, Manage, and Admin app servers all require the same configuration, you can use the following properties to specify the configuration once:
 
 ```
 mlKeyStorePath=/path/to/keystore.jks
