@@ -10,23 +10,26 @@ These properties are used by a variety of tasks and commands.
 | Property  | Description |
 | --- | --- |
 | mlAppName | Application name that is used as a prefix for creating a variety of resources when mlNoRestServer is not set to false, such as a REST API server and a content database. Default value is "my-app". |
-| mlAuthentication | New in 4.5.0 - if set, will also set the values of `mlManageAuthentication`, `mlAdminAuthentication`, `mlAppServicesAuthentication`, and `mlRestAuthentication` (and each of those, if set, will override this property's value). No default value. |
 | mlCatchDeployExceptions | New in 3.2.0 - set to true so that any command that fails when the mlDeploy task is run catches and logs an exception instead of failing the task. Defaults to false. |
 | mlCatchUndeployExceptions | New in 3.2.0 - set to true so that any command that fails when the mlUndeploy task is run catches and logs an exception instead of failing the task. Defaults to false. |
+| mlIgnoreProjectDir | New in 3.12.0 - starting in 3.12.0, to support using ml-gradle with Java 11 and the Gradle daemon, all file paths are constructed relative to the Gradle projectDir property. This avoids a problem where paths are constructed relative to the directory that the Gradle daemon runs in. However, if you want to use absolute paths for properties like mlModulePaths, mlConfigPaths, and mlSchemaPaths, you should set this property to true so that your paths are not made relative to the project directory. Defaults to false. |
+| mlPropsAsTokens | New in 3.2.0 - set to true for all Gradle properties to be included as tokens with a default prefix and suffix of "%%". See [[Configuring resources]] for more information. Defaults to true, which means this behavior is enabled by default. Can be set to "false" to disable it. |
+| mlTokenPrefix | New in 3.2.0 - when mlPropsAsTokens is set to true, the default prefix is "%%". Set this property to override that prefix. No default value. |
+| mlTokenSuffix | New in 3.2.0 - when mlPropsAsTokens is set to true, the default suffix is "%%". Set this property to override that suffix. No default value. |
+
+# Properties affecting every connection
+
+The following properties will affect the 4 connections that ml-gradle may make - to the App-Services app server, the Admin app server, the Manage app server, and an application's REST API app server (if one is configured via `mlRestPort`).
+
+| Property  | Description |
+| --- | --- |
+| mlAuthentication | New in 4.5.0 - if set, will also set the values of `mlManageAuthentication`, `mlAdminAuthentication`, `mlAppServicesAuthentication`, and `mlRestAuthentication` (and each of those, if set, will override this property's value). No default value. |
 | mlCloudApiKey| New in 4.5.0 - the API key required by a MarkLogic Cloud instance. If set, then port 443 will be used for all connections to Marklogic. |
 | mlCloudBasePath | New in 4.5.0 - the common portion of all base paths for a MarkLogic Cloud instance. If set, this will result in default values being set for `mlManageBasePath`, `mlAdminBasePath`, and `mlAppServicesBasePath`. In addition, if `mlRestBasePath` and/or `mlTestRestBasePath` are set, this value will be prepended to those property values. No default value. |
 | mlHost | The MarkLogic host that requests should be sent to. Defaults to localhost. |
-| mlIgnoreProjectDir | New in 3.12.0 - starting in 3.12.0, to support using ml-gradle with Java 11 and the Gradle daemon, all file paths are constructed relative to the Gradle projectDir property. This avoids a problem where paths are constructed relative to the directory that the Gradle daemon runs in. However, if you want to use absolute paths for properties like mlModulePaths, mlConfigPaths, and mlSchemaPaths, you should set this property to true so that your paths are not made relative to the project directory. Defaults to false. |
 | mlPassword | The password for the user defined by mlUsername. Defaults to admin. Depending on the task, can be overridden by mlRestAdminPassword, mlManagePassword, mlAppServicesPassword, or mlAdminPassword. |
-| mlPropsAsTokens | New in 3.2.0 - set to true for all Gradle properties to be included as tokens with a default prefix and suffix of "%%". See [[Configuring resources]] for more information. Defaults to true, which means this behavior is enabled by default. Can be set to "false" to disable it. |
 | mlSslHostnameVerifier | New in 4.5.0 - if set, will also set the values of `mlManageSslHostnameVerifier`, `mlAdminSslHostnameVerifier`, `mlAppServicesHostnameVerifier`, and `mlRestSslHostnameVerifier`. Must be one of `any`, `common`, or `strict`. No default value. |
-| mlTokenPrefix | New in 3.2.0 - when mlPropsAsTokens is set to true, the default prefix is "%%". Set this property to override that prefix. No default value. |
-| mlTokenSuffix | New in 3.2.0 - when mlPropsAsTokens is set to true, the default suffix is "%%". Set this property to override that suffix. No default value. |
 | mlUsername | The default MarkLogic username for any call to MarkLogic. Defaults to admin. Depending on the task, can be overridden by mlRestAdminUsername, mlManageUsername, mlAppServicesUsername, or mlAdminUsername. |
-
-# CMA properties
-
-The [Configuration Management API](http://docs.marklogic.com/REST/configuration-management-api) (CMA) is used by ml-gradle to speed up the deployment of certain resources. See the [ml-app-deployer docs](https://github.com/marklogic-community/ml-app-deployer/wiki/Configuration-Management-API) for more information, including a list of properties for configuring CMA usage. 
 
 # Manage server connection properties
 
@@ -125,6 +128,9 @@ Note that when a REST API server is created, it defaults to `digest` for authent
 | mlRestUseDefaultKeystore | New in 3.17.0 - instead of using a trust-everything approach with mlSimpleSsl, set this to true to use the JVM's default keystore for determining whether to trust a server certificate or not. Defaults to false. |
 | mlSimpleSsl | When modules are loaded via the Client REST API, if the app server requires an SSL connection, then setting this property to "true" will force a simple SSL connection to be created (a simple SSL context and 'ANY' hostname verifier). Starting 3.16.0, you can also set this to any value besides "true" or "false" to specify a particular protocol; TLSv1.2 is the default with 3.16.0. No default value. |
 
+# CMA properties
+
+The [Configuration Management API](http://docs.marklogic.com/REST/configuration-management-api) (CMA) is used by ml-gradle to speed up the deployment of certain resources. See the [ml-app-deployer docs](https://github.com/marklogic-community/ml-app-deployer/wiki/Configuration-Management-API) for more information, including a list of properties for configuring CMA usage. 
 
 # Data properties
 
