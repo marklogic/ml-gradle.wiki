@@ -27,8 +27,16 @@ The following properties will affect the 4 connections that ml-gradle may make -
 | mlCloudApiKey| New in 4.5.0 - the API key required by a MarkLogic Cloud instance. If set, then port 443 will be used for all connections to Marklogic. |
 | mlCloudBasePath | New in 4.5.0 - the common portion of all base paths for a MarkLogic Cloud instance. If set, this will result in default values being set for `mlManageBasePath`, `mlAdminBasePath`, and `mlAppServicesBasePath`. In addition, if `mlRestBasePath` and/or `mlTestRestBasePath` are set, this value will be prepended to those property values. No default value. |
 | mlHost | The MarkLogic host that requests should be sent to. Defaults to localhost. |
+| mlKeyStorePath | New in 4.7.0 - file path of a Java key store to be used for two-way SSL. |
+| mlKeyStorePassword | New in 4.7.0 - optional password for the Java key store. |
+| mlKeyStoreType | New in 4.7.0 - the Java key store type; defaults to "JKS". |
+| mlKeyStoreAlgorithm | New in 4.7.0 - the Java key store algorithm; defaults to "SunX509". |
 | mlPassword | The password for the user defined by mlUsername. Defaults to admin. Depending on the task, can be overridden by mlRestAdminPassword, mlManagePassword, mlAppServicesPassword, or mlAdminPassword. |
 | mlSslHostnameVerifier | New in 4.5.0 - if set, will also set the values of `mlManageSslHostnameVerifier`, `mlAdminSslHostnameVerifier`, `mlAppServicesHostnameVerifier`, and `mlRestSslHostnameVerifier`. Must be one of `any`, `common`, or `strict`. No default value. |
+| mlTrustStorePath | New in 4.7.0 - file path of a Java trust store to be used for establishing trust with a MarkLogic app server. |
+| mlTrustStorePassword | New in 4.7.0 - optional password for the Java trust store. |
+| mlTrustStoreType | New in 4.7.0 - the Java trust store type; defaults to "JKS". |
+| mlTrustStoreAlgorithm | New in 4.7.0 - the Java trust store algorithm; defaults to "SunX509". |
 | mlUsername | The default MarkLogic username for any call to MarkLogic. Defaults to admin. Depending on the task, can be overridden by mlRestAdminUsername, mlManageUsername, mlAppServicesUsername, or mlAdminUsername. |
 
 # Manage server connection properties
