@@ -90,4 +90,18 @@ mlAppServicesTrustStoreAlgorithm=SunX509
 
 If your Manage and Admin app servers also require 2-way SSL, please see [[SSL with Manage and Admin servers]] for how to configure those connections.
 
+If your App-Services, REST API, Manage, and Admin app servers all require the same configuration, you can use the following properties to specify them once:
+
+```
+mlKeyStorePath=/path/to/keystore.jks
+mlKeyStorePassword=optional password
+mlKeyStoreType=JKS
+mlKeyStoreAlgorithm=SunX509
+
+mlTrustStorePath=/path/to/truststore.jks
+mlTrustStorePassword=optional password
+mlTrustStoreType=JKS
+mlTrustStoreAlgorithm=SunX509
+```
+
 For ml-gradle prior to 4.7.0, the [ssl-2way example project](https://github.com/marklogic/ml-gradle/tree/master/examples/ssl-2way-project) includes code in the project's `build.gradle` file to show how to construct an `SSLContext` based on a keystore containing a client certificate.
