@@ -165,7 +165,7 @@ Generally, a resource is created and added to an ml-gradle application in one of
 1. (Usually much easier) Find an example in the [example projects](https://github.com/marklogic-community/ml-gradle/tree/master/examples) and copy that to your own project. 
 1. Create the resource manually via the Admin UI, and then go to host:8002/manage/v2, navigate to the created resource, click on its properties, and copy them as JSON or XML to a new file in the appropriate directory. 
 
-ml-gradle uses a directory structure for storing resource files, so your first question will be - in which directory do I store a particular resource file? The example projects generally should answer that, and the breakout of the [Manage API docs](http://docs.marklogic.com/REST/management) also indicates what directory to use, as ml-gradle generally follows the same hierarchy established by those docs. 
+ml-gradle uses a directory structure for storing resource files, so your first question will be - in which directory do I store a particular resource file? The [[Project layout]] reference should answer that, along with the example projects. 
 
 As for what to put in a resource file, see the [[Resource reference]] and [[Configuring resources]] for more information, including how to define your own tokens for substituting values in a file.
 
