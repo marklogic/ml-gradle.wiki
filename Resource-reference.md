@@ -183,6 +183,13 @@ This resource type is supported on ML8 but not yet ML9.
 - [Example project](https://github.com/marklogic-community/ml-gradle/tree/master/examples/role-project)
 - See [the ml-app-deployer docs on roles](https://github.com/marklogic-community/ml-app-deployer/wiki/Roles)
 
+## Security - Secure Credentials
+
+- [API Docs](https://docs.marklogic.com/REST/POST/manage/v2/credentials/secure)
+- Path = ./security/secure-credentials
+- [Example file](https://github.com/marklogic/ml-app-deployer/pull/460/files#diff-0bb7995bc32ae5220ff30fd7d6be9917404378bf3887edf2908eb59e7a9d49ee)
+- Added in 4.4.0.
+
 ## Security - Users
 
 - [API Docs](http://docs.marklogic.com/REST/management/security)
