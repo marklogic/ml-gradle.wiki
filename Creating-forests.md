@@ -13,7 +13,9 @@ The payload-driven way means any forest configuration is possible, but it's also
 
 ## Payload-driven
 
-This approach is simple and is shown in this [sample project](https://github.com/marklogic-community/ml-gradle/tree/master/examples/custom-forests-and-replicas-project). For each database that you want to create forests for by defining all of the forest payloads, you create an ml-config/forests/(name of database)/(any-filename-you-want).json file. As shown in the sample project, you can put many forest payloads into one file. 
+This approach is simple and is shown in this [sample project](https://github.com/marklogic-community/ml-gradle/tree/master/examples/custom-forests-and-replicas-project). For each database that you want to create forests for by defining all of the forest payloads, you create an `src/main/ml-config/forests/(name of database)/(any-filename-you-want).json` file. As shown in the sample project, you can put many forest payloads into one file. 
+
+For example, if you wish to create custom forests for a database named `my-database`, you would add a JSON file to `src/main/ml-config/forests/my-database` containing the forests you desire. The example project linked to above demonstrates how this is done. 
 
 ## Properties-driven
 
