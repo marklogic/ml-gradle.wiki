@@ -148,7 +148,7 @@ Each directory under host-certificates must match the name of an already-deploye
 - [API Docs](https://docs.marklogic.com/REST/PUT/manage/v2/credentials/properties)
 - Path = ./security/credentials
 - [Example JSON file](https://github.com/marklogic/ml-app-deployer/pull/506/files#diff-54a227f2fe3f8f4b049cdf8e02c3f6dcf48e766f7fcf6676631fc72c96ab7a4a)
-- [Example JSON file](https://github.com/marklogic/ml-app-deployer/pull/506/files#diff-510f1637aa8cfba0669770d025731dc2d5263a335966ee88fb98ee18a8403e43)
+- [Example XML file](https://github.com/marklogic/ml-app-deployer/pull/506/files#diff-510f1637aa8cfba0669770d025731dc2d5263a335966ee88fb98ee18a8403e43)
 - Added in 4.8.0.
 
 ## Security - External Security
