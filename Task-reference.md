@@ -180,13 +180,17 @@ Added in 3.13.0 - see [[Installing plugins]] for more information.
 
 ## qconsole
 
-These work on MarkLogic 8, but a bug is still open to fix them on MarkLogic 9.
-
 - mlExportWorkspaces  
-  Usage: `gradle mlExportWorkspaces -Puser=userName -PworkspaceNames="workspace1,workspace2"`  
-  Note: Beware special characters in workspace names, like "/"  
-  Workspaces will be exported to: `~/.qconsole/workspaces/userName/`
+
+Usage: `./gradlew mlExportWorkspaces -Puser=userName -PworkspaceNames="workspace1,workspace2"`  
+
+Exports workspaces to `~/.qconsole/workspaces/userName`. 
+
 - mlImportWorkspaces
+
+Usage: `./gradlew mlImportWorkspaces -Puser=userName -PworkspaceNames="workspace1,workspace2"
+
+Imports workspaces from `~/.qconsole/workspaces/userName`.
 
 ## REST APIs
 
