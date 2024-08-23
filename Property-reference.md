@@ -31,13 +31,13 @@ The following properties will affect the 4 connections that ml-gradle may make -
 | mlKeyStorePassword | New in 4.7.0 - optional password for the Java key store. |
 | mlKeyStoreType | New in 4.7.0 - the Java key store type; defaults to "JKS". |
 | mlKeyStoreAlgorithm | New in 4.7.0 - the Java key store algorithm; defaults to "SunX509". |
-| mlPassword | The password for the user defined by mlUsername. Defaults to admin. Depending on the task, can be overridden by mlRestAdminPassword, mlManagePassword, mlAppServicesPassword, or mlAdminPassword. |
+| mlPassword | The password for the user defined by mlUsername. Defaults to admin. Depending on the task, can be overridden by mlRestAdminPassword, mlManagePassword, mlAppServicesPassword, or mlSecurityPassword. |
 | mlSslHostnameVerifier | New in 4.5.0 - if set, will also set the values of `mlManageSslHostnameVerifier`, `mlAdminSslHostnameVerifier`, `mlAppServicesHostnameVerifier`, and `mlRestSslHostnameVerifier`. Must be one of `any`, `common`, or `strict`. No default value. |
 | mlTrustStorePath | New in 4.7.0 - file path of a Java trust store to be used for establishing trust with a MarkLogic app server. |
 | mlTrustStorePassword | New in 4.7.0 - optional password for the Java trust store. |
 | mlTrustStoreType | New in 4.7.0 - the Java trust store type; defaults to "JKS". |
 | mlTrustStoreAlgorithm | New in 4.7.0 - the Java trust store algorithm; defaults to "SunX509". |
-| mlUsername | The default MarkLogic username for any call to MarkLogic. Defaults to admin. Depending on the task, can be overridden by mlRestAdminUsername, mlManageUsername, mlAppServicesUsername, or mlAdminUsername. |
+| mlUsername | The default MarkLogic username for any call to MarkLogic. Defaults to admin. Depending on the task, can be overridden by mlRestAdminUsername, mlManageUsername, mlAppServicesUsername, or mlSecurityUsername. |
 
 # Manage server connection properties
 
@@ -71,7 +71,7 @@ See [[Configuring security]] for more information on how mlManageUsername and ml
 | mlManageTrustStoreType | New in 4.7.0 - the Java trust store type; defaults to "JKS". |
 | mlManageTrustStoreAlgorithm | New in 4.7.0 - the Java trust store algorithm; defaults to "SunX509". |
 | mlManageUseDefaultKeystore | New in 3.17.0 - instead of using a trust-everything approach with mlManageSimpleSsl, set this to true to use the JVM's default keystore for determining whether to trust a server certificate or not. Defaults to false. |
-| mlManageUsername | MarkLogic user for operations that require the MarkLogic "manage-admin" role. Used for all Management API operations except those that require the security role; mlAdminUsername is used for those (see that property for more information). Defaults to the value of mlUsername if not specified. |
+| mlManageUsername | MarkLogic user for operations that require the MarkLogic "manage-admin" role. Used for all Management API operations except those that require the security role; mlSecurityUsername is used for those (see that property for more information). Defaults to the value of mlUsername if not specified. |
 | mlSecurityPassword | New in 3.4.0, replacing the user of mlAdminPassword for the same purpose - password for the user identified by mlSecurityUsername. Defaults to the value of mlManagePassword if not specified. |
 | mlSecurityUsername | New in 3.4.0, replacing the use of mlAdminUsername for the same purpose - MarkLogic user that has both the "manage-admin" and "security" roles. Defaults to the value of mlManageUsername if not specified. |
 
