@@ -68,25 +68,36 @@ See [[Dynamically creating tasks]] for tips on reducing duplication across many 
 
 ## MLCP and logging
 
-MLCP uses Log4j for logging. When you depend on MLCP via a dependency, you don't get a default log4j.properties file. And thus, you won't get any logging from MLCP. 
+When you depend on MLCP via a dependency, you don't get a default logging configuration file like you do in the MLCP zip file. And thus, you won't get any logging from MLCP. 
 
-This is easy to fix though - one way is to make an e.g. ./lib/log4j.properties file (the name of the directory can be anything), and then add "lib" as an mlcp dependency:
+You can fix this by adding the following to your `build.gradle` file:
 
-    dependencies {
-      mlcp "com.marklogic:mlcp:10.0.6.2"
-      mlcp files("lib")
-    }
+```
+dependencies {
+    mlcp 'com.marklogic:mlcp:11.3.0'
+    mlcp 'ch.qos.logback:logback-classic:1.3.14'
+    mlcp files('lib')
+}
+```
 
-And here's a very simple log4j.properties file that you can use as a starting point:
+You can then add a `logback.xml` file to the `./lib` directory to configure MLCP logging - for example:
 
-    # Root logger option
-    log4j.rootLogger=INFO, stdout
-
-    # Direct log messages to stdout
-    log4j.appender.stdout=org.apache.log4j.ConsoleAppender
-    log4j.appender.stdout.Target=System.out
-    log4j.appender.stdout.layout=org.apache.log4j.PatternLayout
-    log4j.appender.stdout.layout.ConversionPattern=%d{yyyy-MM-dd HH:mm:ss} %-5p %c{1}:%L - %m%n
+```
+<configuration>
+  <statusListener class="ch.qos.logback.core.status.NopStatusListener"/>
+  <appender name="STDOUT" class="ch.qos.logback.core.ConsoleAppender">
+    <encoder>
+      <pattern>%d{HH:mm:ss.SSS} [%thread] %-5level %logger{36} - %msg%n</pattern>
+    </encoder>
+  </appender>
+  <root level="WARN">
+    <appender-ref ref="STDOUT"/>
+  </root>
+  <logger name="com.marklogic" level="INFO" additivity="false">
+    <appender-ref ref="STDOUT"/>
+  </logger>
+</configuration>
+```
 
 ## Suppressing logging of all MLCP arguments
 
