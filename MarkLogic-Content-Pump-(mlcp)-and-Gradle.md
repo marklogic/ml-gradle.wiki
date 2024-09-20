@@ -19,12 +19,15 @@ If you are using ml-gradle 4.2.x or older, it is recommended to use at least Gra
 Below is an example of using `MlcpTask` and pulling in the mlcp dependencies - see [the mlcp-project build file](https://github.com/marklogic-community/ml-gradle/blob/master/examples/mlcp-project/build.gradle) for a more complete example, which shows both import and export tasks:
     
     plugins {
-      id "com.marklogic.ml-gradle" version "4.3.1"
+      id "com.marklogic.ml-gradle" version "5.0.0"
     }
 
     repositories {
       mavenCentral()
-      maven { url "https://developer.marklogic.com/maven2/" }
+
+      // This MarkLogic-specific repository is only needed for older versions of MLCP. If you receive an error that Gradle 
+      // cannot download version "1.5.2-marklogic" of the "commons-csv" dependency, then add this. Otherwise, it can be omitted. 
+      // maven { url "https://developer.marklogic.com/maven2/" }
     }
     
     configurations {
@@ -37,7 +40,7 @@ Below is an example of using `MlcpTask` and pulling in the mlcp dependencies - s
     }
 
     dependencies {
-      mlcp "com.marklogic:mlcp:11.1.0"
+      mlcp "com.marklogic:mlcp:11.3.0"
     }
 
     task sample(type: com.marklogic.gradle.task.MlcpTask) {
