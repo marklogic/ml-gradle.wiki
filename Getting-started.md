@@ -97,9 +97,9 @@ Typically though, info-level logging is sufficient for debugging errors that pop
 
 Having deployed a default application, we can easily undeploy it, and we'll do so with info-level logging:
 
-    gradle -i mlUndeploy
+    gradle -i mlUndeploy -Pconfirm=true
 
-This does what you'd expect - the app server, database, and forests are all removed in the correct order. Undeploying can take a little time, as each time an app server is removed, ml-gradle has to wait for MarkLogic to restart.
+This does what you'd expect - the app server, database, and forests are all removed in the correct order. Undeploying can take a little time, as each time an app server is removed, ml-gradle has to wait for MarkLogic to restart. Note as well the inclusion of `-Pconfirm=true` - "destructive" tasks such as undeploying an application or clearing a database require the existence of a Gradle property named `confirm` with a value of `true` to help ensure they are not accidentally run. 
 
 ## Using the new project wizard
 
