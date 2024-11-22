@@ -42,7 +42,7 @@ Next, use your favorite text editor to create a file named build.gradle with the
 
 Because ml-gradle applies a number of defaults for configuration items like host, port, and the admin username and password, we already have a working build file that can create a new REST API-based application. To see that in action, run the following command (this assumes your MarkLogic admin password is "admin" and that port 8003 is open - if neither is true, it will fail, and you can [[see how to change those below|Getting-started#configuring-our-application]]):
 
-    gradle mlDeploy
+    gradle mlDeploy -PmlPassword=admin
 
 You should see some logging like this:
 
@@ -74,7 +74,7 @@ If you don't want ml-gradle to create a REST API server by default (which also i
 
 One issue with what we did above though is that we have little insight into how ml-gradle talks to the Management API. To solve that, we can turn on [info-level logging](https://docs.gradle.org/3.4.1/userguide/logging.html) when we run a Gradle task:
 
-    gradle -i mlDeploy
+    gradle -i mlDeploy -PmlPassword=admin
 
 You can run that again, though mlDeploy won't create anything new because the app server, databases, and forests already exist. But you'll see a lot of logging like this:
 
@@ -89,7 +89,7 @@ Via this logging, you can see that mlDeploy runs a series of commands, each of w
 
 Gradle also supports debug-level logging, which is very verbose, as you'd expect:
 
-    gradle -d mlDeploy
+    gradle -d mlDeploy -PmlPassword=admin
 
 Typically though, info-level logging is sufficient for debugging errors that pop up, such as errors in a payload file. ml-gradle will show exactly what REST call it made when the error occurred, which is a very useful starting point for debugging.
 
@@ -97,7 +97,7 @@ Typically though, info-level logging is sufficient for debugging errors that pop
 
 Having deployed a default application, we can easily undeploy it, and we'll do so with info-level logging:
 
-    gradle -i mlUndeploy -Pconfirm=true
+    gradle -i mlUndeploy -Pconfirm=true -PmlPassword=admin
 
 This does what you'd expect - the app server, database, and forests are all removed in the correct order. Undeploying can take a little time, as each time an app server is removed, ml-gradle has to wait for MarkLogic to restart. Note as well the inclusion of `-Pconfirm=true` - "destructive" tasks such as undeploying an application or clearing a database require the existence of a Gradle property named `confirm` with a value of `true` to help ensure they are not accidentally run. 
 
