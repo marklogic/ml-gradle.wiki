@@ -13,29 +13,26 @@ Beginning with the ml-gradle 4.3.0 release, the plugin supports Gradle versions 
 
 Next, if you've never used Gradle, consider at least skimming through some of the following Gradle docs to get a little familiar with it:
 
-- [Gradle overview](https://docs.gradle.org/3.4.1/userguide/overview.html)
-- [Using Gradle from the command line](https://docs.gradle.org/3.4.1/userguide/tutorial_gradle_command_line.html)
-- [Gradle build script basics](https://docs.gradle.org/3.4.1/userguide/tutorial_using_tasks.html)
-- [The Gradle build environment and how properties are used](https://docs.gradle.org/3.4.1/userguide/build_environment.html)
-- [How to write custom Gradle tasks](https://guides.gradle.org/writing-gradle-tasks/)
+- [Gradle overview](https://docs.gradle.org/current/userguide/getting_started_eng.html)
+- [Using Gradle from the command line](https://docs.gradle.org/current/userguide/command_line_interface_basics.html)
+- [Gradle build script basics](https://docs.gradle.org/current/userguide/build_file_basics.html)
+- [How to write custom Gradle tasks](https://docs.gradle.org/current/userguide/custom_tasks.html)
 
 Finally, you'll need MarkLogic installed somewhere. You should have at least MarkLogic 8.0-4 installed, as the Manage API that ml-gradle depends on reached a fairly stable state in that version. Ideally, you can install the latest version of 9.x or 8.x. MarkLogic doesn't have to be on the same computer that you installed Gradle on, but that's of course easier for getting started. Below, you'll see how to point at a different host. Unless otherwise stated, this tutorial assumes you have installed MarkLogic on localhost.
 
 ## Starting a new Gradle project with ml-gradle
-
-To start a new project, Gradle provides an [init plugin](https://docs.gradle.org/3.4.1/userguide/build_init_plugin.html) that can stub out a variety of projects. But for this tutorial, we're going to start from scratch. 
 
 First, let's make a new directory for our MarkLogic-based application (equivalent to a "project") which we'll name "petstore" and cd into it:
 
     mkdir petstore
     cd petstore
 
-Next, use your favorite text editor to create a file named build.gradle with the following Groovy ([why Groovy?](https://docs.gradle.org/3.4.1/userguide/overview.html#sec:why_groovy)) code in it (spaces/tabs/newlines do not matter, you can format this however you wish, but what's below is customary for Groovy code):
+Next, use your favorite text editor to create a file named build.gradle with the following Groovy code in it (spaces/tabs/newlines do not matter, you can format this however you wish, but what's below is customary for Groovy code):
 
 **build.gradle**
 
     plugins { 
-      id "com.marklogic.ml-gradle" version "4.5.0"
+      id "com.marklogic.ml-gradle" version "5.0.0"
     }
 
 ### Running a default deploy
