@@ -10,7 +10,7 @@ buildscript {
         mavenCentral() 
     }
     dependencies { 
-        classpath "com.marklogic:marklogic-client-api:6.1.0" 
+        classpath "com.marklogic:marklogic-client-api:7.0.0" 
     }
 }
 
