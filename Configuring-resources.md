@@ -4,6 +4,8 @@ Each of the directories in a configuration directory maps to a configurable item
 
 If you prefer to see a real example, you can ask MarkLogic to return the format to you by accessing the Management API directly from your browser. Simply navigate to [http://localhost:8002/manage/v2](http://localhost:8002/manage/v2) and start browsing down to the item in question. Then click on the link that says related-view : properties. Next click on the alternative formats : json link to view the json format.
 
+Please see the [Resource Reference](https://github.com/marklogic/ml-gradle/wiki/Resource-reference) for a complete list of resources supported by ml-gradle. 
+
 ## Figuring out the right content for a resource file
 
 If you're ever unsure of what to put into a resource file, you can use a combination of the Admin UI and the aforementioned Manage API to find out what JSON or XML to add to the file:
