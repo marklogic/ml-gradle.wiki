@@ -9,7 +9,7 @@
 
 To get started using ml-gradle, you should first [install Gradle](https://gradle.org/install), as ml-gradle is a Gradle plugin. 
 
-Beginning with the ml-gradle 4.3.0 release, the plugin supports Gradle versions 6.4 up to the latest 7.x release. MarkLogic recommends using the latest Gradle 7.x version. For earlier ml-gradle versions, use Gradle versions 6.0 up to the latest 6.x release.
+Beginning with the ml-gradle 4.3.0 release, the plugin supports Gradle versions 6.4 up to the latest 8.x release. MarkLogic recommends using the latest Gradle 8.x version, though Gradle 7.x should work as well. For earlier ml-gradle versions, use Gradle versions 6.0 up to the latest 6.x release.
 
 Next, if you've never used Gradle, consider at least skimming through some of the following Gradle docs to get a little familiar with it:
 
@@ -18,7 +18,7 @@ Next, if you've never used Gradle, consider at least skimming through some of th
 - [Gradle build script basics](https://docs.gradle.org/current/userguide/build_file_basics.html)
 - [How to write custom Gradle tasks](https://docs.gradle.org/current/userguide/custom_tasks.html)
 
-Finally, you'll need MarkLogic installed somewhere. You should have at least MarkLogic 8.0-4 installed, as the Manage API that ml-gradle depends on reached a fairly stable state in that version. Ideally, you can install the latest version of 9.x or 8.x. MarkLogic doesn't have to be on the same computer that you installed Gradle on, but that's of course easier for getting started. Below, you'll see how to point at a different host. Unless otherwise stated, this tutorial assumes you have installed MarkLogic on localhost.
+Finally, you'll need MarkLogic installed somewhere. You should have at least MarkLogic 8.0-4 installed, as the Manage API that ml-gradle depends on reached a fairly stable state in that version. Ideally, you can install the latest version of the server - currently 11.3.x. MarkLogic doesn't have to be on the same computer that you installed Gradle on, but that's of course easier for getting started. Below, you'll see how to point at a different host. Unless otherwise stated, this tutorial assumes you have installed MarkLogic on localhost.
 
 ## Starting a new Gradle project with ml-gradle
 
