@@ -58,6 +58,7 @@ See [[Configuring security]] for more information on how mlManageUsername and ml
 | mlManageKeyStorePassword | New in 4.7.0 - optional password for the Java key store. |
 | mlManageKeyStoreType | New in 4.7.0 - the Java key store type; defaults to "JKS". |
 | mlManageKeyStoreAlgorithm | New in 4.7.0 - the Java key store algorithm; defaults to "SunX509". |
+| mlManageOauthToken | New in 6.0.0 - the OAuth token to include for authentication. |
 | mlManagePassword | Password for the user specified by mlManageUsername. Defaults to the value of mlUsername if not specified. |
 | mlManagePort | Specifies the port for the Manage server in MarkLogic. Defaults to 8002. |
 | mlManageSamlToken | New in 4.5.0 - specify a [SAML token](https://docs.marklogic.com/guide/java/intro#id_64103) when mlManageAuthentication is set to `saml`. |
@@ -91,6 +92,7 @@ These properties are used for connecting to the Admin server that by default is 
 | mlAdminKeyStorePassword | New in 4.7.0 - optional password for the Java key store. |
 | mlAdminKeyStoreType | New in 4.7.0 - the Java key store type; defaults to "JKS". |
 | mlAdminKeyStoreAlgorithm | New in 4.7.0 - the Java key store algorithm; defaults to "SunX509". |
+| mlAdminOauthToken | New in 6.0.0 - the OAuth token to include for authentication. |
 | mlAdminPassword | Deprecated in 3.4.0, and removed in 4.0.0 - Password for the user specified by mlAdminUsername. Defaults to the value of mlPassword. In 3.4.0 and later, mlManagePassword is used, since the user identified by mlManageUsername should suffice for invoking every Manage endpoint on 8001. |
 | mlAdminPort | Specifies the port for the Admin server in MarkLogic. Defaults to 8001. |
 | mlAdminSamlToken | New in 4.5.0 - specify a [SAML token](https://docs.marklogic.com/guide/java/intro#id_64103) when mlAdminAuthentication is set to `saml`. |
@@ -122,6 +124,7 @@ These properties are used for connecting to the App-Services server that by defa
 | mlAppServicesKeyStorePassword | New in 4.7.0 - optional password for the Java key store. |
 | mlAppServicesKeyStoreType | New in 4.7.0 - the Java key store type; defaults to "JKS". |
 | mlAppServicesKeyStoreAlgorithm | New in 4.7.0 - the Java key store algorithm; defaults to "SunX509". |
+| mlAppServicesOauthToken | New in 6.0.0 - the OAuth token to include for authentication. |
 | mlAppServicesPassword | Password for the user specified by mlAppServicesUsername. Defaults to the value of mlPassword. |
 | mlAppServicesPort | Specifies the port for the App-Services server in MarkLogic. Used for loading modules (normally via the ML /v1/documents endpoint, but via XCC in older versions of ml-gradle). Defaults to 8000. |
 | mlAppServicesSamlToken | New in 4.5.0 - specify a [SAML token](https://docs.marklogic.com/guide/java/intro#id_64103) when mlAppServicesAuthentication is set to `saml`. |
@@ -156,6 +159,7 @@ Note that when a REST API server is created, it defaults to `digest` for authent
 | mlRestKeyStorePassword | New in 4.7.0 - optional password for the Java key store. |
 | mlRestKeyStoreType | New in 4.7.0 - the Java key store type; defaults to "JKS". |
 | mlRestKeyStoreAlgorithm | New in 4.7.0 - the Java key store algorithm; defaults to "SunX509". |
+| mlRestOauthToken | New in 6.0.0 - the OAuth token to include for authentication. |
 | mlRestPort | If a REST API server is created by default (will be unless mlNoRestServer is set to true), this port number is used for it. No default value. Starting in 4.5.0, if mlCloudApiKey is set, this property will only be used for creating a REST API server, and 443 will be used for connecting to that REST API server. |
 | mlRestSamlToken | New in 4.5.0 - specify a [SAML token](https://docs.marklogic.com/guide/java/intro#id_64103) when mlRestAuthentication is set to `saml`. |
 | mlRestSslHostnameVerifier | New in 4.5.0 - specify an SSL hostname verification strategy; must be one of `any`, `common`, or `strict`. No default value. |
