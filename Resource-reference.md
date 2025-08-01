@@ -136,7 +136,7 @@ Schemas are not a Manage API resource, but rather documents loaded via a MarkLog
 - Path = ./security/certificate-templates
 - [Example file](https://github.com/marklogic-community/ml-gradle/tree/master/examples/ssl-project/src/main/ml-config/security/certificate-templates)
 
-## Security - Certificate Templates / Host Certificates (new in 3.8.0)
+## Security - Host Certificates
 
 - [API Docs](http://docs.marklogic.com/REST/POST/manage/v2/certificate-templates/[id-or-name])
 - Path = ./security/certificate-templates/host-certificates/(name of certificate template)
