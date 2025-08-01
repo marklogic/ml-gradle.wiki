@@ -33,27 +33,9 @@ The [Database and forest section](https://github.com/marklogic-community/ml-grad
 1. To set default data/fast/large directories for all replica forests, regardless of the database, use `mlReplicaForestDataDirectory`, `mlReplicaForestFastDataDirectory`, and `mlReplicaForestLargeDataDirectory`. 
 1. To set data/fast/large directories for replicas for specific databases (thus overriding the above properties), use `mlDatabaseReplicaDataDirectories`, `mlDatabaseReplicaFastDataDirectories`, and `mlDatabaseReplicaLargeDataDirectories`. 
 
-## Replica forest creation
+## Accounting for host zones
 
-In addition to the properties above that control replica forest creation, the underlying ml-app-deployer library also has a `ReplicaBuilderStrategy` interface class that defines how replicas are constructed. In the 3.12.0 release of ml-gradle and ml-app-deployer, the default strategy now [properly distributes replicas across hosts](https://github.com/marklogic-community/ml-app-deployer/issues/330). 
-
-If you run into any issues with how this works and would like to define your own implementation of `ReplicaBuilderStrategy`, you can do so by setting a different implementation on the `AppConfig` object:
-
-```
-ext {
-  def myStrategy = new org.example.MyStrategy() // must be on buildscript classpath
-  mlAppConfig.setReplicaBuilderStrategy(myStrategy)
-}
-```
-
-An existing alternative is the implementation used prior to the 3.12.0 release:
-
-```
-ext {
-  def myStrategy = new com.marklogic.appdeployer.command.forests.GroupedReplicaBuilderStrategy()
-  mlAppConfig.setReplicaBuilderStrategy(myStrategy)
-}
-```
+As of the 6.0.0 release, ml-gradle will take into account the zone associated with each host. Zone is an optional property for a MarkLogic host that can be set via the MarkLogic Admin UI. ml-gradle will only take the zone into account if each host is assigned to a zone. In this scenario, ml-gradle will assign each replica to a host in a zone different from the zone of the primary forest's host. 
 
 ## Previewing forest creation
 
