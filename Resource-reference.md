@@ -143,11 +143,11 @@ Schemas are not a Manage API resource, but rather documents loaded via a MarkLog
 
 Each directory under host-certificates must match the name of an already-deployed certificate template. The directory must then have two files in it - a public certificate file ending in ".crt", and a private key file ending in ".key". For an example, [see this example in ml-app-deployer](https://github.com/marklogic-community/ml-app-deployer/tree/master/src/test/resources/sample-app/host-certificates/security/certificate-templates). 
 
-New in 5.1.0 - the MarkLogic 12.0 server release supports providing a passphrase for an encrypted private key. ml-gradle supports configuring a passphrase for an encrypted private key via the `mlHostCertificatePassphrases` property. This property accepts a comma-delimited sequence of private key file base name followed by a passphrase. For example, if you have two separate private key files named `host1.key` and `host2.key` with passphrases of `pass1` and `pass2`, you could configure the property like so:
+New in 6.0.0 - the MarkLogic 12.0 server release supports providing a passphrase for an encrypted private key. ml-gradle supports configuring a passphrase for an encrypted private key via the `mlHostCertificatePassphrases` property. This property accepts a comma-delimited sequence of private key file base name followed by a passphrase. For example, if you have two separate private key files named `host1.key` and `host2.key` with passphrases of `pass1` and `pass2`, you could configure the property like so:
 
     mlHostCertificatePassphrases=host1,pass1,host2,pass2
 
-In case a passphrase has a comma in it, you can configure the `mlHostCertificatePassphrasesDelimiter` property (also introduced in the ml-gradle 5.1.0 release) to be a different value that is not present in any passphrases. 
+In case a passphrase has a comma in it, you can configure the `mlHostCertificatePassphrasesDelimiter` property (also introduced in the ml-gradle 6.0.0 release) to be a different value that is not present in any passphrases. 
 
 ## Security - Credentials
 
