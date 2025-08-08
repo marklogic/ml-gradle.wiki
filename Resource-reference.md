@@ -159,8 +159,6 @@ In case a passphrase has a comma in it, you can configure the `mlHostCertificate
 
 ## Security - External Security
 
-This resource type is supported on ML8 but not yet ML9. 
-
 - [API Docs](http://docs.marklogic.com/REST/management/security)
 - Path = ./security/external-security
 - [Example file](https://github.com/marklogic-community/ml-gradle/tree/master/examples/sample-project/src/main/ml-config/security/external-security)
