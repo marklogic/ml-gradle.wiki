@@ -46,8 +46,13 @@ The `mlRestPort` property provides a convenience for easily creating a new REST 
 
 When deploying an application to Progress Data Cloud, `mlRestPort` can still be used for creating a new REST API server, but it cannot be used for loading REST extensions. A base path must be used instead, as the port is not directly accessible. To support this, a user defines the `mlRestBasePath` property based on the mapping that they have configured in Progress Data Cloud - for example:
 
-    mlRestBasePath=/marklogic/test/my-server
+    mlCloudBasePath=/marklogic/test
+    mlRestBasePath=/my-server
 
 This will result in REST extensions being loaded via the above path - for example, a REST transform will be loaded via `/marklogic/test/my-server/v1/config/transforms`. 
 
 For any documents that are not REST extensions - such as data, schemas, and modules that are not REST extensions - ml-gradle will continue to default to using the App-Services app server. As noted above, the path for this is either defined via `mlCloudBasePath` plus "/app-services", or via `mlAppServicesBasePath`. 
+
+If you do not specify `mlCloudBasePath`, then `mlRestBasePath` should include the full path - e.g. 
+
+    mlRestBasePath=/marklogic/test/my-server
