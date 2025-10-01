@@ -41,7 +41,7 @@ Next, use your favorite text editor to create a file named build.gradle with the
 **build.gradle**
 
     plugins { 
-      id "com.marklogic.ml-gradle" version "5.0.0"
+      id "com.marklogic.ml-gradle" version "6.0.1"
     }
 
 ### Running a default deploy
