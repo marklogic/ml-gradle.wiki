@@ -11,10 +11,10 @@ To get started using ml-gradle, you should first [install Gradle](https://gradle
 
 | ml-gradle Version | Minimum Java version | Recommended Gradle Version | Minimum Gradle Version |
 | --- | --- | --- | --- |
-| 6.0.0 or higher | Java 17 | Latest 8.x release | 8.5.0 |
-| 5.0.0 | Java 8 | Latest 8.x release | 8.5.0 |
-| 4.6.0 to 4.8.0 | Java 8 | Latest 8.x release | 7.6.0 |
-| Before 4.6.0 | Java 8 | Latest 7.x release | 6.0.0 | 
+| 6.0.0 or higher | Java 17 | Latest 8.x release | 8.4 |
+| 5.0.0 | Java 8 | Latest 8.x release | 8.4 |
+| 4.6.0 to 4.8.0 | Java 8 | Latest 8.x release | 7.6 |
+| Before 4.6.0 | Java 8 | Latest 7.x release | 6.0 | 
 
 As of ml-gradle 6.0.0, Java 17 is required, with 21 also supported. Earlier versions of ml-gradle will run on Java 8, 11, 17, and 21. 
 
