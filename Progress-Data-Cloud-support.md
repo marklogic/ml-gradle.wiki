@@ -44,7 +44,7 @@ A tip while doing this - if your computer has multiple JVMs installed, it is eas
 
 The `mlRestPort` property provides a convenience for easily creating a new REST API server in MarkLogic, which includes a content database and a modules database. ml-gradle has always used this property for two purposes - defining the port for this new app server, and also when loading REST extensions, which MarkLogic requires be loaded via the app server from which they will be used. 
 
-When deploying an application to Progress Data Cloud, `mlRestPort` can still be used for creating a new REST API server, but it cannot be used for loading REST extensions. A base path must be used instead, as the port is not directly accessible. To support this, a user defines the `mlRestBasePath` property based on the mapping that they have configured in Progress Data Cloud - for example:
+When deploying an application to Progress Data Cloud, `mlRestPort` can still be used for creating a new REST API server, but it cannot be used for loading REST extensions. A base path must be used instead, as the port is not directly accessible. To support this, a user defines the `mlRestBasePath` property based on the integration endpoint that they have configured in Progress Data Cloud (integration endpoints can be configured via the MarkLogic service page in the PDC GUI) - for example:
 
     mlCloudBasePath=/marklogic/test
     mlRestBasePath=/my-server
