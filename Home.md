@@ -9,9 +9,7 @@ To learn more about ml-gradle, choose from one of the links below, or browse the
 - [[Resource reference]] - list of all resources supported by ml-gradle
 - [[Task reference]] - list of all tasks supported by ml-gradle
 
-Looking to migrate a Roxy project to ml-gradle? Please see [the migration guide](https://github.com/marklogic-community/ml-gradle/wiki/Migrating-a-Roxy-project-to-ml-gradle). 
-
-Need to use ml-gradle, but you're in an environment where you can't use Gradle to download ml-gradle and its dependencies? See [[Offline support]]. 
+If you are deploying an ml-gradle application to [Progress Data Cloud](https://docs.progress.com/bundle/progress-data-cloud-use/page/topics/introduction.html), please see the [Progress Data Cloud Support page](https://github.com/marklogic/ml-gradle/wiki/Progress-Data-Cloud-support) for assistance on configuring your project. 
 
 ## ml-gradle Configuration
 
