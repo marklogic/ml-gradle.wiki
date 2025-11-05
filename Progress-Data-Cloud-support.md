@@ -8,6 +8,7 @@ To demonstrate this support, let's first start with the simplest set of configur
     mlAuthentication=cloud
     mlCloudApiKey=changeme
     mlCloudBasePath=/ml/ml12/default
+    mlForestDataDirectory=/usr/data/
 
 An explanation of each property follows:
 
@@ -15,6 +16,7 @@ An explanation of each property follows:
 - `mlAuthentication` tells ml-gradle to use the given authentication strategy for every connection it makes. This is useful for PDC because it's not possible to use any other strategy besides "cloud".
 - `mlCloudApiKey` defines the PDC API key for authenticating with PDC. This API key is unique to a user and is used in place of credentials such as a username and password. See the [PDC documentation on API keys](https://docs.progress.com/bundle/progress-data-cloud-use/page/topics/account-settings/manage-api-key.html) for information on generating a key.
 - `mlCloudBasePath` defines the common path for the base path that maps to each MarkLogic app server. 
+- `mlForestDataDirectory=/usr/data/` is required per the [PDC documentation on ml-gradle usage](https://docs.progress.com/bundle/progress-data-cloud-use/page/topics/access-your-services/marklogic/ml-gradle-integration.html).
 
 ### Configuring base paths
 
