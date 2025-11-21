@@ -18,6 +18,22 @@ An explanation of each property follows:
 - `mlCloudBasePath` defines the common path for the base path that maps to each MarkLogic app server. 
 - `mlForestDataDirectory=/usr/data/` is required per the [PDC documentation on ml-gradle usage](https://docs.progress.com/bundle/progress-data-cloud-use/page/topics/access-your-services/marklogic/ml-gradle-integration.html).
 
+### Creating a REST API app server 
+
+If you wish to create one or more REST API app servers as part of the application you deploy to MarkLogic in PDC, you will need to configure two properties for each server so that you can authenticate with each server. 
+
+To do so, add a file per server to `src/main/ml-config/servers` - the name of the file does not matter. For sake of example, we'll use "my-server.json". In that file, add the following:
+
+```
+{
+  "server-name": "name of your REST API app server",
+  "authentication": "saml",
+  "external-security": [ "ML_CLOUD_TOKEN" ]
+}
+```
+
+After running `mlDeploy`, your REST API app server(s) will now support SAML-based authentication as required by PDC. 
+
 ### Configuring base paths
 
 In PDC, all connections are made via HTTPS over port 443. Because a client cannot connect directly to a MarkLogic app server via its port, PDC defines a set of "integration endpoints" that map to each MarkLogic app server. Users will also be able to define their own integration endpoints that map to ports of app servers that they create. In ml-gradle, a base path is configured that references an integration endpoint in order to connect to an app server (the term "base path" is used because this functionality is not specific to PDC). 
