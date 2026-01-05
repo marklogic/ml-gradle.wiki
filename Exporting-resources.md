@@ -1,4 +1,4 @@
-As of version 2.7.0, the mlExportResources task can be used to export one or more resources via the Manage API. This task is largely based on the [APIs in ml-app-deployer](https://github.com/marklogic-community/ml-app-deployer/tree/dev/src/main/java/com/marklogic/appdeployer/export). 
+As of version 2.7.0, the mlExportResources task can be used to export one or more resources via the Manage API. 
 
 ## Supported resources
 
