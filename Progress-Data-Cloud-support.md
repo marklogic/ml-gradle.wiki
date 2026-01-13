@@ -18,6 +18,10 @@ An explanation of each property follows:
 - `mlCloudBasePath` defines the common path for the base path that maps to each MarkLogic app server. 
 - `mlForestDataDirectory=/usr/data/` is required per the [PDC documentation on ml-gradle usage](https://docs.progress.com/bundle/progress-data-cloud-use/page/topics/access-your-services/marklogic/ml-gradle-integration.html).
 
+Depending on how MarkLogic is configured in your PDC tenancy, you may also need to set the `mlGroupName` property in case the sole group in your MarkLogic cluster does not have the default name of "Default". For example, if your MarkLogic cluster contains a single group named `mls`, you will need to include the following property:
+
+    mlGroupName=mls
+
 ### Creating a REST API app server 
 
 If you wish to create one or more REST API app servers as part of the application you deploy to MarkLogic in PDC, you will need to configure two properties for each server so that you can authenticate with each server. 
