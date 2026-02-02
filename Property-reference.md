@@ -178,7 +178,18 @@ The [Configuration Management API](http://docs.marklogic.com/REST/configuration-
 
 # Data properties
 
-Version 3.13.0 added support for loading data as part of a deployment. See [[Loading data]] for more information, along with the [ml-app-deployer docs](https://github.com/marklogic-community/ml-app-deployer/wiki/Loading-data) for a list of properties. 
+Version 3.13.0 added support for loading data as part of a deployment. See [[Loading data]] for more information. 
+
+| Property  | Description |
+| --- | --- |
+| mlDataBatchSize | The number of documents to include in each call to MarkLogic. Defaults to 100. |
+| mlDataCollections | Comma-delimited list of collection names assigned to each document. No default value. |
+| mlDataDatabaseName | Database to load documents into; if set, then ml-app-deployer will connect via the App-Services app server to load the documents. No default value. |
+| mlDataPaths | Comma-delimited list of data paths. Defaults to `src/main/ml-data`. |
+| mlDataLoadingEnabled | Whether this feature is enabled. Defaults to true. |
+| mlDataLogUris | Whether the URI of every document inserted should be logged. Defaults to true. |
+| mlDataPermissions | Comma-delimited list of permissions (role1,capability1,role2,capability2,etc) assigned to each document. No default value. |
+| mlDataReplaceTokens | Whether tokens should be replaced in each document, where tokens are obtained from the custom tokens map on the `mlAppConfig` object. Defaults to true. |
 
 # Database and forest properties
 
