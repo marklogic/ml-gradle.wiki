@@ -56,6 +56,32 @@ If you have then configured an integration endpoint in PDC for a REST API app se
 
 Please see the [PDC documentation](https://docs.progress.com/bundle/progress-data-cloud-use/page/topics/access-your-services/marklogic/expose-an-app-server.html) for more information on integration endpoints. 
 
+### Creating integration endpoints
+
+As noted in the section above, in order to access a MarkLogic app server in PDC, an "integration endpoint" must be created in PDC that maps a base path to the app server. Starting in ml-gradle 6.2.0, you can now create these while deploying an application. 
+
+Integration endpoints are defined as JSON files in your project in the following location:
+
+    src/main/pdc-config/service/mlendpoints/(MarkLogic service DNS name)/(any filename).json
+
+The "DNS name" for a MarkLogic service is required so that you can deploy integration endpoints for multiple MarkLogic services in your PDC tenancy. The DNS name can be found in the PDC UI by clicking on "Edit Service" for a MarkLogic service; the "Cluster DNS Name" is the value to use. 
+
+Each JSON file then defines an integration endpoint with the following fields:
+
+```
+{
+  "name": "myServer",
+  "displayName": "myServer",
+  "port": 8006,
+  "supportedByCloud": true,
+  "path": "somepath/"
+}
+```
+
+The `name` and `port` must match that of a MarkLogic app server. You choose the value of `path`. If you were to configure this via the PDC UI, `path` corresponds to the "Endpoint" field in the form in the PDC UI for manually creating an integration an endpoint. You can find more information about the above payload in your PDC tenancy by clicking on the question mark icon in the PDC user interface and selecting "Management API", clicking on "Service", and then scrolling to the "PUT /api/service/mlendpoints/{id}/http" endpoint definition. 
+
+When you run `mlDeploy`, the endpoint files you've defined will be sent to your PDC tenancy. Note that any existing MarkLogic integration endpoints for each MarkLogic DNS name will be replaced by the set of endpoints you've configured. 
+
 ### Connecting via HTTPS
 
 All connections to PDC require HTTPS. Depending on the Java Virtual Machine (JVM) that you are using with ml-gradle, you may need to add the certificate associated with your PDC instance to the truststore of your JVM. This will be apparent if you try to connect to PDC and receive an error like this:
