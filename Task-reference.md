@@ -18,6 +18,7 @@ Note too that the [[Common tasks]] page is intended to provide a summary of the 
 - mlRedeploy = Just like mlDeploy, but first runs mlClearModulesDatabase. This ensures that any modules e.g. removed from version control will be removed from the modules database as well. 
 - mlTestConnections - new in 4.6.0
 - mlUndeploy
+- mlWaitTillReady - added in 6.2.0 to support waiting for a new MarkLogic instance to be ready before deploying an application. Can be configured with `maxAttempts` and `minSuccessfulAttempts` and `waitInterval` properties to configure its behavior - e.g. `mlWaitTillReady {maxAttempts = 40}`. 
 
 ## Admin
 
