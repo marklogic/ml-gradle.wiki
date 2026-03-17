@@ -1,12 +1,13 @@
 By default, an ml-gradle project expects for files to be located in MarkLogic-specific directories consistent with the [Maven standard layout](https://maven.apache.org/guides/introduction/introduction-to-the-standard-directory-layout.html). Those directories are:
 
-- src/main/ml-config = Contains XML/JSON files for resources that an application needs deployed to MarkLogic (e.g. databases, users, roles, app servers). See the [[Resource reference]] for a complete list of supported resource types and their location under this directory.
-- src/main/ml-data = Added in release 3.13.0 as a simple mechanism for loading data into a content database. See [[Loading data]] for more information.
-- src/main/ml-modules = Contains files that should be loaded into an application's modules database. See [[How modules are loaded]] for more details. 
-- src/main/ml-plugins = Contains directories of system plugins; added in 3.13.0. See [[Installing plugins]] for more information.
-- src/main/ml-schemas = Contains files that should be loaded into an application's schemas database. See [[Loading schemas]] for more details, which includes new support in 3.11.0 for loading schemas from database-specific paths. 
+- `src/main/ml-config` = Contains XML/JSON files for resources that an application needs deployed to MarkLogic (e.g. databases, users, roles, app servers). See the [[Resource reference]] for a complete list of supported resource types and their location under this directory.
+- `src/main/ml-data` = Added in release 3.13.0 as a simple mechanism for loading data into a content database. See [[Loading data]] for more information.
+- `src/main/ml-modules` = Contains files that should be loaded into an application's modules database. See [[How modules are loaded]] for more details. 
+- `src/main/ml-plugins` = Contains directories of system plugins; added in 3.13.0. See [[Installing plugins]] for more information.
+- `src/main/ml-schemas` = Contains files that should be loaded into an application's schemas database. See [[Loading schemas]] for more details, which includes new support in 3.11.0 for loading schemas from database-specific paths. 
+- `src/main/pdc-config` = Starting in 6.2.0, ml-gradle includes support for deploying items specific to Progress Data Cloud (PDC). See [[Progress-Data-Cloud Support]] for more information.
 
-So a typical ml-gradle project with some basic resources and modules looks like this:
+A typical ml-gradle project with some basic resources and modules looks like this:
 
 ```
 project_root
